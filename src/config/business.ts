@@ -24,8 +24,8 @@ export const business = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 
-/** Public path of a real hero photo, e.g. "/images/hero.jpg". null = show the built-in illustration. */
-export const heroImage: { src: string; width: number; height: number } | null = null;
-
 export const telHref = () => (business.phoneE164 ? `tel:+${business.phoneE164}` : null);
-export const whatsappHref = () => (business.whatsappE164 ? `https://wa.me/${business.whatsappE164}` : null);
+export const whatsappHref = (message?: string) =>
+  business.whatsappE164
+    ? `https://wa.me/${business.whatsappE164}${message ? `?text=${encodeURIComponent(message)}` : ""}`
+    : null;

@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { BrandIntro } from "@/components/home/BrandIntro";
+import { Collections } from "@/components/home/Collections";
+import { ContactCta } from "@/components/home/ContactCta";
+import { CustomSection } from "@/components/home/CustomSection";
+import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { Hero } from "@/components/home/Hero";
 import { ValueStrip } from "@/components/home/ValueStrip";
 
@@ -12,6 +17,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero locale={locale} dict={dict} />
       <ValueStrip dict={dict} />
+      <Collections locale={locale} dict={dict} />
+      <FeaturedProducts locale={locale} dict={dict} />
+      <BrandIntro locale={locale} dict={dict} />
+      <CustomSection locale={locale} dict={dict} />
+      <ContactCta locale={locale} dict={dict} />
     </>
   );
 }

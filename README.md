@@ -5,6 +5,7 @@
 npm install
 npm run dev        # http://localhost:3000 (redirects to /en)
 npm run typecheck
+npm run lint
 npm run build && npm start
 ```
 Set `NEXT_PUBLIC_SITE_URL` in production (used for canonical URLs).
@@ -15,7 +16,9 @@ Set `NEXT_PUBLIC_SITE_URL` in production (used for canonical URLs).
 | `src/app/[locale]/` | Pages and layout per language |
 | `src/i18n/` | Locale config and dictionaries (`en.ts` is the source) |
 | `src/config/business.ts` | Business details and placeholders |
-| `src/components/layout`, `home` | Header, footer, hero, value strip |
+| `src/components/layout`, `home`, `ui` | Header, footer, homepage sections, shared UI |
+| `src/data/` | Temporary sample categories and products |
+| `src/config/images.ts` | Photo slots (placeholders until real photos are set) |
 | `src/app/globals.css` | Design tokens (colours, fonts, radii) |
 | `src/proxy.ts` | Locale redirect |
 

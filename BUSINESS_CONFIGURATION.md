@@ -10,9 +10,12 @@ All values live in `src/config/business.ts`. Empty values are placeholders; the 
 | `openingHours` | PLACEHOLDER | Only when confirmed |
 | `social.*` | PLACEHOLDER | Full profile URLs |
 | `siteUrl` | Set via `NEXT_PUBLIC_SITE_URL` | e.g. `https://example.com` |
-| `heroImage` | PLACEHOLDER | Put a licensed/own photo in `public/images/` and set `{ src, width, height }` |
+| Photos (`src/config/images.ts`) | PLACEHOLDER | Put licensed/own photos in `public/images/` and set `{ src, width, height }` per slot |
 
 ## To confirm with the owner
 - Whether "Premium Materials" and "Expert Craftsmanship" are accurate claims for the business.
 - Real logo file (SVG/PNG).
 - Native-speaker review of Amharic and Tigrinya text.
+
+- Homepage positioning statements (Premium Materials, Elegant Designs, Quality Craftsmanship, Custom Solutions) are not verified claims.
+- Real products, categories and prices to replace the sample data.

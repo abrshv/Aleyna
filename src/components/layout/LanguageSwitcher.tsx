@@ -59,3 +59,20 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
     </div>
   );
 }
+
+/** Plain language links for the footer; also stay on the current page. */
+export function LanguageLinks({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+  const rest = pathname.split("/").slice(2).join("/");
+  return (
+    <ul className="space-y-2.5 text-sm">
+      {locales.map((l) => (
+        <li key={l}>
+          <Link href={`/${l}${rest ? `/${rest}` : ""}`} lang={l} hrefLang={l} aria-current={l === locale ? "true" : undefined} className="underline-offset-4 hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-white">
+            {localeNames[l].native}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

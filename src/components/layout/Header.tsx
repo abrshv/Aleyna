@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
@@ -10,6 +11,8 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => (href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`));
   const { nav, brand } = dict;
   const links = [
     { href: "", label: nav.home },
@@ -36,7 +39,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <li key={l.href}>
                 <Link
                   href={`/${locale}${l.href}`}
-                  className="border-b border-transparent py-1 text-xs font-medium uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className={`relative block py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-white after:transition-transform after:duration-300 hover:after:scale-x-100 ${isActive(l.href) ? "after:scale-x-100" : "after:scale-x-0"}`}
                 >
                   {l.label}
                 </Link>
@@ -71,7 +75,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <Link
                 href={`/${locale}${l.href}`}
                 onClick={() => setOpen(false)}
-                className="block border-b border-white/10 py-3.5 text-sm font-medium uppercase tracking-[0.1em] text-white last:border-0"
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className="block border-b border-white/10 py-3.5 text-sm font-medium uppercase tracking-[0.1em] text-white last:border-0 aria-[current=page]:font-semibold"
               >
                 {l.label}
               </Link>
