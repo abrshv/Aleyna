@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Design tokens: change brand colours here only. */
+@theme {
+  --color-brand: #c91520;
+  --color-brand-dark: #a80f19;
+  --color-ivory: #f8f6f2;
+  --color-charcoal: #292724;
+  --color-walnut: #79583f;
+  --color-stone: #e9e5df;
+
+  --font-display: "Playfair Display", "Noto Sans Ethiopic Variable", Georgia, serif;
+  --font-sans: "Inter Variable", "Noto Sans Ethiopic Variable", system-ui, sans-serif;
+
+  --radius-ui: 0.375rem;
+  --radius-card: 0.75rem;
+  --container-site: 80rem;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ethiopic scripts need taller line boxes than Latin. */
+:lang(am) body, :lang(ti) body { line-height: 1.75; }
+:lang(am) .font-display, :lang(ti) .font-display { line-height: 1.35; font-weight: 700; }
+
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+.on-brand :focus-visible { outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }

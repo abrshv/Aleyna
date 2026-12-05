@@ -1,0 +1,84 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Menu, Search, X } from "lucide-react";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { Logo } from "./Logo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+
+export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const [open, setOpen] = useState(false);
+  const { nav, brand } = dict;
+  const links = [
+    { href: "", label: nav.home },
+    { href: "/collections", label: nav.collections },
+    { href: "/about", label: nav.about },
+    { href: "/custom-made", label: nav.custom },
+    { href: "/contact", label: nav.contact },
+  ];
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header className="on-brand sticky top-0 z-40 bg-brand shadow-sm">
+      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-6 px-5 lg:h-[4.5rem] lg:px-8">
+        <Logo locale={locale} name={brand.name} tagline={brand.tagline} />
+
+        <nav aria-label={nav.mainNav} className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={`/${locale}${l.href}`}
+                  className="border-b border-transparent py-1 text-xs font-medium uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-1 text-white">
+          {/* Links to the catalogue; live search arrives with the catalogue phase. */}
+          <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 hover:bg-white/10">
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </Link>
+          <LanguageSwitcher locale={locale} label={nav.language} />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? nav.closeMenu : nav.openMenu}
+            className="rounded-ui p-2 hover:bg-white/10 lg:hidden"
+          >
+            {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" aria-label={nav.mainNav} hidden={!open} className="border-t border-white/20 bg-brand-dark lg:hidden">
+        <ul className="mx-auto max-w-site px-5 py-3">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={`/${locale}${l.href}`}
+                onClick={() => setOpen(false)}
+                className="block border-b border-white/10 py-3.5 text-sm font-medium uppercase tracking-[0.1em] text-white last:border-0"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+}
