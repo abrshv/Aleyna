@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { Dictionary } from "@/locales/en";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";

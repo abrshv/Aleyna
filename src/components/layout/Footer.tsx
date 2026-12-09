@@ -3,7 +3,7 @@ import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { business, telHref, whatsappHref } from "@/config/business";
 import { categories } from "@/data/categories";
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { Dictionary } from "@/locales/en";
 import { LanguageLinks } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 

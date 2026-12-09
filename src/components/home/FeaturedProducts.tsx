@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { sampleProducts } from "@/data/sample-products";
+import { getFeaturedProducts } from "@/data/products";
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { Dictionary } from "@/locales/en";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductCard } from "./ProductCard";
 
-export function FeaturedProducts({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export async function FeaturedProducts({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { featured: f } = dict;
+  const products = await getFeaturedProducts();
+  if (!products.length) return null;
   return (
     <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-site px-5 lg:px-8">
@@ -19,11 +21,11 @@ export function FeaturedProducts({ locale, dict }: { locale: Locale; dict: Dicti
           </Link>
         </Reveal>
         <ul className="mt-12 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
-          {sampleProducts.map((p, i) => (
-            <li key={p.id}><Reveal delay={i * 70} className="h-full"><ProductCard product={p} locale={locale} dict={dict} sample /></Reveal></li>
+          {products.map((p, i) => (
+            <li key={p.id}><Reveal delay={i * 70} className="h-full"><ProductCard product={p} locale={locale} dict={dict} /></Reveal></li>
           ))}
         </ul>
-        <p className="mt-8 border-l-2 border-walnut pl-4 text-sm text-charcoal/70">{f.sampleNotice}</p>
+        {products.some((p) => p.sample) && <p className="mt-8 border-l-2 border-walnut pl-4 text-sm text-charcoal/70">{f.sampleNotice}</p>}
       </div>
     </section>
   );

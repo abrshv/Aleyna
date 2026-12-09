@@ -1,6 +1,6 @@
 # Project Handoff
 
-## Status: Phase 1 and Phase 2 complete
+## Status: Phases 1, 2 and 3 complete
 
 Checks run at the end of Phase 2: `npx tsc --noEmit` clean, `npm run lint` clean, `npm run build` succeeds. Pages were rendered in headless Chromium at 1440, 820 and 390 px (English) and 390 px (Amharic) with no horizontal overflow and no console errors.
 
@@ -50,7 +50,57 @@ Value-strip and brand copy are positioning statements, not verified facts. Wordi
 - Header search icon links to the catalogue; real search comes later.
 - Social links show muted names until URLs are set in `business.ts`.
 - Amharic and Tigrinya text, including category names, needs native-speaker review.
-- A GitHub URL (github.com/abrshv/Aleyna) was provided but could not be accessed from the build environment; changes were not pushed.
+- The GitHub URL (github.com/abrshv/Aleyna) could not be accessed from the build environment (asks for credentials); nothing was pushed.
 
-### Next task: Phase 3
-Per the project owner: Phase 3, "multilingual website implementation". Note: locale routing, the language switcher and dictionaries already exist (Phase 1) and cover the homepage. The original plan listed Phase 3 as the Google Sheets product data layer. Confirm the intended scope before starting.
+## Phase 3 (English, Amharic, Tigrinya)
+
+Checks at the end of Phase 3: `tsc --noEmit` clean, `npm run lint` clean (0 errors, 0 warnings), `npm test` 17/17, `npm run i18n:check` passes, `npm run build` succeeds (about 45 static pages). Browser tests (headless Chromium, 1440 and 390 px) covered every page in en, am and ti: html `lang`, no horizontal overflow, no clipped text, no console errors, canonical and hreflang tags, localized titles, Ethiopic font loaded, language switching, mobile menu, search, filters, empty states and form validation. Result: 0 failures after the fixes listed below.
+
+### Locale architecture
+- `src/i18n/config.ts`: supported locales (`en`, `am`, `ti`), default `en`, native names (English / አማርኛ / ትግርኛ), `isLocale()`.
+- `src/locales/{en,am,ti}.ts`: all interface text (see `src/locales/README.md`). English defines the `Dictionary` type; am and ti are `DeepPartial<Dictionary>`.
+- `src/i18n/get-dictionary.ts`: `getDictionary(locale)` deep-merges the locale over English, so a missing or empty key falls back to English. `findMissingKeys()` reports gaps.
+- `src/i18n/translate.ts`: `createT(dict)` returns a typed `t("section.key", { vars })`; unknown keys return the key, never throw.
+- `src/i18n/provider.tsx`: `I18nProvider` and `useI18n()` give client components `locale`, `dict` and `t`. Server components call `getDictionary(locale)` directly.
+- `src/i18n/paths.ts`: `switchLocalePath()` swaps the locale in a path.
+- `src/i18n/metadata.ts`: `buildMetadata()` produces title, description, canonical, hreflang (en, am, ti, x-default) and Open Graph data for every page.
+
+### Routing
+- All pages live under `src/app/[locale]/`. `src/proxy.ts` (Next.js 16 replacement for middleware) redirects any path without a locale prefix to `/en...` (`/` -> `/en`, `/contact` -> `/en/contact`). The browser language is deliberately not used; English is the default.
+- The layout calls `notFound()` for an invalid locale. `[locale]/[...slug]/page.tsx` triggers `[locale]/not-found.tsx` for unknown paths under a valid locale, which is localized and returns a real HTTP 404 with `noindex`. `[locale]/error.tsx` is the localized error boundary.
+- Routes: `/[locale]`, `/about`, `/contact`, `/custom-made`, `/collections`, `/collections/[slug]` (category slug such as `sofas`, or product slug such as `sample-sofa`).
+
+### Language selector
+Header dropdown (desktop and mobile, shows English / አማርኛ / ትግርኛ) and a language row inside the mobile menu and the footer. Switching keeps the equivalent page, query string and hash (`/en/collections/sofas?x=1#top` -> `/ti/collections/sofas?x=1#top`). Links are real `<a href>` with `hreflang`.
+
+### Product translations
+`src/data/products.ts` defines `Product` with `name_en/name_am/name_ti` and `description_en/description_am/description_ti`, matching the planned Sheets columns. `localizeProduct()` / `pickField()` choose the field for the active language. Fallback order: selected language, English, the other language, then the slug (names only). The returned `lang` is set on the element so screen readers pronounce fallback text correctly. `getProducts()`, `getProductBySlug()` and `getFeaturedProducts()` are the only data access points; Phase 4 replaces their bodies.
+
+### Typography
+Playfair Display (Latin headings), Noto Serif Ethiopic (Ethiopic headings), Noto Sans Ethiopic and Inter (body), all self-hosted via Fontsource with fallbacks. Amharic and Tigrinya get taller line-height, no forced uppercase, reduced letter-spacing, and `overflow-wrap` rules. `scroll-padding-top` keeps focused fields clear of the sticky header.
+
+### Pages built in this phase (to exercise the translations)
+About, Contact, Custom Made, Collections (category links, name search across all languages, result count, empty/error/loading states), product detail, localized 404/error. Forms have no backend: valid input opens a prefilled WhatsApp message once `whatsappE164` is set in `src/config/business.ts`; until then the form shows a clear "not set up yet" message.
+
+### Files created
+`src/locales/{en,am,ti}.ts` and `README.md` (moved from `src/i18n/dictionaries/`), `src/i18n/{translate,provider,paths,metadata}.ts`, `src/data/products.ts` (replaces `sample-products.ts`), `src/lib/inquiry.ts`, `src/components/ui/{PageHeader,StatePanel}.tsx`, `src/components/catalogue/{CatalogueBrowser,CatalogueView,ProductDetail}.tsx`, `src/components/forms/InquiryForm.tsx`, `src/app/[locale]/{about,contact,custom-made}/page.tsx`, `src/app/[locale]/collections/page.tsx`, `collections/[slug]/page.tsx`, `collections/loading.tsx`, `src/app/[locale]/{not-found,error}.tsx`, `tests/i18n.test.ts`, `vitest.config.ts`.
+
+### Files modified
+`src/proxy.ts` (always redirect to `/en`), `src/i18n/get-dictionary.ts` (fallback merge, missing-key report), `src/app/[locale]/layout.tsx` (provider, localized metadata, Ethiopic serif), `src/app/[locale]/[...slug]/page.tsx` (now only triggers the 404), `src/app/globals.css`, `src/components/layout/{Header,LanguageSwitcher}.tsx`, `src/components/home/{ProductCard,FeaturedProducts}.tsx`, imports in all components (`@/locales/en`), `package.json` (scripts `test`, `i18n:check`; vitest).
+
+### Bugs found and fixed during testing
+- Form inputs lost focus on every keystroke (component defined inside render). Fixed.
+- Unknown URLs returned HTTP 200 (soft 404) because of a page-level `loading.tsx`. Removed; real 404 with `noindex` now.
+- Redundant About page title. Fixed.
+
+### Missing translations
+None missing: `npm run i18n:check` reports `en`, `am`, `ti` complete. BUT Amharic and Tigrinya are machine-assisted drafts and have NOT been reviewed by native speakers. Review priority list is in `src/locales/README.md`.
+
+### Known limitations
+- `business.openingHours` and `business.streetAddress` are single-language strings (shown as-is).
+- Product images from Google Sheets need `images.remotePatterns` in `next.config.ts` and use of `mainImage` / `gallery`; the photo-slot system currently only reads `src/config/images.ts`.
+- No sitemap or robots.txt yet; no JSON-LD. Search is client-side name matching only and is not stored in the URL.
+- Contact and custom forms depend on a configured WhatsApp number.
+
+### Next task: Phase 4, Google Sheets integration
+Read-only Apps Script JSON endpoint, column mapping to `Product` (including `name_*`, `description_*`), caching and revalidation, local sample-data fallback on failure, remote image configuration, and `GOOGLE_SHEETS_SETUP.md`. Do not start before instructed.

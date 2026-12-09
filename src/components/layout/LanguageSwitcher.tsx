@@ -1,54 +1,53 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Check, Globe } from "lucide-react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
+import { switchLocalePath } from "@/i18n/paths";
 
-/** Switches language while staying on the same page (swaps the first path segment). */
-export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
+/** Navigates to the same page in another language, keeping the query string and hash. */
+function useSwitch() {
   const pathname = usePathname();
+  const router = useRouter();
+  const hrefFor = (l: Locale) => switchLocalePath(pathname, l);
+  const onClick = (l: Locale, after?: () => void) => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    router.push(`${hrefFor(l)}${window.location.search}${window.location.hash}`);
+    after?.();
+  };
+  return { hrefFor, onClick };
+}
+
+export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
+  const { hrefFor, onClick } = useSwitch();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const rest = pathname.split("/").slice(2).join("/");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onClick = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    const onDown = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
     document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
-    };
+    document.addEventListener("mousedown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onDown); };
   }, []);
 
   return (
     <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-haspopup="true"
-        aria-label={label}
-        className="flex items-center gap-1.5 rounded-ui px-2 py-2 text-sm font-medium text-white hover:bg-white/10"
-      >
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="true" aria-label={`${label}: ${localeNames[locale].native}`}
+        className="flex items-center gap-1.5 rounded-ui px-2 py-2 text-sm font-medium text-white hover:bg-white/10">
         <Globe className="h-4 w-4" aria-hidden="true" />
-        {localeNames[locale].short}
+        <span className="sm:hidden">{localeNames[locale].short}</span>
+        <span className="hidden sm:inline" lang={locale}>{localeNames[locale].native}</span>
       </button>
       {open && (
-        <ul className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-card bg-white py-1 text-charcoal shadow-lg ring-1 ring-black/5">
+        <ul className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-card bg-white py-1 text-charcoal shadow-lg ring-1 ring-black/5">
           {locales.map((l) => (
             <li key={l}>
-              <Link
-                href={`/${l}${rest ? `/${rest}` : ""}`}
-                lang={l}
-                hrefLang={l}
-                onClick={() => setOpen(false)}
-                aria-current={l === locale ? "true" : undefined}
-                className="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-ivory"
-              >
+              <Link href={hrefFor(l)} lang={l} hrefLang={l} onClick={onClick(l, () => setOpen(false))} aria-current={l === locale ? "true" : undefined}
+                className="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-ivory">
                 {localeNames[l].native}
                 {l === locale && <Check className="h-4 w-4 text-brand" aria-hidden="true" />}
               </Link>
@@ -60,15 +59,17 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
   );
 }
 
-/** Plain language links for the footer; also stay on the current page. */
-export function LanguageLinks({ locale }: { locale: Locale }) {
-  const pathname = usePathname();
-  const rest = pathname.split("/").slice(2).join("/");
+/** Language links for the footer (column) and the mobile menu (inline). */
+export function LanguageLinks({ locale, inline = false, onNavigate }: { locale: Locale; inline?: boolean; onNavigate?: () => void }) {
+  const { hrefFor, onClick } = useSwitch();
   return (
-    <ul className="space-y-2.5 text-sm">
+    <ul className={inline ? "flex flex-wrap gap-2" : "space-y-2.5 text-sm"}>
       {locales.map((l) => (
         <li key={l}>
-          <Link href={`/${l}${rest ? `/${rest}` : ""}`} lang={l} hrefLang={l} aria-current={l === locale ? "true" : undefined} className="underline-offset-4 hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-white">
+          <Link href={hrefFor(l)} lang={l} hrefLang={l} onClick={onClick(l, onNavigate)} aria-current={l === locale ? "true" : undefined}
+            className={inline
+              ? "block rounded-ui border border-white/40 px-4 py-2 text-sm text-white aria-[current=true]:bg-white aria-[current=true]:font-semibold aria-[current=true]:text-brand-dark"
+              : "underline-offset-4 hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-white"}>
             {localeNames[l].native}
           </Link>
         </li>

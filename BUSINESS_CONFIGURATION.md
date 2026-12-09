@@ -19,3 +19,6 @@ All values live in `src/config/business.ts`. Empty values are placeholders; the 
 
 - Homepage positioning statements (Premium Materials, Elegant Designs, Quality Craftsmanship, Custom Solutions) are not verified claims.
 - Real products, categories and prices to replace the sample data.
+
+- `openingHours` and `streetAddress` are shown exactly as typed (not translated); enter text suitable for all three languages or ask for per-language fields.
+- Amharic and Tigrinya text needs native-speaker review (`src/locales/README.md`).

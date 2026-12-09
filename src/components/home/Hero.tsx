@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { Dictionary } from "@/locales/en";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SitePhoto } from "@/components/ui/SitePhoto";
 import { ArrowRight } from "lucide-react";

@@ -1,5 +1,5 @@
 import { Armchair, Gem, Hammer, Ruler } from "lucide-react";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { Dictionary } from "@/locales/en";
 
 export function ValueStrip({ dict }: { dict: Dictionary }) {
   const { values } = dict;

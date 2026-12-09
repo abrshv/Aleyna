@@ -5,13 +5,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { Dictionary } from "@/locales/en";
 import { Logo } from "./Logo";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageLinks, LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Menu state is tied to the page it was opened on, so navigating closes it without an effect.
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  const open = openFor === pathname;
+  const setOpen = (v: boolean | ((o: boolean) => boolean)) => setOpenFor((cur) => ((typeof v === "function" ? v(cur === pathname) : v) ? pathname : null));
   const isActive = (href: string) => (href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`));
   const { nav, brand } = dict;
   const links = [
@@ -23,7 +26,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenFor(null);
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
@@ -82,6 +85,10 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </Link>
             </li>
           ))}
+          <li className="py-4">
+            <p className="mb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white/70">{nav.language}</p>
+            <LanguageLinks locale={locale} inline onNavigate={() => setOpen(false)} />
+          </li>
         </ul>
       </nav>
     </header>
