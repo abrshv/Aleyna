@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getFeaturedProducts } from "@/data/products";
+import { getCatalogueData } from "@/data/catalogue";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
+import { categoryLabel } from "@/lib/sheets/normalize";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductCard } from "./ProductCard";
-
 export async function FeaturedProducts({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { featured: f } = dict;
-  const products = await getFeaturedProducts();
-  if (!products.length) return null;
+  const { products, categories } = await getCatalogueData();
+  const featuredProducts = products.filter((product) => product.featured);
+  if (!featuredProducts.length) return null;
   return (
     <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-site px-5 lg:px-8">
@@ -21,11 +22,18 @@ export async function FeaturedProducts({ locale, dict }: { locale: Locale; dict:
           </Link>
         </Reveal>
         <ul className="mt-12 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, i) => (
-            <li key={p.id}><Reveal delay={i * 70} className="h-full"><ProductCard product={p} locale={locale} dict={dict} /></Reveal></li>
-          ))}
+          {featuredProducts.map((product, index) => {
+            const category = categories.find((item) => item.key === product.category);
+            return (
+              <li key={product.id}>
+                <Reveal delay={index * 70} className="h-full">
+                  <ProductCard product={product} locale={locale} dict={dict} categoryName={category ? categoryLabel(category, locale, dict.categories[product.category]) : undefined} />
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
-        {products.some((p) => p.sample) && <p className="mt-8 border-l-2 border-walnut pl-4 text-sm text-charcoal/70">{f.sampleNotice}</p>}
+        {featuredProducts.some((product) => product.sample) && <p className="mt-8 border-l-2 border-walnut pl-4 text-sm text-charcoal/70">{f.sampleNotice}</p>}
       </div>
     </section>
   );

@@ -1,19 +1,19 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { business, telHref, whatsappHref } from "@/config/business";
-import { categories } from "@/data/categories";
+import { getCategories } from "@/data/catalogue";
+import { categoryLabel } from "@/lib/sheets/normalize";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
 import { LanguageLinks } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
-
 const socials = [
   ["Facebook", business.social.facebook], ["Instagram", business.social.instagram],
   ["TikTok", business.social.tiktok], ["Telegram", business.social.telegram],
 ] as const;
-
-export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const { footer, nav, brand, categories: cat } = dict;
+export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const { footer, nav, brand, categories: categoryNames } = dict;
+  const catalogueCategories = await getCategories();
   const tel = telHref();
   const wa = whatsappHref();
   const links = [
@@ -22,7 +22,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
   const linkCls = "underline-offset-4 hover:text-white hover:underline";
   const h = "text-xs font-semibold uppercase tracking-[0.2em] text-white";
-
   return (
     <footer className="bg-charcoal text-white/80">
       <div className="mx-auto grid max-w-site gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
@@ -41,7 +40,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <nav aria-label={footer.explore}>
           <h2 className={h}>{footer.explore}</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {links.map((l) => <li key={l.href}><Link href={`/${locale}${l.href}`} className={linkCls}>{l.label}</Link></li>)}
+            {links.map((link) => <li key={link.href}><Link href={`/${locale}${link.href}`} className={linkCls}>{link.label}</Link></li>)}
           </ul>
           <h2 className={`${h} mt-8`}>{footer.languageTitle}</h2>
           <div className="mt-4"><LanguageLinks locale={locale} /></div>
@@ -49,7 +48,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <nav aria-label={footer.collectionsTitle}>
           <h2 className={h}>{footer.collectionsTitle}</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {categories.map((c) => <li key={c.key}><Link href={`/${locale}/collections/${c.slug}`} className={linkCls}>{cat[c.key]}</Link></li>)}
+            {catalogueCategories.map((category) => (
+              <li key={category.key}><Link href={`/${locale}/collections/${category.slug}`} className={linkCls}>
+                {categoryLabel(category, locale, categoryNames[category.key])}
+              </Link></li>
+            ))}
           </ul>
         </nav>
         <div>

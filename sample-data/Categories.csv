@@ -1,0 +1,9 @@
+id,slug,name_en,name_am,name_ti,image_url,active,sort_order
+living,living-room,DEMO - Living Room,ሳሎን,መንበሪ, ,FALSE,1
+bedroom,bedroom,DEMO - Bedroom,መኝታ ክፍል,መደቀሲ ክፍሊ, ,FALSE,2
+dining,dining-room,DEMO - Dining Room,የመመገቢያ ክፍል,ክፍሊ መግቢ, ,FALSE,3
+sofas,sofas,DEMO - Sofas,ሶፋዎች,ሶፋታት, ,FALSE,4
+tables,tables,DEMO - Tables,ጠረጴዛዎች,ጣውላታት, ,FALSE,5
+chairs,chairs,DEMO - Chairs,ወንበሮች,ኮፍሳት, ,FALSE,6
+wardrobes,wardrobes,DEMO - Wardrobes,ቁምሳጥኖች,ኣልባሳት መቐመጢ, ,FALSE,7
+accessories,accessories,DEMO - Accessories,መለዋወጫዎች,መሳርሒታት, ,FALSE,8

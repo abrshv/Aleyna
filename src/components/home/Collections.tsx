@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { categories } from "@/data/categories";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
+import { getCategories } from "@/data/catalogue";
+import { categoryLabel } from "@/lib/sheets/normalize";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SitePhoto } from "@/components/ui/SitePhoto";
-
-export function Collections({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export async function Collections({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { collections: c, categories: names } = dict;
+  const catalogueCategories = await getCategories();
   return (
     <section className="mx-auto max-w-site px-5 py-20 lg:px-8 lg:py-28">
       <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -18,15 +19,15 @@ export function Collections({ locale, dict }: { locale: Locale; dict: Dictionary
         </Link>
       </Reveal>
       <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
-        {categories.map((cat, i) => (
-          <li key={cat.key}>
-            <Reveal delay={(i % 4) * 70}>
-              <Link href={`/${locale}/collections/${cat.slug}`} className="group block">
+        {catalogueCategories.map((category, index) => (
+          <li key={category.key}>
+            <Reveal delay={(index % 4) * 70}>
+              <Link href={`/${locale}/collections/${category.slug}`} className="group block">
                 <div className="overflow-hidden rounded-card">
-                  <SitePhoto slot={`category-${cat.key}`} scene={cat.scene} sizes="(min-width:1024px) 300px, 50vw" className="aspect-[4/5] transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <SitePhoto slot={`category-${category.key}`} src={category.imageUrl} alt={categoryLabel(category, locale, names[category.key])} scene={category.scene} sizes="(min-width:1024px) 300px, 50vw" className="aspect-[4/5] transition-transform duration-700 group-hover:scale-[1.04]" />
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-2 border-b border-stone pb-3 transition-colors duration-300 group-hover:border-brand">
-                  <h3 className="font-display text-lg text-charcoal sm:text-xl">{names[cat.key]}</h3>
+                  <h3 className="font-display text-lg text-charcoal sm:text-xl">{categoryLabel(category, locale, names[category.key])}</h3>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-walnut transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
                 </div>
                 <span className="sr-only">{c.explore}</span>
