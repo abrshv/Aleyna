@@ -98,3 +98,5 @@ After all local checks pass:
 5. Deploy and test the live site in all three languages.
 
 Phase 6 quality assurance, broad performance work, and final deployment review are not included in this package.
+
+> **Historical note:** This file documents the Phase 5-only installation process. The latest combined Phase 4–6 package should be installed using `APPLY_PHASE_6.md`.

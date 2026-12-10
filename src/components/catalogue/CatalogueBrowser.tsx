@@ -49,10 +49,10 @@ export function CatalogueBrowser({ products, categories }: { products: Product[]
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={c.searchPlaceholder}
-            className="w-full rounded-ui border border-charcoal/25 bg-white py-3 pl-10 pr-10 text-sm placeholder:text-charcoal/50 focus:border-brand focus:outline-none"
+            className="w-full rounded-ui border border-charcoal/25 bg-white py-3 pl-10 pr-10 text-sm placeholder:text-charcoal/50 focus:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label={c.clearFilters} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-ui p-1.5 text-charcoal/60 hover:text-brand">
+            <button type="button" onClick={() => setQuery("")} aria-label={c.clearFilters} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-ui p-1.5 text-charcoal/60 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
@@ -63,7 +63,7 @@ export function CatalogueBrowser({ products, categories }: { products: Product[]
             id="catalogue-sort"
             value={sort}
             onChange={(event) => setSort(event.target.value as CatalogueSort)}
-            className="w-full rounded-ui border border-charcoal/25 bg-white px-3.5 py-3 text-sm focus:border-brand focus:outline-none"
+            className="w-full rounded-ui border border-charcoal/25 bg-white px-3.5 py-3 text-sm focus:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <option value="recommended">{labels.sortRecommended}</option>
             <option value="name-asc">{labels.sortNameAsc}</option>

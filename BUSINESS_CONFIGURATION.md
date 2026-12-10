@@ -1,24 +1,37 @@
-# Business Configuration
+# ALEYNA Business Configuration
 
-All values live in `src/config/business.ts`. Empty values are placeholders; the website hides the related link or shows "Coming soon" until they are filled.
+All business details are kept in `src/config/business.ts`. Empty values are intentional placeholders. Do not publish guessed contact information.
 
-| Field | Status | Format |
+| Setting | Current state | What the owner must supply |
 |---|---|---|
-| `phoneE164` | PLACEHOLDER | Digits only with country code, e.g. `2519XXXXXXXX` |
-| `whatsappE164` | PLACEHOLDER | Same format |
-| `streetAddress` | PLACEHOLDER | Exact address, only when confirmed |
-| `openingHours` | PLACEHOLDER | Only when confirmed |
-| `social.*` | PLACEHOLDER | Full profile URLs |
-| `siteUrl` | Set via `NEXT_PUBLIC_SITE_URL` | e.g. `https://example.com` |
-| Photos (`src/config/images.ts`) | PLACEHOLDER | Put licensed/own photos in `public/images/` and set `{ src, width, height }` per slot |
+| `phoneE164` | Placeholder | Confirmed phone number with country code, digits only (a leading `+` is also accepted by the Phase 6 normalizer) |
+| `whatsappE164` | Placeholder | Confirmed WhatsApp number with country code |
+| `streetAddress` | Placeholder | Exact showroom street address, only if the owner wants it public |
+| `mapsUrl` | Placeholder | Verified public Google Maps URL for the showroom |
+| `openingHours` | Placeholder | Confirmed opening hours |
+| `social.facebook` | Placeholder | Official Facebook profile URL |
+| `social.instagram` | Placeholder | Official Instagram profile URL |
+| `social.tiktok` | Placeholder | Official TikTok profile URL |
+| `social.telegram` | Placeholder | Official Telegram profile URL |
+| `siteUrl` | Defaults to the current Netlify domain | Set `NEXT_PUBLIC_SITE_URL` to the final canonical HTTPS domain |
 
-## To confirm with the owner
-- Whether "Premium Materials" and "Expert Craftsmanship" are accurate claims for the business.
-- Real logo file (SVG/PNG).
+## Environment variables
+
+Local `.env.local` (never commit this file):
+
+```dotenv
+GOOGLE_SHEETS_WEB_APP_URL=https://script.google.com/macros/s/DEPLOYMENT_ID/exec
+NEXT_PUBLIC_SITE_URL=https://aleyna3.netlify.app
+```
+
+`GOOGLE_SHEETS_WEB_APP_URL` is server-side only. Do not rename it to `NEXT_PUBLIC_GOOGLE_SHEETS_WEB_APP_URL`.
+
+## Content that still needs owner approval
+
+- Real product names, descriptions, prices, categories and availability in the private spreadsheet.
+- Real product and showroom photography, with usage rights confirmed.
+- Confirmation that the phrases “Premium Materials”, “Quality Craftsmanship” and “Custom Solutions” accurately describe the business.
+- Final logo artwork, if a supplied brand logo should replace the current original mark.
 - Native-speaker review of Amharic and Tigrinya text.
 
-- Homepage positioning statements (Premium Materials, Elegant Designs, Quality Craftsmanship, Custom Solutions) are not verified claims.
-- Real products, categories and prices to replace the sample data.
-
-- `openingHours` and `streetAddress` are shown exactly as typed (not translated); enter text suitable for all three languages or ask for per-language fields.
-- Amharic and Tigrinya text needs native-speaker review (`src/locales/README.md`).
+No address, phone number, warranty, delivery promise, review, certification or business history should be invented.

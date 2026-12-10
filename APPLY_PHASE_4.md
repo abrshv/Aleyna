@@ -15,3 +15,5 @@ This is an overlay, not a new standalone Next.js project.
 7. Complete the setup steps in `GOOGLE_SHEETS_SETUP.md`.
 
 For the precise list of replaced and added files, see `README_PHASE_4.md`.
+
+> **Historical note:** This document describes the Phase 4-only overlay. The combined current package is installed using `APPLY_PHASE_6.md`. Do not follow this file as the latest installation sequence.

@@ -89,3 +89,5 @@ A full production build and browser QA were not run in the package-generation en
 ## Phase boundary
 
 Phase 5 only. Phase 6 QA, performance optimization and final deployment validation are not started here.
+
+> **Status note:** This is the Phase 5 feature record. Phase 6 additions and release conditions are documented in `README.md`, `DEPLOYMENT_GUIDE.md`, and `PHASE_6_AUDIT_REPORT.md`.

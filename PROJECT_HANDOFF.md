@@ -1,106 +1,142 @@
-# Project Handoff
+# ALEYNA Turkish Furniture — Project Handoff
 
-## Status: Phases 1, 2 and 3 complete
+## Release status
 
-Checks run at the end of Phase 2: `npx tsc --noEmit` clean, `npm run lint` clean, `npm run build` succeeds. Pages were rendered in headless Chromium at 1440, 820 and 390 px (English) and 390 px (Amharic) with no horizontal overflow and no console errors.
+**Release candidate; not yet certified production-ready.** The production website and public GitHub documentation were inspected on 10 December 2026. The complete repository checkout and installed dependency tree were not available in the execution workspace, so a full `tsc`, ESLint, Vitest, i18n check, Next.js production build and headless-browser suite could not be run here. Do not describe this handoff as a successful production certification until those checks pass from the real repository root.
 
-## Phase 1 (foundation)
-Next.js 16 / React 19 / TypeScript 5 / Tailwind 4. Locale routes `/en /am /ti` with `src/proxy.ts` redirect. Typed dictionaries (en is source; am and ti are DRAFTS needing native review). Self-hosted fonts (Fontsource). Design tokens in `src/app/globals.css`. Business config in `src/config/business.ts`. Honest "being built" page for not-yet-built routes (`src/app/[locale]/[...slug]/page.tsx`).
+## Project overview
 
-## Phase 2 (premium homepage and visual design)
+- **Business:** ALEYNA Turkish Furniture
+- **Location:** Mekelle, Tigray, Ethiopia
+- **Purpose:** Premium furniture catalogue and customer inquiry website
+- **Languages:** English (`/en`), Amharic (`/am`), Tigrinya (`/ti`)
+- **Framework:** Next.js App Router, React, TypeScript, Tailwind CSS v4
+- **Hosting:** Netlify
+- **Product data:** Private Google spreadsheet accessed through a public read-only Apps Script JSON endpoint
+- **Commerce scope:** Showcase and inquiries only. No cart, checkout or online payment system is part of this project.
 
-### Homepage sections (`src/components/home/`)
-Hero (headline, supporting text, Explore Collections + Contact Us) → value strip → collections (8 categories) → featured products (4 SAMPLE cards) → brand introduction → custom-made section → final contact CTA, then footer.
+## Architecture and design
 
-### Photography: IMPORTANT
-No photographs are included. They could not be sourced here, and fake or unlicensed URLs are not allowed by the brief. Every image slot shows an original illustrated placeholder (`src/components/ui/FurnitureArt.tsx`). To use a real photo: copy it into `public/images/`, set `{ src, width, height }` for its slot in `src/config/images.ts`, and update the alt text in the dictionaries (they currently describe illustrations). Slot keys: `hero`, `brand`, `custom`, `category-<key>`, `product-<id>`. Use consistent crops: hero 16:12 (landscape), custom 4:3, categories and products 4:5, brand 4:5.
+The repository uses a Next.js 16 / React 19 / TypeScript / Tailwind CSS v4 architecture. Locale pages live under `src/app/[locale]/`. Shared UI lives in `src/components/`; localized dictionaries are under `src/locales/`; internationalization helpers are under `src/i18n/`; business configuration lives in `src/config/business.ts`; and catalogue access is kept behind the data access functions in `src/data/` / `src/lib/sheets/`.
 
-### Sample data
-`src/data/sample-products.ts` holds 4 TEMPORARY sample products (no prices, visible "Sample" tag and notice). `src/data/categories.ts` is a temporary local category list. Both mirror the shape the Google Sheets layer will supply.
+The visual identity follows the supplied design direction: premium red navigation accent (#C91520), ivory backgrounds, walnut accents and serif headlines. Red is an accent, not a full-page background.
 
-### Claims
-Value-strip and brand copy are positioning statements, not verified facts. Wording lives in `src/i18n/dictionaries/en.ts` (`values`, `about`). Owner must confirm before launch.
+## Phase 1 — Foundation
 
-### Files created
-- `src/config/images.ts`
-- `src/data/categories.ts`, `src/data/sample-products.ts`
-- `src/components/ui/FurnitureArt.tsx`, `SitePhoto.tsx`, `Reveal.tsx`, `ButtonLink.tsx`, `SectionHeading.tsx`
-- `src/components/home/Collections.tsx`, `ProductCard.tsx`, `FeaturedProducts.tsx`, `BrandIntro.tsx`, `CustomSection.tsx`, `ContactCta.tsx`
-- `eslint.config.mjs`
+- Next.js App Router project, React, TypeScript and Tailwind CSS v4.
+- Locale-prefixed routes `/en`, `/am`, `/ti`; root paths redirect to English.
+- Typed locale dictionaries and self-hosted Fontsource typography.
+- Design tokens in `src/app/globals.css`.
+- Central business configuration in `src/config/business.ts`.
 
-### Files modified
-- `src/app/globals.css` (card radius 0.25rem, scroll-reveal styles)
-- `src/app/[locale]/layout.tsx` (adds `js` class script for reveal)
-- `src/app/[locale]/page.tsx` (full homepage)
-- `src/components/layout/Logo.tsx` (new original "A in a diamond" mark)
-- `src/components/layout/Header.tsx` (active link state, hover underline)
-- `src/components/layout/LanguageSwitcher.tsx` (adds `LanguageLinks` for the footer)
-- `src/components/layout/Footer.tsx` (brand, links, collections, language links, contact and social placeholders)
-- `src/components/home/Hero.tsx`, `ValueStrip.tsx` (rebuilt to the Phase 2 spec)
-- `src/config/business.ts` (`whatsappHref` accepts a prefilled message; `heroImage` moved to `images.ts`)
-- `src/i18n/dictionaries/en.ts`, `am.ts`, `ti.ts` (new sections; unused keys removed)
-- `package.json` (eslint, `lint` script)
+## Phase 2 — Premium homepage
 
-### Files deleted
-- `src/components/home/HeroIllustration.tsx` (replaced by `FurnitureArt`)
+Homepage sections include hero, brand-value strip, collections, featured products, brand introduction, custom-made section, contact CTA and footer. The original image slots used the locally drawn ALEYNA furniture illustration fallback until owner-provided or licensed photography is installed. Do not use invented or unlicensed photo URLs.
 
-### Known limitations
-- "View Details" and category links point to `/{locale}/collections/...`, which shows the "being built" page until product and category pages exist.
-- Inquire buttons open WhatsApp only when `whatsappE164` is set; otherwise they go to the contact page.
-- Header search icon links to the catalogue; real search comes later.
-- Social links show muted names until URLs are set in `business.ts`.
-- Amharic and Tigrinya text, including category names, needs native-speaker review.
-- The GitHub URL (github.com/abrshv/Aleyna) could not be accessed from the build environment (asks for credentials); nothing was pushed.
+Brand-positioning phrases such as “Premium Materials”, “Elegant Designs”, “Quality Craftsmanship” and “Custom Solutions” need owner approval before being treated as factual claims.
 
-## Phase 3 (English, Amharic, Tigrinya)
+## Phase 3 — Multilingual pages
 
-Checks at the end of Phase 3: `tsc --noEmit` clean, `npm run lint` clean (0 errors, 0 warnings), `npm test` 17/17, `npm run i18n:check` passes, `npm run build` succeeds (about 45 static pages). Browser tests (headless Chromium, 1440 and 390 px) covered every page in en, am and ti: html `lang`, no horizontal overflow, no clipped text, no console errors, canonical and hreflang tags, localized titles, Ethiopic font loaded, language switching, mobile menu, search, filters, empty states and form validation. Result: 0 failures after the fixes listed below.
+- English, Amharic and Tigrinya locale routes.
+- Locale-aware navigation and language switching.
+- Localized About, Contact, Custom Made and Collections pages, product detail routes, not-found and error pages.
+- Product names and descriptions select the requested locale and use a documented fallback when translations are missing.
+- Metadata helper supports localized titles, descriptions, canonical URLs, hreflang and Open Graph metadata.
+- Amharic and Tigrinya text is machine-assisted draft content and still needs native-speaker review.
 
-### Locale architecture
-- `src/i18n/config.ts`: supported locales (`en`, `am`, `ti`), default `en`, native names (English / አማርኛ / ትግርኛ), `isLocale()`.
-- `src/locales/{en,am,ti}.ts`: all interface text (see `src/locales/README.md`). English defines the `Dictionary` type; am and ti are `DeepPartial<Dictionary>`.
-- `src/i18n/get-dictionary.ts`: `getDictionary(locale)` deep-merges the locale over English, so a missing or empty key falls back to English. `findMissingKeys()` reports gaps.
-- `src/i18n/translate.ts`: `createT(dict)` returns a typed `t("section.key", { vars })`; unknown keys return the key, never throw.
-- `src/i18n/provider.tsx`: `I18nProvider` and `useI18n()` give client components `locale`, `dict` and `t`. Server components call `getDictionary(locale)` directly.
-- `src/i18n/paths.ts`: `switchLocalePath()` swaps the locale in a path.
-- `src/i18n/metadata.ts`: `buildMetadata()` produces title, description, canonical, hreflang (en, am, ti, x-default) and Open Graph data for every page.
+## Phase 4 — Google Sheets catalogue
 
-### Routing
-- All pages live under `src/app/[locale]/`. `src/proxy.ts` (Next.js 16 replacement for middleware) redirects any path without a locale prefix to `/en...` (`/` -> `/en`, `/contact` -> `/en/contact`). The browser language is deliberately not used; English is the default.
-- The layout calls `notFound()` for an invalid locale. `[locale]/[...slug]/page.tsx` triggers `[locale]/not-found.tsx` for unknown paths under a valid locale, which is localized and returns a real HTTP 404 with `noindex`. `[locale]/error.tsx` is the localized error boundary.
-- Routes: `/[locale]`, `/about`, `/contact`, `/custom-made`, `/collections`, `/collections/[slug]` (category slug such as `sofas`, or product slug such as `sample-sofa`).
+The owner created a spreadsheet with `Products` and `Categories` tabs, deployed Apps Script as a read-only web app, and supplied a successful endpoint response with one active sofa (`SOFA-001`) and an active `sofas` category.
 
-### Language selector
-Header dropdown (desktop and mobile, shows English / አማርኛ / ትግርኛ) and a language row inside the mobile menu and the footer. Switching keeps the equivalent page, query string and hash (`/en/collections/sofas?x=1#top` -> `/ti/collections/sofas?x=1#top`). Links are real `<a href>` with `hreflang`.
+Implementation characteristics:
 
-### Product translations
-`src/data/products.ts` defines `Product` with `name_en/name_am/name_ti` and `description_en/description_am/description_ti`, matching the planned Sheets columns. `localizeProduct()` / `pickField()` choose the field for the active language. Fallback order: selected language, English, the other language, then the slug (names only). The returned `lang` is set on the element so screen readers pronounce fallback text correctly. `getProducts()`, `getProductBySlug()` and `getFeaturedProducts()` are the only data access points; Phase 4 replaces their bodies.
+- Apps Script `doGet()` reads the two approved worksheets and returns whitelisted product/category fields as JSON.
+- No `doPost()` or public spreadsheet write functionality is included.
+- `SPREADSHEET_ID` is stored in Apps Script Script Properties.
+- The spreadsheet itself remains private to authorized editors; only the public catalogue feed is exposed.
+- Next.js reads `GOOGLE_SHEETS_WEB_APP_URL` on the server. Never rename this to a `NEXT_PUBLIC_` variable.
+- The Next.js fetch uses five-minute revalidation and local sample-data fallback when the endpoint is unavailable or invalid.
+- Product and category rows are normalized; inactive rows and unsupported category IDs are ignored.
+- Product image fields accept public HTTPS URLs; malformed or inaccessible images fall back to the ALEYNA illustration.
 
-### Typography
-Playfair Display (Latin headings), Noto Serif Ethiopic (Ethiopic headings), Noto Sans Ethiopic and Inter (body), all self-hosted via Fontsource with fallbacks. Amharic and Tigrinya get taller line-height, no forced uppercase, reduced letter-spacing, and `overflow-wrap` rules. `scroll-padding-top` keeps focused fields clear of the sticky header.
+See `GOOGLE_SHEETS_SETUP.md` for the exact column names, deployment and product-update workflow.
 
-### Pages built in this phase (to exercise the translations)
-About, Contact, Custom Made, Collections (category links, name search across all languages, result count, empty/error/loading states), product detail, localized 404/error. Forms have no backend: valid input opens a prefilled WhatsApp message once `whatsappE164` is set in `src/config/business.ts`; until then the form shows a clear "not set up yet" message.
+## Phase 5 — Catalogue and customer inquiries
 
-### Files created
-`src/locales/{en,am,ti}.ts` and `README.md` (moved from `src/i18n/dictionaries/`), `src/i18n/{translate,provider,paths,metadata}.ts`, `src/data/products.ts` (replaces `sample-products.ts`), `src/lib/inquiry.ts`, `src/components/ui/{PageHeader,StatePanel}.tsx`, `src/components/catalogue/{CatalogueBrowser,CatalogueView,ProductDetail}.tsx`, `src/components/forms/InquiryForm.tsx`, `src/app/[locale]/{about,contact,custom-made}/page.tsx`, `src/app/[locale]/collections/page.tsx`, `collections/[slug]/page.tsx`, `collections/loading.tsx`, `src/app/[locale]/{not-found,error}.tsx`, `tests/i18n.test.ts`, `vitest.config.ts`.
+The combined Phase 5 overlay includes:
 
-### Files modified
-`src/proxy.ts` (always redirect to `/en`), `src/i18n/get-dictionary.ts` (fallback merge, missing-key report), `src/app/[locale]/layout.tsx` (provider, localized metadata, Ethiopic serif), `src/app/[locale]/[...slug]/page.tsx` (now only triggers the 404), `src/app/globals.css`, `src/components/layout/{Header,LanguageSwitcher}.tsx`, `src/components/home/{ProductCard,FeaturedProducts}.tsx`, imports in all components (`@/locales/en`), `package.json` (scripts `test`, `i18n:check`; vitest).
+- Category image cards on the all-collections page.
+- Search across product names in English, Amharic and Tigrinya.
+- Recommended, name A–Z, low-to-high price and high-to-low price sorting. Products without a price remain at the bottom of price sorts.
+- Product detail pages with gallery, description, price, category, material, color, dimensions, availability and related products.
+- Product-specific WhatsApp inquiry text with the localized product name and product-page URL.
+- Contact and custom-made forms with preferred response language.
+- Optional custom-made reference image selector with file-type and 5 MB size checks.
+- Optional verified Google Maps link.
 
-### Bugs found and fixed during testing
-- Form inputs lost focus on every keystroke (component defined inside render). Fixed.
-- Unknown URLs returned HTTP 200 (soft 404) because of a page-level `loading.tsx`. Removed; real 404 with `noindex` now.
-- Redundant About page title. Fixed.
+**Reference image limitation:** the selected image is not uploaded or transmitted by this site. The customer must attach it manually after WhatsApp opens. There is no file upload backend or storage service.
 
-### Missing translations
-None missing: `npm run i18n:check` reports `en`, `am`, `ti` complete. BUT Amharic and Tigrinya are machine-assisted drafts and have NOT been reviewed by native speakers. Review priority list is in `src/locales/README.md`.
+**Contact limitation:** when the WhatsApp number is empty or invalid, the app directs users to the Contact page instead of creating a WhatsApp link.
 
-### Known limitations
-- `business.openingHours` and `business.streetAddress` are single-language strings (shown as-is).
-- Product images from Google Sheets need `images.remotePatterns` in `next.config.ts` and use of `mainImage` / `gallery`; the photo-slot system currently only reads `src/config/images.ts`.
-- No sitemap or robots.txt yet; no JSON-LD. Search is client-side name matching only and is not stored in the URL.
-- Contact and custom forms depend on a configured WhatsApp number.
+## Phase 6 — Quality assurance and deployment handover
 
-### Next task: Phase 4, Google Sheets integration
-Read-only Apps Script JSON endpoint, column mapping to `Product` (including `name_*`, `description_*`), caching and revalidation, local sample-data fallback on failure, remote image configuration, and `GOOGLE_SHEETS_SETUP.md`. Do not start before instructed.
+The Phase 6 overlay adds:
+
+- `src/app/sitemap.ts`: localized URLs for static pages, active categories and active non-sample products.
+- `src/app/robots.ts`: crawler rules and sitemap URL.
+- Conservative security response headers in `next.config.ts`.
+- International phone-number validation before producing `tel:` and `wa.me` links.
+- Visible keyboard-focus outlines on the Phase 5 catalogue controls, product gallery and inquiry form inputs.
+- `scripts/phase6-preflight.mjs` to check required project files, npm scripts, environment variable naming, `.gitignore`, and known owner configuration placeholders without printing secret values.
+- `scripts/run-phase6-checks.ps1` and `scripts/run-phase6-checks.sh` to run the release commands in sequence.
+- `DEPLOYMENT_GUIDE.md`, `BUSINESS_CONFIGURATION.md` and `PHASE_6_AUDIT_REPORT.md`.
+
+## Live checks performed — 10 December 2026
+
+Public routes were opened on the production Netlify site:
+
+- English, Amharic and Tigrinya home pages.
+- Collections page in all three languages.
+- About Us, Custom Made and Contact in all three languages.
+- English product detail for `/en/collections/modern-beige-sofa`.
+
+The live English product page showed Modern Beige Sofa, ETB 45,000, its description, Fabric material, Beige color, dimensions and Available status. The custom-made page showed preferred reply language and a reference image picker with a note that the site does not upload the image.
+
+These checks confirm route/content reachability only. They do not prove keyboard behavior, responsive layout, form submission, browser console cleanliness, Core Web Vitals, or end-to-end Apps Script freshness.
+
+## Known launch blockers and pending owner actions
+
+1. The live site currently displays “Phone: Coming soon” and “WhatsApp: Coming soon”. Add verified phone and WhatsApp numbers and test the links before launch.
+2. Add the verified street address, Google Maps URL and opening hours only if the owner wants to publish them.
+3. Add confirmed social profile URLs.
+4. Replace demo products and sample rows with verified inventory, prices, descriptions, availability and translations.
+5. Add genuine owner-supplied or licensed product and showroom photos, with direct HTTPS URLs and meaningful alt text.
+6. Arrange native-speaker review of Amharic and Tigrinya.
+7. Confirm that Netlify has `GOOGLE_SHEETS_WEB_APP_URL` (Builds + Functions) and `NEXT_PUBLIC_SITE_URL` (Builds), then redeploy.
+8. Verify `/sitemap.xml` and `/robots.txt` after merging the Phase 6 overlay.
+9. Complete desktop, laptop, tablet and mobile visual checks, plus keyboard-only and screen-reader checks.
+
+## Required release checks
+
+Run from the full existing project root:
+
+```bash
+node scripts/phase6-preflight.mjs
+npm run typecheck
+npm run lint
+npm test
+npm run i18n:check
+npm run build
+```
+
+On Windows, run `scripts/run-phase6-checks.ps1`. On macOS/Linux, run `scripts/run-phase6-checks.sh`.
+
+A non-zero exit code is a release failure. Resolve all errors, save the successful build log, and complete browser checks before calling the website production-ready.
+
+## Deployment
+
+See `DEPLOYMENT_GUIDE.md` for Netlify setup, environment variables, domain configuration, post-deploy smoke tests, image handling, spreadsheet operations and troubleshooting.
+
+## Project boundaries
+
+Do not add payment/checkout, a customer database, automatic reference-image upload, public spreadsheet editing or fabricated business details as part of this phase. Phase 6 is a QA and handover phase, not a new redesign.

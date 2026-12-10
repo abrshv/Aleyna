@@ -36,7 +36,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               onClick={() => setActiveIndex(index)}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={selectedIndex === index}
-              className={`relative aspect-square overflow-hidden rounded-sm border ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-charcoal/50"}`}
+              className={`relative aspect-square overflow-hidden rounded-sm border ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-charcoal/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => handleImageError(image)} className="absolute inset-0 h-full w-full object-cover" />

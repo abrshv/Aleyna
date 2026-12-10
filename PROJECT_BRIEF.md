@@ -1,23 +1,37 @@
 # Project Brief: ALEYNA Turkish Furniture
 
-Premium, trilingual (English `/en`, Amharic `/am`, Tigrinya `/ti`) furniture showcase and inquiry website for ALEYNA Turkish Furniture, Mekelle, Tigray, Ethiopia.
+## Product objective
 
-Scope: homepage, catalogue, product detail pages, WhatsApp/phone inquiries, contact and custom-furniture inquiry pages. No checkout or payments. Stack: Next.js (App Router), React, TypeScript, Tailwind CSS v4, lucide-react. Products and categories are managed in Google Sheets, read through a read-only Apps Script JSON endpoint, cached, and backed by local sample data when the feed is not configured or fails. Design: red (#C91520) navigation bar, ivory backgrounds, serif headlines, walnut accents. Red is an accent, not a section background.
+A premium, trilingual furniture showcase and inquiry website for ALEYNA Turkish Furniture in Mekelle, Tigray, Ethiopia. Languages: English (`/en`), Amharic (`/am`), and Tigrinya (`/ti`). The website presents furniture collections and product details, supports product discovery, and guides customers to contact ALEYNA. It is not an online checkout or payment application.
 
-## Rules
+## Technology
 
-- Never invent phone numbers, WhatsApp numbers, addresses, opening hours, warranties, delivery promises, certifications, reviews or years in business.
-- Missing business data must remain a clearly labelled placeholder in `src/config/business.ts`.
-- Keep the existing Next.js application and routes. Do not create a separate project for a new phase.
-- Preserve the existing typed product model and catalogue access functions when changing the data source.
-- The Google Sheets endpoint is public and read-only; the spreadsheet itself stays restricted to authorized editors.
-- Only publish public catalogue fields. Never put Google account credentials, private keys or customer records in the public feed.
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS v4
+- lucide-react
+- Google Sheets as the owner-managed public product catalogue source
+- Google Apps Script as a read-only JSON feed
+- Netlify hosting
 
-## Phase plan
+## Design direction
 
-1. Foundation — complete.
-2. Premium homepage and visual design — complete.
-3. English, Amharic and Tigrinya experience — complete; native-speaker translation review remains recommended.
-4. Google Sheets product/category data integration — implementation prepared in this delivery; configure the real feed and run repository checks before considering it complete.
-5. Remaining pages and customer inquiry functionality — next phase; continue from existing pages and fill verified gaps without rebuilding completed pages.
-6. Quality assurance, accessibility, SEO, performance and deployment handover.
+Premium red navigation accent (#C91520), warm ivory background, walnut accents and serif display typography. Retain the established site design; do not redesign completed pages without a specific issue.
+
+## Product data and security
+
+The public Apps Script feed whitelists product and category fields only. The spreadsheet itself must remain private to authorized editors. `GOOGLE_SHEETS_WEB_APP_URL` is server-side only and must never be prefixed with `NEXT_PUBLIC_`. Google account credentials, private supplier information and customer records must never be placed in the public catalogue.
+
+## Business accuracy rules
+
+Never invent telephone numbers, WhatsApp numbers, street addresses, opening hours, warranties, delivery promises, certifications, customer reviews or years in business. Empty values in `src/config/business.ts` are intentional placeholders. Brand positioning statements must be confirmed by the owner before being treated as factual claims.
+
+## Phase status
+
+1. Foundation and application architecture — established in repository.
+2. Premium homepage and visual identity — present in deployed site.
+3. English, Amharic and Tigrinya routes and translations — present; native-speaker review remains required.
+4. Google Sheets catalogue integration — Apps Script endpoint tested successfully by owner with one active sofa row; full project build verification remains outstanding.
+5. Catalogue pages and inquiry interactions — visible on current live site; the custom form reference photo is selected locally and is not uploaded automatically.
+6. Quality assurance and deployment handover — this package adds metadata routes, security headers, contact-number validation, preflight scripts and operational documentation. A complete repository build/browser certification remains pending until the complete checkout is run through the release checks.

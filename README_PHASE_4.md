@@ -79,3 +79,5 @@ This packaging environment did not have network access to clone the repository o
 ## Phase boundary
 
 This overlay completes the requested Google Sheets data integration and connects it to the existing homepage/catalogue/product route. It does **not** implement Phase 5 customer inquiry features or add an admin dashboard, checkout, payments, or public spreadsheet editing.
+
+> **Status note:** This is the Phase 4 implementation record. For the current combined Phase 4–6 release overlay, read `README.md`, `APPLY_PHASE_6.md`, `DEPLOYMENT_GUIDE.md`, and `PHASE_6_AUDIT_REPORT.md`.

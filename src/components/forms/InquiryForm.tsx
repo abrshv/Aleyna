@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/config";
 type Status = "idle" | "invalid" | "opening" | "unconfigured";
 type Values = { name: string; phone: string; message: string; furnitureType: string; dimensions: string };
 const MAX_REFERENCE_IMAGE_BYTES = 5 * 1024 * 1024;
-const inputCls = "w-full rounded-ui border border-charcoal/25 bg-white px-4 py-3 text-sm placeholder:text-charcoal/45 focus:border-brand focus:outline-none aria-[invalid=true]:border-brand";
+const inputCls = "w-full rounded-ui border border-charcoal/25 bg-white px-4 py-3 text-sm placeholder:text-charcoal/45 focus:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[invalid=true]:border-brand";
 
 function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: ReactNode }) {
   return (
