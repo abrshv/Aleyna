@@ -1,3 +1,7 @@
+# Historical Phase 4 application note
+
+This file is retained for Phase 4 history. This ZIP contains a combined Phase 4 + Phase 5 overlay. For the current install instructions, follow `APPLY_PHASE_5.md`.
+
 # Applying Phase 4 to the existing ALEYNA repository
 
 This is an overlay, not a new standalone Next.js project.

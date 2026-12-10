@@ -46,15 +46,10 @@ export async function getCatalogueData(): Promise<CatalogueData> {
     if (!response.ok) throw new Error(`Google Sheets endpoint returned HTTP ${response.status}.`);
 
     const payloadValue: unknown = await response.json();
-
-    // Accept either a JSON object or a one-item array.
-    const payloadCandidate = Array.isArray(payloadValue)
-      ? payloadValue[0]
-      : payloadValue;
-
-    const payload = asRecord(payloadCandidate) as
-      | (AppsScriptPayload & Record<string, unknown>)
-      | null;
+    // Apps Script may be consumed through a wrapper that serializes its single response as [object].
+    // Accept the documented object response and the one-item array format returned by some deployments.
+    const payloadCandidate = Array.isArray(payloadValue) ? payloadValue[0] : payloadValue;
+    const payload = asRecord(payloadCandidate) as (AppsScriptPayload & Record<string, unknown>) | null;
     if (!payload || payload.success !== true || !Array.isArray(payload.products) || !Array.isArray(payload.categories)) {
       throw new Error("Google Sheets endpoint returned an invalid catalogue response.");
     }

@@ -1,8 +1,8 @@
-# Project Handoff Update — Phase 4: Google Sheets catalogue integration
+# Historical Project Handoff Update — Phase 4: Google Sheets catalogue integration
 
 > Apply this update to the existing `PROJECT_HANDOFF.md` after copying the Phase 4 overlay into the repository. Replace the previous final section `### Next task: Phase 4, Google Sheets integration` with the status and next-task sections below. Preserve all earlier Phase 1–3 history.
 
-## Status: Phase 4 implementation prepared; local verification required
+## Status: Phase 4 Google Sheets integration was prepared and later committed to the public repository; local verification is still required in the owner's project.
 
 The Phase 4 integration overlay has been prepared against the inspected public repository source and the deployed `/en` site. The application remains the same Next.js 16 / React 19 / TypeScript / Tailwind CSS 4 app with `/en`, `/am`, and `/ti` routes. The existing product and catalogue UI interfaces are retained.
 
@@ -57,6 +57,6 @@ npm run build
 
 Resolve any errors before deployment and record the results here.
 
-### Next task: Phase 5 — remaining pages and customer inquiry functionality
+### Historical next-task note
 
-Do not begin Phase 5 until the owner has applied the Phase 4 overlay, configured the real Google Sheets endpoint, and passed the project checks. Phase 5 should continue from the existing pages and functionality, not create another project.
+At the time this Phase 4 handoff was written, Phase 5 was the next planned task. The combined Phase 5 overlay in this ZIP supersedes that planning note. Read `PROJECT_HANDOFF_PHASE_5_UPDATE.md` for the current handoff state.

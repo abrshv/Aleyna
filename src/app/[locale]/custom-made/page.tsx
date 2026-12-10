@@ -21,6 +21,7 @@ export default async function CustomMadePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const { customPage: c, custom } = getDictionary(locale);
   const steps = [c.step1, c.step2, c.step3];
+
   return (
     <>
       <PageHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
@@ -29,10 +30,10 @@ export default async function CustomMadePage({ params }: Props) {
           <SitePhoto slot="custom" scene="custom" landscape alt={custom.imageAlt} sizes="(min-width:1024px) 480px, 100vw" className="aspect-[4/3] rounded-card" />
           <h2 className="mt-9 font-display text-2xl">{c.stepsTitle}</h2>
           <ol className="mt-5 space-y-4">
-            {steps.map((s, i) => (
-              <li key={s} className="flex items-start gap-4">
-                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center bg-brand text-sm font-semibold text-white">{i + 1}</span>
-                <span className="pt-1">{s}</span>
+            {steps.map((step, index) => (
+              <li key={step} className="flex items-start gap-4">
+                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center bg-brand text-sm font-semibold text-white">{index + 1}</span>
+                <span className="pt-1">{step}</span>
               </li>
             ))}
           </ol>

@@ -1,17 +1,29 @@
 import Link from "next/link";
-import { whatsappHref } from "@/config/business";
+import { business, whatsappHref } from "@/config/business";
 import type { Product } from "@/data/product-types";
 import { categoryScene, localizeProduct } from "@/data/product-utils";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
+import { phase5Labels } from "@/locales/phase5";
+import { absoluteProductUrl, buildProductInquiryMessage } from "@/lib/product-inquiry";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SitePhoto } from "@/components/ui/SitePhoto";
+
 export function ProductCard({ product, locale, dict, categoryName }: { product: Product; locale: Locale; dict: Dictionary; categoryName?: string }) {
   const { featured: f, categories } = dict;
+  const labels = phase5Labels[locale].product;
   const name = localizeProduct(product, locale).name;
-  const wa = whatsappHref(`${f.inquiryText} ${name.text}`);
   const detail = `/${locale}/collections/${product.slug}`;
+  const absoluteDetail = absoluteProductUrl(detail, business.siteUrl);
+  const message = buildProductInquiryMessage({
+    intro: f.inquiryText,
+    productLabel: labels.inquiryProduct,
+    urlLabel: labels.inquiryUrl,
+    request: labels.inquiryRequest,
+  }, name.text, absoluteDetail);
+  const wa = whatsappHref(message);
   const btn = "!px-4 !py-3 !text-[0.68rem] whitespace-nowrap max-[479px]:flex-1";
+
   return (
     <article className="group flex h-full flex-col bg-white ring-1 ring-stone transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(41,39,36,0.35)]">
       <Link href={detail} tabIndex={-1} aria-hidden="true" className="relative block overflow-hidden">
@@ -26,6 +38,7 @@ export function ProductCard({ product, locale, dict, categoryName }: { product: 
           <ButtonLink href={detail} variant="outline" className={btn}>{f.viewDetails}</ButtonLink>
           {wa ? <ButtonLink href={wa} external className={btn}>{f.inquire}</ButtonLink> : <ButtonLink href={`/${locale}/contact`} className={btn}>{f.inquire}</ButtonLink>}
         </div>
+        {!wa && <p className="mt-2 text-xs leading-relaxed text-charcoal/60">{labels.whatsappNotConfigured}</p>}
       </div>
     </article>
   );

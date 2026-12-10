@@ -5,6 +5,7 @@ import { business, telHref, whatsappHref } from "@/config/business";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildMetadata } from "@/i18n/metadata";
+import { phase5Labels } from "@/locales/phase5";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -21,15 +22,31 @@ export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { contactPage: c, footer } = getDictionary(locale);
+  const labels = phase5Labels[locale];
   const tel = telHref();
   const wa = whatsappHref();
+  const safeMapsUrl = business.mapsUrl.startsWith("https://") ? business.mapsUrl : "";
   const link = "underline-offset-4 hover:text-brand hover:underline";
+  const locationValue = (
+    <>
+      {business.streetAddress && <span>{business.streetAddress}<br /></span>}
+      {footer.location}
+      {safeMapsUrl && (
+        <span className="mt-2 block">
+          <a href={safeMapsUrl} target="_blank" rel="noopener noreferrer" className={link}>
+            {labels.contact.openMaps}
+          </a>
+        </span>
+      )}
+    </>
+  );
   const rows = [
-    { Icon: MapPin, label: c.addressLabel, value: <>{business.streetAddress && <span>{business.streetAddress}<br /></span>}{footer.location}</> },
+    { Icon: MapPin, label: c.addressLabel, value: locationValue },
     { Icon: Phone, label: footer.phone, value: tel ? <a href={tel} className={link}>+{business.phoneE164}</a> : footer.notConfigured },
     { Icon: MessageCircle, label: footer.whatsapp, value: wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className={link}>+{business.whatsappE164}</a> : footer.notConfigured },
     ...(business.openingHours ? [{ Icon: Clock, label: c.hoursLabel, value: <>{business.openingHours}</> }] : []),
   ];
+
   return (
     <>
       <PageHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
@@ -44,6 +61,11 @@ export default async function ContactPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {safeMapsUrl && (
+            <a href={safeMapsUrl} target="_blank" rel="noopener noreferrer" className={`mt-8 inline-flex items-center gap-2 text-sm font-medium ${link}`}>
+              {labels.contact.openMaps}
+            </a>
+          )}
         </div>
         <div className="border border-stone bg-white p-6 sm:p-9">
           <h2 className="font-display text-2xl">{c.formTitle}</h2>

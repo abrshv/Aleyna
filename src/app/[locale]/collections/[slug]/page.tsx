@@ -8,9 +8,10 @@ import { buildMetadata } from "@/i18n/metadata";
 import { categoryLabel } from "@/lib/sheets/normalize";
 import { CatalogueView } from "@/components/catalogue/CatalogueView";
 import { ProductDetail } from "@/components/catalogue/ProductDetail";
+
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-/** A route serves both category pages (/collections/sofas) and product pages (/collections/sample-sofa). */
+/** A route serves both category pages (/collections/sofas) and product pages (/collections/product-slug). */
 export async function generateStaticParams() {
   const { products, categories } = await getCatalogueData();
   const slugs = [...categories.map((category) => category.slug), ...products.map((product) => product.slug)];
@@ -41,6 +42,20 @@ export default async function CollectionSlugPage({ params }: Props) {
   if (category) return <CatalogueView locale={locale} dict={dict} active={category.key} />;
   const product = data.products.find((item) => item.slug === slug);
   if (!product) notFound();
+
   const productCategory = data.categories.find((item) => item.key === product.category);
-  return <ProductDetail product={product} locale={locale} dict={dict} category={productCategory} />;
+  const relatedProducts = data.products
+    .filter((item) => item.id !== product.id && item.category === product.category)
+    .slice(0, 4);
+
+  return (
+    <ProductDetail
+      product={product}
+      locale={locale}
+      dict={dict}
+      category={productCategory}
+      relatedProducts={relatedProducts}
+      categories={data.categories}
+    />
+  );
 }
