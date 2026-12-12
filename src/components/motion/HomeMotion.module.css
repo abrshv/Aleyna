@@ -1,0 +1,70 @@
+.motionRoot {
+  position: static;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.progressTrack {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 59;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.progressBar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: var(--color-brand, #c91520);
+}
+
+/* These effects are scoped to homepage content, never the company navigation. */
+:global(#main section li a:hover img),
+:global(main section li a:hover img),
+:global(#main section a.group:hover img),
+:global(main section a.group:hover img) {
+  transform: scale(1.035);
+}
+
+:global(#main section a),
+:global(#main section button),
+:global(main section a),
+:global(main section button) {
+  transition:
+    color 280ms ease,
+    background-color 280ms ease,
+    border-color 280ms ease,
+    transform 280ms ease;
+}
+
+:global(#main section a:hover svg),
+:global(#main section button:hover svg),
+:global(main section a:hover svg),
+:global(main section button:hover svg) {
+  transform: translate(2px, -2px);
+  transition: transform 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressTrack {
+    display: none;
+  }
+
+  :global([data-aleyna-video]) {
+    display: none !important;
+  }
+
+  :global(#main section a),
+  :global(#main section button),
+  :global(main section a),
+  :global(main section button) {
+    transition: none !important;
+  }
+}

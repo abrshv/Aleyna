@@ -2,21 +2,28 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SitePhoto } from "@/components/ui/SitePhoto";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 /**
- * Photo-led ALEYNA homepage hero.
- * Mobile uses a full-bleed photograph with a contrast scrim and overlaid copy;
- * desktop uses the reference's split editorial layout with copy on the left.
+ * Full-bleed ALEYNA hero. SitePhoto is intentionally kept underneath the
+ * video so the existing configured hero photography remains the poster and
+ * the graceful fallback when autoplay is unavailable or the video is absent.
  */
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { hero } = dict;
 
   return (
-    <section className="mx-auto max-w-site px-0 sm:px-5 lg:px-8 lg:py-10">
-      {/* Mobile: full-bleed image with readable text overlay. */}
-      <div className="relative isolate min-h-[560px] overflow-hidden bg-charcoal sm:min-h-[620px] lg:hidden">
-        <div className="absolute inset-0 z-0">
+    <section
+      data-aleyna-hero
+      aria-labelledby="aleyna-hero-title"
+      className="relative isolate -mt-16 flex min-h-[calc(100svh+4rem)] overflow-hidden bg-charcoal lg:-mt-[4.5rem] lg:min-h-[calc(100svh+4.5rem)]"
+    >
+      <div
+        data-hero-media
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden"
+      >
+        <div data-hero-poster className="absolute inset-0 scale-[1.02]">
           <SitePhoto
             slot="hero"
             scene="living"
@@ -24,73 +31,84 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             priority
             alt={hero.imageAlt}
             sizes="100vw"
-            className="h-full w-full"
+            className="h-full w-full object-cover"
           />
         </div>
-        <div
+
+        <video
+          data-aleyna-video
           aria-hidden="true"
-          className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/35 to-black/10"
-        />
-        <div className="relative z-20 flex min-h-[560px] flex-col justify-end px-6 pb-10 pt-32 sm:min-h-[620px] sm:px-10 sm:pb-14">
-          <p className="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white/85">
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source
+            media="(max-width: 767px)"
+            src="/videos/aleyna-hero-mobile.mp4"
+            type="video/mp4"
+          />
+          <source src="/videos/aleyna-hero.mp4" type="video/mp4" />
+        </video>
+
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex min-h-[inherit] w-full max-w-site flex-col justify-end px-6 pb-24 pt-36 sm:px-10 sm:pb-28 lg:px-14 lg:pb-28">
+        <div className="max-w-3xl text-white">
+          <p
+            data-hero-intro
+            className="mb-5 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white/85 sm:text-xs"
+          >
             {dict.brand.tagline}
           </p>
-          <h1 className="max-w-xl font-display uppercase leading-[0.98] text-white">
-            <span className="block text-xl font-medium tracking-[0.12em] sm:text-2xl">
-              {hero.titleLine1}
+
+          <h1
+            id="aleyna-hero-title"
+            className="max-w-3xl font-display uppercase leading-[0.98] text-white"
+          >
+            <span data-hero-title-line className="mb-2 block overflow-hidden">
+              <span className="block text-xl font-medium tracking-[0.12em] sm:text-2xl lg:text-3xl">
+                {hero.titleLine1}
+              </span>
             </span>
-            <span className="mt-2 block text-[clamp(2.7rem,11vw,4.3rem)] font-semibold leading-[0.98] tracking-tight text-white">
-              {hero.titleLine2}
+            <span data-hero-title-line className="block overflow-hidden">
+              <span className="block text-[clamp(3rem,8vw,7.2rem)] font-semibold leading-[0.96] tracking-tight">
+                {hero.titleLine2}
+              </span>
             </span>
           </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
+
+          <p
+            data-hero-body
+            className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg"
+          >
             {hero.subtitle}
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+
+          <div
+            data-hero-actions
+            className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
+          >
             <ButtonLink href={`/${locale}/collections`} variant="light">
               {hero.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href={`/${locale}/contact`} variant="ghostLight">
+              {hero.ctaSecondary}
             </ButtonLink>
           </div>
         </div>
       </div>
 
-      {/* Desktop: calm editorial split, matching the supplied laptop reference. */}
-      <div className="hidden overflow-hidden bg-white lg:grid lg:min-h-[500px] lg:grid-cols-[0.88fr_1.12fr]">
-        <div className="flex flex-col justify-center px-10 py-14 xl:px-14 xl:py-16">
-          <p className="mb-5 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-walnut">
-            {dict.brand.tagline}
-          </p>
-          <h1 className="font-display uppercase leading-[0.98] text-charcoal">
-            <span className="block text-3xl font-medium tracking-[0.08em] xl:text-[2.1rem]">
-              {hero.titleLine1}
-            </span>
-            <span className="mt-2 block text-[clamp(3.5rem,5vw,5rem)] font-semibold leading-[0.96] tracking-tight text-brand-dark">
-              {hero.titleLine2}
-            </span>
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal/75">
-            {hero.subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href={`/${locale}/collections`}>
-              {hero.cta}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href={`/${locale}/contact`} variant="outline">
-              {hero.ctaSecondary}
-            </ButtonLink>
-          </div>
-        </div>
-        <SitePhoto
-          slot="hero"
-          scene="living"
-          landscape
-          priority
-          alt={hero.imageAlt}
-          sizes="(min-width:1280px) 760px, 58vw"
-          className="h-full min-h-[500px] w-full"
-        />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-white/80"
+      >
+        <ArrowDown className="h-4 w-4 animate-bounce" />
       </div>
     </section>
   );

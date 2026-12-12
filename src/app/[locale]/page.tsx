@@ -8,11 +8,14 @@ import { CustomSection } from "@/components/home/CustomSection";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { Hero } from "@/components/home/Hero";
 import { ValueStrip } from "@/components/home/ValueStrip";
+import { HomeMotion } from "@/components/motion/HomeMotion";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+
   const dict = getDictionary(locale);
+
   return (
     <>
       <Hero locale={locale} dict={dict} />
@@ -22,6 +25,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <BrandIntro locale={locale} dict={dict} />
       <CustomSection locale={locale} dict={dict} />
       <ContactCta locale={locale} dict={dict} />
+      <HomeMotion />
     </>
   );
 }

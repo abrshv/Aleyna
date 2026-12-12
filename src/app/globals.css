@@ -11,7 +11,6 @@
 
   --font-display: "Playfair Display", "Noto Serif Ethiopic Variable", "Noto Sans Ethiopic Variable", Georgia, serif;
   --font-sans: "Inter Variable", "Noto Sans Ethiopic Variable", system-ui, sans-serif;
-
   --radius-ui: 0.375rem;
   --radius-card: 0.25rem;
   --container-site: 80rem;
@@ -24,26 +23,85 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-
-/* Ethiopic scripts need taller line boxes than Latin. */
 :lang(am) body, :lang(ti) body { line-height: 1.75; }
 :lang(am) .font-display, :lang(ti) .font-display { line-height: 1.4; font-weight: 600; letter-spacing: 0; text-transform: none; }
-/* Ethiopic has no letter case and wide tracking breaks word shapes. */
 :lang(am) [class*="tracking-"], :lang(ti) [class*="tracking-"] { letter-spacing: 0.02em; }
 :lang(am) h1, :lang(am) h2, :lang(am) h3, :lang(ti) h1, :lang(ti) h2, :lang(ti) h3 { overflow-wrap: break-word; }
 p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
-
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 .on-brand :focus-visible { outline-color: #fff; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+/* Progressive enhancement: content is visible before JavaScript runs.
+   Reveal adds .in when an element enters the viewport; only then does motion play. */
+.reveal { opacity: 1; transform: none; }
+.reveal.in { animation: reveal-in 720ms var(--reveal-delay, 0ms) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.hero-rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* Cinematic first impression. Animations use transform and opacity to stay smooth. */
+.site-header { animation: header-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.header-logo-enter { animation: fade-slide-left 720ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.header-nav-enter { animation: fade-slide-up 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.header-controls-enter { animation: fade-slide-up 560ms 390ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-/* Scroll reveal: only hidden when JS is running (class set in layout head). */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.js .reveal.in { opacity: 1; transform: none; }
+.hero-visual { animation: hero-frame-enter 1050ms 120ms cubic-bezier(0.2, 0.75, 0.2, 1) both; }
+.hero-photo img { transform: scale(1.045); animation: hero-image-settle 1500ms 100ms cubic-bezier(0.2, 0.75, 0.2, 1) both, hero-image-drift 28s 2s ease-in-out infinite alternate; }
+.hero-desktop-copy .hero-kicker { animation: fade-slide-up 650ms 180ms both; }
+.hero-title-line { animation: fade-slide-up 820ms 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-title-line-delay { animation-delay: 390ms; }
+.hero-description { animation: fade-slide-up 760ms 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-actions { animation: fade-slide-up 760ms 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-mobile-copy-inner { animation: fade-slide-up 850ms 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-mobile-copy { background: linear-gradient(180deg, rgba(22, 17, 13, 0.02) 18%, rgba(22, 17, 13, 0.16) 44%, rgba(22, 17, 13, 0.76) 100%); }
+.hero-cta { transition: transform 260ms ease, background-color 260ms ease, color 260ms ease, border-color 260ms ease; }
+.hero-cta:hover { transform: translateY(-2px); }
+.hero-cta svg { transition: transform 260ms ease; }
+.hero-cta:hover svg { transform: translateX(4px); }
+
+.value-item { transition: color 250ms ease; }
+.value-icon { transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.value-item:hover .value-icon { transform: translateY(-3px) scale(1.06); }
+
+.mobile-menu-enter { transform-origin: top; animation: menu-enter 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes header-enter {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-slide-left {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-frame-enter {
+  from { opacity: 0.5; clip-path: inset(0 0 0 8%); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes hero-image-settle {
+  from { transform: scale(1.09); }
+  to { transform: scale(1.045); }
+}
+@keyframes hero-image-drift {
+  from { transform: scale(1.045) translate3d(0, 0, 0); }
+  to { transform: scale(1.09) translate3d(-0.5%, -0.4%, 0); }
+}
+@keyframes menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

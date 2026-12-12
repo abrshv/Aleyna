@@ -11,11 +11,12 @@ import { LanguageLinks, LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const pathname = usePathname();
-  // Menu state is tied to the page it was opened on, so navigating closes it without an effect.
   const [openFor, setOpenFor] = useState<string | null>(null);
   const open = openFor === pathname;
-  const setOpen = (v: boolean | ((o: boolean) => boolean)) => setOpenFor((cur) => ((typeof v === "function" ? v(cur === pathname) : v) ? pathname : null));
-  const isActive = (href: string) => (href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`));
+  const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
+    setOpenFor((cur) => ((typeof v === "function" ? v(cur === pathname) : v) ? pathname : null));
+  const isActive = (href: string) =>
+    href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`);
   const { nav, brand } = dict;
   const links = [
     { href: "", label: nav.home },
@@ -32,14 +33,15 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   }, []);
 
   return (
-    <header className="on-brand sticky top-0 z-40 bg-brand shadow-sm">
+    <header className="site-header on-brand sticky top-0 z-40 bg-brand shadow-sm">
       <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-6 px-5 lg:h-[4.5rem] lg:px-8">
-        <Logo locale={locale} name={brand.name} tagline={brand.tagline} />
-
+        <div className="header-logo-enter shrink-0">
+          <Logo locale={locale} name={brand.name} tagline={brand.tagline} />
+        </div>
         <nav aria-label={nav.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {links.map((l) => (
-              <li key={l.href}>
+            {links.map((l, index) => (
+              <li key={l.href} className="header-nav-enter" style={{ animationDelay: `${130 + index * 65}ms` }}>
                 <Link
                   href={`/${locale}${l.href}`}
                   aria-current={isActive(l.href) ? "page" : undefined}
@@ -51,10 +53,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             ))}
           </ul>
         </nav>
-
-        <div className="flex items-center gap-1 text-white">
-          {/* Links to the catalogue; live search arrives with the catalogue phase. */}
-          <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 hover:bg-white/10">
+        <div className="header-controls-enter flex items-center gap-1 text-white">
+          <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10">
             <Search className="h-5 w-5" aria-hidden="true" />
           </Link>
           <LanguageSwitcher locale={locale} label={nav.language} />
@@ -64,14 +64,18 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.closeMenu : nav.openMenu}
-            className="rounded-ui p-2 hover:bg-white/10 lg:hidden"
+            className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 lg:hidden"
           >
             {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
       </div>
-
-      <nav id="mobile-menu" aria-label={nav.mainNav} hidden={!open} className="border-t border-white/20 bg-brand-dark lg:hidden">
+      <nav
+        id="mobile-menu"
+        aria-label={nav.mainNav}
+        hidden={!open}
+        className={`mobile-menu-panel border-t border-white/20 bg-brand-dark lg:hidden ${open ? "mobile-menu-enter" : ""}`}
+      >
         <ul className="mx-auto max-w-site px-5 py-3">
           {links.map((l) => (
             <li key={l.href}>
