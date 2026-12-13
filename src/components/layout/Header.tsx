@@ -18,9 +18,15 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const isActive = (href: string) =>
     href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`);
   const { nav, brand } = dict;
+  const furnitureDesignsLabel = ({
+    en: "Furniture Designs",
+    am: "የቤት ዕቃ ዲዛይኖች",
+    ti: "ንድፊ ኣቑሑት ገዛ",
+  } as const)[locale];
   const links = [
     { href: "", label: nav.home },
     { href: "/collections", label: nav.collections },
+    { href: "/furniture-designs", label: furnitureDesignsLabel },
     { href: "/about", label: nav.about },
     { href: "/custom-made", label: nav.custom },
     { href: "/contact", label: nav.contact },

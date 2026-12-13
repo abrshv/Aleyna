@@ -50,7 +50,7 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
 .hero-visual { animation: hero-frame-enter 1050ms 120ms cubic-bezier(0.2, 0.75, 0.2, 1) both; }
 .hero-photo img { transform: scale(1.045); animation: hero-image-settle 1500ms 100ms cubic-bezier(0.2, 0.75, 0.2, 1) both, hero-image-drift 28s 2s ease-in-out infinite alternate; }
 .hero-desktop-copy .hero-kicker { animation: fade-slide-up 650ms 180ms both; }
-.hero-title-line { animation: fade-slide-up 820ms 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-title-line { animation: fade-slide-up 820ms 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;  }
 .hero-title-line-delay { animation-delay: 390ms; }
 .hero-description { animation: fade-slide-up 760ms 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero-actions { animation: fade-slide-up 760ms 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -104,4 +104,26 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.hero-title-gradient-block {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+
+  background-image: linear-gradient(
+    to top right,
+    #c91520 0%,
+    #c91520 30%,
+    #ffffff 50%,
+    #ffffff 100%
+  );
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }

@@ -1,3 +1,4 @@
+
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -5,9 +6,9 @@ import { SitePhoto } from "@/components/ui/SitePhoto";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
 /**
- * Full-bleed ALEYNA hero. SitePhoto is intentionally kept underneath the
- * video so the existing configured hero photography remains the poster and
- * the graceful fallback when autoplay is unavailable or the video is absent.
+ * Full-bleed ALEYNA hero.
+ * The existing video, poster image, content and navigation branding
+ * are preserved. The headline uses one continuous diagonal gradient.
  */
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { hero } = dict;
@@ -50,7 +51,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             src="/videos/aleyna-hero-mobile.mp4"
             type="video/mp4"
           />
-          <source src="/videos/aleyna-hero.mp4" type="video/mp4" />
+          <source
+            src="/videos/aleyna-hero.mp4"
+            type="video/mp4"
+          />
         </video>
 
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
@@ -66,16 +70,24 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             {dict.brand.tagline}
           </p>
 
+          {/* One continuous gradient across both headline lines */}
           <h1
             id="aleyna-hero-title"
-            className="max-w-3xl font-display uppercase leading-[0.98] text-white"
+            className="hero-title-gradient-block w-fit max-w-3xl font-display uppercase leading-[0.98]"
           >
-            <span data-hero-title-line className="mb-2 block overflow-hidden">
+            <span
+              data-hero-title-line
+              className="mb-2 block overflow-hidden"
+            >
               <span className="block text-xl font-medium tracking-[0.12em] sm:text-2xl lg:text-3xl">
                 {hero.titleLine1}
               </span>
             </span>
-            <span data-hero-title-line className="block overflow-hidden">
+
+            <span
+              data-hero-title-line
+              className="block overflow-hidden"
+            >
               <span className="block text-[clamp(3rem,8vw,7.2rem)] font-semibold leading-[0.96] tracking-tight">
                 {hero.titleLine2}
               </span>
@@ -93,11 +105,18 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             data-hero-actions
             className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
           >
-            <ButtonLink href={`/${locale}/collections`} variant="light">
+            <ButtonLink
+              href={`/${locale}/collections`}
+              variant="light"
+            >
               {hero.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href={`/${locale}/contact`} variant="ghostLight">
+
+            <ButtonLink
+              href={`/${locale}/contact`}
+              variant="ghostLight"
+            >
               {hero.ctaSecondary}
             </ButtonLink>
           </div>

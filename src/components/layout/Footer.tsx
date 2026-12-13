@@ -13,11 +13,16 @@ const socials = [
 ] as const;
 export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { footer, nav, brand, categories: categoryNames } = dict;
+  const furnitureDesignsLabel = ({
+    en: "Furniture Designs",
+    am: "የቤት ዕቃ ዲዛይኖች",
+    ti: "ንድፊ ኣቑሑት ገዛ",
+  } as const)[locale];
   const catalogueCategories = await getCategories();
   const tel = telHref();
   const wa = whatsappHref();
   const links = [
-    { href: "", label: nav.home }, { href: "/collections", label: nav.collections }, { href: "/about", label: nav.about },
+    { href: "", label: nav.home }, { href: "/collections", label: nav.collections }, { href: "/furniture-designs", label: furnitureDesignsLabel }, { href: "/about", label: nav.about },
     { href: "/custom-made", label: nav.custom }, { href: "/contact", label: nav.contact },
   ];
   const linkCls = "underline-offset-4 hover:text-white hover:underline";

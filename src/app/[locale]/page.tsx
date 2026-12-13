@@ -6,6 +6,7 @@ import { Collections } from "@/components/home/Collections";
 import { ContactCta } from "@/components/home/ContactCta";
 import { CustomSection } from "@/components/home/CustomSection";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
+import { FurnitureDesignsPreview } from "@/components/home/FurnitureDesignsPreview";
 import { Hero } from "@/components/home/Hero";
 import { ValueStrip } from "@/components/home/ValueStrip";
 import { HomeMotion } from "@/components/motion/HomeMotion";
@@ -21,6 +22,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero locale={locale} dict={dict} />
       <ValueStrip dict={dict} />
       <Collections locale={locale} dict={dict} />
+      <FurnitureDesignsPreview locale={locale} />
       <FeaturedProducts locale={locale} dict={dict} />
       <BrandIntro locale={locale} dict={dict} />
       <CustomSection locale={locale} dict={dict} />
