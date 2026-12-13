@@ -19,7 +19,7 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
   const copy = furnitureDesignCopy[locale];
   return (
     <div className="bg-ivory">
-      <section className="border-b border-charcoal/10 bg-white/55 py-14 sm:py-20">
+      <section className="border-b border-charcoal/10 bg-ivory py-14 sm:py-20">
         <div className="mx-auto max-w-site px-5 lg:px-8">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand">{copy.eyebrow}</p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.12] text-charcoal sm:text-5xl lg:text-6xl">{copy.title}</h1>

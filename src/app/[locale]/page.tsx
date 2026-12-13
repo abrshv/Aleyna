@@ -22,8 +22,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero locale={locale} dict={dict} />
       <ValueStrip dict={dict} />
       <Collections locale={locale} dict={dict} />
-      <FurnitureDesignsPreview locale={locale} />
       <FeaturedProducts locale={locale} dict={dict} />
+      <FurnitureDesignsPreview locale={locale} />
       <BrandIntro locale={locale} dict={dict} />
       <CustomSection locale={locale} dict={dict} />
       <ContactCta locale={locale} dict={dict} />

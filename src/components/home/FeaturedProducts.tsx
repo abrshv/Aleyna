@@ -13,7 +13,7 @@ export async function FeaturedProducts({ locale, dict }: { locale: Locale; dict:
   const featuredProducts = products.filter((product) => product.featured);
   if (!featuredProducts.length) return null;
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-ivory py-20 lg:py-28">
       <div className="mx-auto max-w-site px-5 lg:px-8">
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading eyebrow={f.eyebrow} title={f.title} />

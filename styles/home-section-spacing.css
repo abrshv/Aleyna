@@ -1,0 +1,27 @@
+/* ==========================================================
+   ALEYNA HOME SECTION SPACING UPDATE
+   Reduces only the vertical padding between homepage sections.
+   The hero, header, logo, text styles, colors and other pages
+   are intentionally untouched.
+========================================================== */
+
+/* Mobile: 40px top and bottom per section (80px between sections). */
+@supports selector(body:has(main > section[data-aleyna-hero])) {
+  body:has(main > section[data-aleyna-hero]) main > section:not([data-aleyna-hero]) {
+    padding-block: 2.5rem !important;
+  }
+
+  /* Tablet: 48px top and bottom per section. */
+  @media (min-width: 640px) {
+    body:has(main > section[data-aleyna-hero]) main > section:not([data-aleyna-hero]) {
+      padding-block: 3rem !important;
+    }
+  }
+
+  /* Desktop: 56px top and bottom per section (112px between sections). */
+  @media (min-width: 1024px) {
+    body:has(main > section[data-aleyna-hero]) main > section:not([data-aleyna-hero]) {
+      padding-block: 3.5rem !important;
+    }
+  }
+}

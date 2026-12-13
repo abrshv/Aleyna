@@ -12,7 +12,7 @@ export function ValueStrip({ dict }: { dict: Dictionary }) {
   ];
 
   return (
-    <section aria-label={values.label} className="border-y border-stone bg-white">
+    <section aria-label={values.label} className="border-y border-stone bg-ivory">
       <ul className="mx-auto grid max-w-site grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-stone">
         {items.map(({ Icon, text }, index) => (
           <li key={text} className="px-4 py-5 sm:py-7 lg:py-9">

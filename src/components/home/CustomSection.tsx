@@ -8,7 +8,7 @@ import { SitePhoto } from "@/components/ui/SitePhoto";
 export function CustomSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { custom: c } = dict;
   return (
-    <section className="bg-white">
+    <section className="bg-ivory">
       <div className="mx-auto grid max-w-site items-center gap-10 px-5 py-20 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-28">
         <Reveal className="order-2 lg:order-1">
           <SectionHeading eyebrow={c.eyebrow} title={c.title} />

@@ -4,7 +4,7 @@
 @theme {
   --color-brand: #c91520;
   --color-brand-dark: #a80f19;
-  --color-ivory: #f8f6f2;
+  --color-ivory: #ffffff;
   --color-charcoal: #292724;
   --color-walnut: #79583f;
   --color-stone: #e9e5df;
@@ -127,3 +127,27 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
+
+
+/* === ALEYNA HOME SECTION SPACING UPDATE: START === */
+/* Mobile: 40px top/bottom per homepage section. */
+@supports selector(body:has(main > section[data-aleyna-hero])) {
+  body:has(main > section[data-aleyna-hero]) main > section:not([data-aleyna-hero]) {
+    padding-block: 2.5rem !important;
+  }
+
+  /* Tablet: 48px top/bottom per homepage section. */
+  @media (min-width: 640px) {
+    body:has(main > section[data-aleyna-hero]) main > section:not([data-aleyna-hero]) {
+      padding-block: 3rem !important;
+    }
+  }
+
+  /* Desktop: 56px top/bottom per homepage section. */
+  @media (min-width: 1024px) {
+    body:has(main > section[data-aleyna-hero]) main > section:not([data-aleyna-hero]) {
+      padding-block: 3.5rem !important;
+    }
+  }
+}
+/* === ALEYNA HOME SECTION SPACING UPDATE: END === */
