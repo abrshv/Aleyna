@@ -2,22 +2,28 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
-import { getMadeToOrderDesigns } from "@/lib/sheets/catalogue";
+import { getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 import { DesignCatalogue } from "@/components/designs/DesignCatalogue";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = furnitureDesignCopy[locale];
-  return buildMetadata({ locale, path: "/furniture-designs", title: copy.navLabel, description: copy.description });
+  return buildMetadata({
+    locale,
+    path: "/furniture-designs",
+    title: copy.navLabel,
+    description: copy.description,
+  });
 }
 
 export default async function FurnitureDesignsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+
   const copy = furnitureDesignCopy[locale];
   const designs = await getMadeToOrderDesigns();
 

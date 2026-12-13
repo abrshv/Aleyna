@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Ruler } from "lucide-react";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
-import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/catalogue";
+import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
 import { DesignInquiryForm } from "@/components/designs/DesignInquiryForm";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -48,13 +48,14 @@ const specificationLabels: Record<Locale, {
 export default async function FurnitureDesignDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
+
   const design = await getMadeToOrderDesignBySlug(slug);
   if (!design) notFound();
 
   const copy = furnitureDesignCopy[locale];
   const labels = specificationLabels[locale];
   const images = [...new Set([design.imageUrl, ...design.gallery].filter((image): image is string => Boolean(image)))];
-  const priceText = design.priceType === "fixed" && design.priceEtb && design.priceEtb > 0
+  const priceText = design.priceType === "fixed" && design.priceEtb !== undefined && design.priceEtb > 0
     ? `ETB ${new Intl.NumberFormat("en-ET").format(design.priceEtb)}`
     : labels.quote;
 

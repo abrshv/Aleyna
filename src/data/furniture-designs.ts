@@ -1,25 +1,14 @@
-import type { Locale } from "@/i18n/config";
-import type { DesignFilter } from "./furniture-design-copy";
+/**
+ * Compatibility exports for existing ALEYNA components.
+ * The public Made to Order catalogue is now loaded from Google Sheets.
+ * This intentionally contains no local sample design records.
+ */
+export type {
+  FurnitureDesign,
+  FurnitureDesignCategory,
+} from "@/lib/sheets/made-to-order";
 
-export type FurnitureDesignCategory = Exclude<DesignFilter, "all">;
+import type { FurnitureDesign } from "@/lib/sheets/made-to-order";
 
-/** A made-to-order design normalized from the MadeToOrderDesigns sheet. */
-export type FurnitureDesign = {
-  id: string;
-  slug: string;
-  code: string;
-  category: Record<Locale, string>;
-  categoryFilter?: FurnitureDesignCategory;
-  name: Record<Locale, string>;
-  description: Record<Locale, string>;
-  imageUrl?: string;
-  gallery: string[];
-  material: Record<Locale, string>;
-  color: Record<Locale, string>;
-  dimensions: string;
-  customizationOptions: string[];
-  priceType: "fixed" | "quote";
-  priceEtb?: number;
-  leadTime: Record<Locale, string>;
-  order: number;
-};
+/** Empty compatibility value; do not use as a catalogue data source. */
+export const furnitureDesigns: FurnitureDesign[] = [];

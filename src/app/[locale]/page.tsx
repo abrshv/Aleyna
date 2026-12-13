@@ -11,6 +11,8 @@ import { Hero } from "@/components/home/Hero";
 import { ValueStrip } from "@/components/home/ValueStrip";
 import { HomeMotion } from "@/components/motion/HomeMotion";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -22,6 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ValueStrip dict={dict} />
       <Collections locale={locale} dict={dict} />
       <FeaturedProducts locale={locale} dict={dict} />
+      {/* Live Google Sheets MADE TO ORDER designs appear after Featured pieces. */}
       <FurnitureDesignsPreview locale={locale} />
       <BrandIntro locale={locale} dict={dict} />
       <CustomSection locale={locale} dict={dict} />

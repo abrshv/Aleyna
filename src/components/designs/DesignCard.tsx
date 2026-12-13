@@ -2,10 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ImageIcon } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import type { FurnitureDesign } from "@/data/furniture-designs";
+import type { FurnitureDesign } from "@/lib/sheets/made-to-order";
 import type { FurnitureDesignCopy } from "@/data/furniture-design-copy";
 
-export function DesignCard({ design, locale, copy }: { design: FurnitureDesign; locale: Locale; copy: FurnitureDesignCopy }) {
+export function DesignCard({
+  design,
+  locale,
+  copy,
+}: {
+  design: FurnitureDesign;
+  locale: Locale;
+  copy: FurnitureDesignCopy;
+}) {
   const image = design.imageUrl ?? design.gallery[0];
 
   return (

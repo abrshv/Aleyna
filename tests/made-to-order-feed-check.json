@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "madeToOrderDesigns": [
+    {
+      "id": "D002",
+      "slug": "upholstered-platform-bed",
+      "name_en": "Upholstered Platform Bed",
+      "category_en": "Beds",
+      "description_en": "A modern platform bed design with an upholstered headboard.",
+      "available_for_order": "TRUE",
+      "active": "TRUE",
+      "sort_order": "1",
+      "image_url": "",
+      "gallery_urls": ""
+    },
+    {
+      "id": "D003",
+      "slug": "modern-dining-table",
+      "name_en": "Modern Dining Table",
+      "category_en": "Dining Tables",
+      "description_en": "A clean-lined dining table design for family dining areas.",
+      "available_for_order": "TRUE",
+      "active": "TRUE",
+      "sort_order": "2",
+      "image_url": "",
+      "gallery_urls": ""
+    },
+    {
+      "id": "D004",
+      "slug": "sliding-door-wardrobe",
+      "name_en": "Sliding Door Wardrobe",
+      "category_en": "Wardrobes",
+      "description_en": "A practical wardrobe design with sliding doors and configurable storage.",
+      "available_for_order": "TRUE",
+      "active": "TRUE",
+      "sort_order": "3",
+      "image_url": "",
+      "gallery_urls": ""
+    },
+    {
+      "id": "",
+      "slug": "",
+      "name_en": "",
+      "available_for_order": "TRUE",
+      "active": "TRUE",
+      "sort_order": "4"
+    }
+  ]
+}

@@ -2,13 +2,19 @@
 
 import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
-import type { FurnitureDesign } from "@/data/furniture-designs";
+import type { FurnitureDesign } from "@/lib/sheets/made-to-order";
 import { furnitureDesignCopy, type DesignFilter } from "@/data/furniture-design-copy";
 import { DesignCard } from "./DesignCard";
 
 const filterOrder: DesignFilter[] = ["all", "living", "sofas", "bedroom", "dining", "storage"];
 
-export function DesignCatalogue({ locale, designs }: { locale: Locale; designs: FurnitureDesign[] }) {
+export function DesignCatalogue({
+  locale,
+  designs,
+}: {
+  locale: Locale;
+  designs: FurnitureDesign[];
+}) {
   const copy = furnitureDesignCopy[locale];
   const [active, setActive] = useState<DesignFilter>("all");
   const filtered = useMemo(
@@ -31,13 +37,18 @@ export function DesignCatalogue({ locale, designs }: { locale: Locale; designs: 
           </button>
         ))}
       </div>
+
       {filtered.length > 0 ? (
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((design) => <DesignCard key={design.slug} design={design} locale={locale} copy={copy} />)}
+          {filtered.map((design) => (
+            <DesignCard key={design.slug} design={design} locale={locale} copy={copy} />
+          ))}
         </div>
       ) : (
-        <p className="border border-charcoal/15 bg-white/50 p-8 text-sm text-charcoal/70">
-          {designs.length === 0 ? "No made-to-order designs are available yet." : "No designs are available in this category yet."}
+        <p className="border border-charcoal/15 bg-white p-8 text-sm text-charcoal/70">
+          {designs.length === 0
+            ? "No made-to-order designs are available yet. Please check back soon."
+            : "No designs are available in this category yet."}
         </p>
       )}
     </div>
