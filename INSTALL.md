@@ -1,47 +1,26 @@
-# ALEYNA Made to Order — final correction
+# ALEYNA Collections page update
 
-This fixes the previous incorrect patch. **Do not run** the older
-`apply-made-to-order-section-update.mjs` script again. That older script moved
-`CustomSection` and renamed its eyebrow; it did not move the actual design
-catalogue section.
+This ZIP contains the **complete replacement** for:
 
-## What this patch does
+`src/components/catalogue/CatalogueView.tsx`
 
-- Moves `FurnitureDesignsPreview` (the actual **MADE TO ORDER** catalogue)
-  immediately after `FeaturedProducts`.
-- Keeps `CustomSection` as the separate **Custom Made** inquiry section,
-  after `BrandIntro`.
-- Restores `custom.eyebrow` to `Custom Made` in `src/locales/en.ts` if the
-  older faulty patch had changed it to `Made to Order`.
-- Preserves the existing components, props, design data, images, links,
-  navigation, hero, and other homepage content.
-- Does not change spacing, colors, or brand styling.
+## Apply the change
 
-## Install
+1. Make a backup of your current `src/components/catalogue/CatalogueView.tsx`.
+2. Extract this ZIP into the root of your existing ALEYNA project, preserving the folders. Allow it to overwrite `src/components/catalogue/CatalogueView.tsx`.
+3. Run `npm run dev` and open `/en/collections` (also check `/am/collections` and `/ti/collections`).
 
-1. Extract this ZIP into the project root (the folder containing `package.json`).
-2. Run:
+## What changes
 
-   ```bash
-   node scripts/apply-made-to-order-final-fix.mjs
-   ```
+- Removes the large `Furniture for every room` category-card section, including the category photos, card names and card links.
+- Removes the now-unused `SitePhoto` import.
 
-3. The script reports the detected/corrected section order and creates backups
-   under `.aleyna-backups/made-to-order-final-fix/`.
-4. Test locally:
+## What stays working
 
-   ```bash
-   npm run dev
-   ```
+- Collections page heading and subtitle.
+- The All filter and category filter chips.
+- Category-specific collection routes.
+- Existing product catalogue, search/browser behavior, Google Sheets data source and empty state.
+- All translations and existing styling outside the removed section.
 
-   Check `/en`, `/am`, and `/ti`.
-5. Then run the project's checks and push the changes to GitHub to deploy on Netlify.
-
-## Roll back
-
-```bash
-node scripts/rollback-made-to-order-final-fix.mjs
-```
-
-The script is safe to run more than once. It only reports that no changes are
-needed when it verifies the actual requested order in the current file.
+No installer script is required. This ZIP provides the real component file directly, avoiding "already applied" installer checks.

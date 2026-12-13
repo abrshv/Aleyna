@@ -1,9 +1,7 @@
-# ALEYNA Made to Order Final Fix
+# ALEYNA Remove Collection Cards
 
-Correctly places the `FurnitureDesignsPreview` catalogue directly after
-`FeaturedProducts`, while keeping `CustomSection` as the separate Custom Made
-inquiry section. It also repairs the English Custom Made eyebrow if the earlier
-incorrect patch changed it.
+A direct component replacement for `src/components/catalogue/CatalogueView.tsx`.
 
-See `INSTALL.md` for instructions. This ZIP contains a targeted installer and
-rollback, not a full repository checkout.
+The category image-card grid and its "Furniture for every room" heading are removed from the Collections page. Category filter chips and the product catalogue remain intact.
+
+See `INSTALL.md` for installation.
