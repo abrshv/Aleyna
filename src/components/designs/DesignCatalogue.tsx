@@ -12,7 +12,7 @@ export function DesignCatalogue({ locale, designs }: { locale: Locale; designs: 
   const copy = furnitureDesignCopy[locale];
   const [active, setActive] = useState<DesignFilter>("all");
   const filtered = useMemo(
-    () => active === "all" ? designs : designs.filter((design) => design.category === active),
+    () => active === "all" ? designs : designs.filter((design) => design.categoryFilter === active),
     [active, designs],
   );
 
@@ -36,7 +36,9 @@ export function DesignCatalogue({ locale, designs }: { locale: Locale; designs: 
           {filtered.map((design) => <DesignCard key={design.slug} design={design} locale={locale} copy={copy} />)}
         </div>
       ) : (
-        <p className="border border-charcoal/15 bg-white/50 p-8 text-sm text-charcoal/70">No designs are available in this category yet.</p>
+        <p className="border border-charcoal/15 bg-white/50 p-8 text-sm text-charcoal/70">
+          {designs.length === 0 ? "No made-to-order designs are available yet." : "No designs are available in this category yet."}
+        </p>
       )}
     </div>
   );

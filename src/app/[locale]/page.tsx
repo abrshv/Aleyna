@@ -16,7 +16,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-
   return (
     <>
       <Hero locale={locale} dict={dict} />

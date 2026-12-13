@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
-import { furnitureDesigns } from "@/data/furniture-designs";
+import { getMadeToOrderDesigns } from "@/lib/sheets/catalogue";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 import { DesignCatalogue } from "@/components/designs/DesignCatalogue";
+
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,6 +19,8 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = furnitureDesignCopy[locale];
+  const designs = await getMadeToOrderDesigns();
+
   return (
     <div className="bg-ivory">
       <section className="border-b border-charcoal/10 bg-ivory py-14 sm:py-20">
@@ -40,7 +44,7 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
             <h2 className="font-display text-2xl text-charcoal">{copy.noticeTitle}</h2>
             <p className="max-w-4xl text-sm leading-relaxed text-charcoal/65">{copy.noticeText}</p>
           </div>
-          <DesignCatalogue locale={locale} designs={furnitureDesigns} />
+          <DesignCatalogue locale={locale} designs={designs} />
         </div>
       </section>
     </div>

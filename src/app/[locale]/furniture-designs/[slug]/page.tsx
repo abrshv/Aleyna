@@ -1,22 +1,26 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Ruler } from "lucide-react";
-import { isLocale } from "@/i18n/config";
+import { isLocale, type Locale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
-import { FurnitureArt } from "@/components/ui/FurnitureArt";
+import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/catalogue";
 import { DesignInquiryForm } from "@/components/designs/DesignInquiryForm";
-import { furnitureDesigns, getFurnitureDesign } from "@/data/furniture-designs";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 
+export const revalidate = 300;
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
-  return furnitureDesigns.map((design) => ({ slug: design.slug }));
+  const designs = await getMadeToOrderDesigns();
+  return designs.map((design) => ({ slug: design.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const design = getFurnitureDesign(slug);
+  const design = await getMadeToOrderDesignBySlug(slug);
   if (!design) return {};
   return buildMetadata({
     locale,
@@ -26,12 +30,34 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
+const specificationLabels: Record<Locale, {
+  category: string;
+  material: string;
+  color: string;
+  dimensions: string;
+  customization: string;
+  leadTime: string;
+  price: string;
+  quote: string;
+}> = {
+  en: { category: "Category", material: "Materials", color: "Colors", dimensions: "Dimensions", customization: "Customization options", leadTime: "Production lead time", price: "Price", quote: "Request a quote" },
+  am: { category: "ምድብ", material: "ቁሳቁሶች", color: "ቀለሞች", dimensions: "መጠን", customization: "የማበጀት አማራጮች", leadTime: "የማምረቻ ጊዜ", price: "ዋጋ", quote: "ዋጋ ይጠይቁ" },
+  ti: { category: "ምድብ", material: "ንብረት", color: "ሕብርታት", dimensions: "መጠን", customization: "ናይ ምትኽኻል ኣማራጺታት", leadTime: "ግዜ ምህርቲ", price: "ዋጋ", quote: "ዋጋ ሕተቱ" },
+};
+
 export default async function FurnitureDesignDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  const design = getFurnitureDesign(slug);
+  const design = await getMadeToOrderDesignBySlug(slug);
   if (!design) notFound();
+
   const copy = furnitureDesignCopy[locale];
+  const labels = specificationLabels[locale];
+  const images = [...new Set([design.imageUrl, ...design.gallery].filter((image): image is string => Boolean(image)))];
+  const priceText = design.priceType === "fixed" && design.priceEtb && design.priceEtb > 0
+    ? `ETB ${new Intl.NumberFormat("en-ET").format(design.priceEtb)}`
+    : labels.quote;
+
   return (
     <div className="bg-ivory py-10 sm:py-14">
       <div className="mx-auto max-w-site px-5 lg:px-8">
@@ -40,9 +66,22 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
         </Link>
         <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div>
-            <div className="aspect-[4/3] overflow-hidden bg-stone sm:aspect-[5/4]">
-              <FurnitureArt scene={design.scene} landscape label={`${design.name[locale]} — ${copy.conceptLabel}`} />
+            <div className="relative aspect-[4/3] overflow-hidden bg-stone sm:aspect-[5/4]">
+              {images[0] ? (
+                <Image src={images[0]} alt={design.name[locale]} fill unoptimized sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" priority />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-charcoal/50">{copy.conceptLabel}</div>
+              )}
             </div>
+            {images.length > 1 && (
+              <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                {images.slice(1).map((image, index) => (
+                  <div key={image} className="relative aspect-[4/3] overflow-hidden bg-stone">
+                    <Image src={image} alt={`${design.name[locale]} ${index + 2}`} fill unoptimized sizes="(max-width: 640px) 30vw, 15vw" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="mt-5 flex flex-wrap items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-walnut">
               <span className="bg-white px-3 py-2">{copy.conceptLabel}</span>
               <span className="bg-white px-3 py-2">{copy.madeToOrder}</span>
@@ -55,7 +94,23 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
                 <h2 className="font-display text-xl text-charcoal">{copy.specificationsTitle}</h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{copy.specificationsText}</p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-walnut">{copy.designCode}: {design.code}</p>
+              <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+                {[
+                  [labels.category, design.category[locale]],
+                  [labels.material, design.material[locale]],
+                  [labels.color, design.color[locale]],
+                  [labels.dimensions, design.dimensions],
+                  [labels.customization, design.customizationOptions.join(", ")],
+                  [labels.leadTime, design.leadTime[locale]],
+                  [labels.price, priceText],
+                ].filter((entry) => Boolean(entry[1])).map(([label, value]) => (
+                  <div key={label} className="border-b border-charcoal/10 pb-3">
+                    <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-walnut">{label}</dt>
+                    <dd className="mt-1 text-sm text-charcoal">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-walnut">{copy.designCode}: {design.code}</p>
             </div>
           </div>
           <aside className="h-fit border border-charcoal/10 bg-white p-5 sm:p-7 lg:sticky lg:top-24">

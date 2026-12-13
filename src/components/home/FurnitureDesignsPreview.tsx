@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import { furnitureDesigns } from "@/data/furniture-designs";
+import { getMadeToOrderDesigns } from "@/lib/sheets/catalogue";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 import { DesignCard } from "@/components/designs/DesignCard";
 
-export function FurnitureDesignsPreview({ locale }: { locale: Locale }) {
+/** Homepage preview: the first three active/orderable rows by sort_order. */
+export async function FurnitureDesignsPreview({ locale }: { locale: Locale }) {
   const copy = furnitureDesignCopy[locale];
-  const featured = furnitureDesigns.filter((design) => design.featured).slice(0, 3);
+  const designs = (await getMadeToOrderDesigns()).slice(0, 3);
+
+  // Do not render illustrative or empty cards when the sheet has no orderable designs.
+  if (designs.length === 0) return null;
+
   return (
     <section className="bg-ivory py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-site px-5 lg:px-8">
@@ -22,7 +27,7 @@ export function FurnitureDesignsPreview({ locale }: { locale: Locale }) {
           </Link>
         </div>
         <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((design) => <DesignCard key={design.slug} design={design} locale={locale} copy={copy} />)}
+          {designs.map((design) => <DesignCard key={design.slug} design={design} locale={locale} copy={copy} />)}
         </div>
       </div>
     </section>

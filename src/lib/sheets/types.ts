@@ -18,6 +18,7 @@ export type AppsScriptPayload = {
   updatedAt?: string;
   products?: unknown[];
   categories?: unknown[];
+  madeToOrderDesigns?: unknown[];
   message?: string;
 };
 
