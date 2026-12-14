@@ -19,8 +19,8 @@ The overlay contains the Phase 4 source files as well as the Phase 5 replacement
 - The all-collections page now displays category image cards before the product grid.
 - Category chips continue to filter the catalogue.
 - Catalogue search continues to match English, Amharic and Tigrinya names.
-- Sorting is added: recommended, name A-Z, lowest price first, and highest price first. Products without a price remain at the end of price sorts.
-- Product detail pages retain the Phase 4 remote photo gallery and now show up to four related products from the same category.
+- Catalogue sorting offers Recommended, Featured, Name A–Z, Name Z–A, and Custom Order. Recommended prioritizes featured products and then follows Google Sheets sort_order.
+- Product detail pages retain the Phase 4 remote photo gallery, do not display prices, and show up to four related products from the same category.
 - Product inquiries from cards and detail pages include the localized product name and the product page URL in the WhatsApp message.
 - If no WhatsApp number is configured, the interface directs customers to Contact and explains that WhatsApp is not configured.
 - Contact and custom-made forms include a preferred reply-language selector.

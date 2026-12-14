@@ -1,0 +1,30 @@
+/* ALEYNA page-title headers: supplied navy texture and white text.
+   Target is the shared PageHeader only. The red global navigation and
+   homepage hero are intentionally not affected. */
+[data-aleyna-page-header] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff !important;
+  background-color: #1f3049 !important;
+  background-image:
+    linear-gradient(rgba(16, 31, 51, 0.14), rgba(16, 31, 51, 0.14)),
+    url("/images/page-header-bg.png") !important;
+  background-position: center, left top !important;
+  background-size: cover, 238px 176px !important;
+  background-repeat: no-repeat, repeat !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-aleyna-page-header] :is(h1, h2, h3, p, span, small, a, label, li, button) {
+  color: #ffffff !important;
+}
+
+[data-aleyna-page-header] :is(svg) {
+  color: #ffffff !important;
+  stroke: currentColor;
+}
+
+[data-aleyna-page-header] :is(hr, [class*="border-"]) {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}

@@ -36,8 +36,8 @@ export const ti: DeepPartial<Dictionary> = {
   featured: {
     eyebrow: "ዝተመረጹ", title: "ዝተመረጹ ምርታት",
     sampleNotice: "ከም ቅድመ ዕይታ ዲዛይን ዝቐረቡ ግዚያዊ ናሙና ምርታት እዮም። ሓቀኛ ካታሎግ ይትክኦም።",
-    sampleTag: "ናሙና", priceOnRequest: "ዋጋ ብሕቶ", currency: "ብር",
-    viewDetails: "ዝርዝር ርአዩ", inquire: "ሕተቱ",
+    sampleTag: "ናሙና",
+    viewDetails: "ዝርዝር ርአዩ", inquire: "ብዛዕባ እዚ ምርቲ ሕተቱ",
     inquiryText: "ሰላም ኣለይና፣ ብዛዕባ እዚ ምርቲ ክሓትት ደሊ ኣሎኹ፦", viewAll: "ኩሎም ምርታት ርአዩ",
   },
   about: {
@@ -76,7 +76,7 @@ export const ti: DeepPartial<Dictionary> = {
     errorTitle: "ካታሎግ ምጽዓን ኣይተኻኣለን", errorBody: "በጃኹም ድሕሪ ቁሩብ ግዜ ደጊም ፈትኑ።",
   },
   product: {
-    category: "ዓይነት", price: "ዋጋ", description: "መግለጺ", details: "ዝርዝር",
+    category: "ዓይነት", description: "መግለጺ", details: "ዝርዝር",
     material: "ጥረ ነገር", color: "ሕብሪ", dimensions: "ዓቐን", availability: "ምርካብ",
     available: "ይርከብ", unavailable: "ሕጂ ኣይርከብን",
     inquire: "ብዛዕባ እዚ ምርቲ ሕተቱ", call: "ደውሉልና", backToCollection: "ናብ ክምችታት ተመለስ",

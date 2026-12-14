@@ -7,7 +7,6 @@ import {
   normalizeGallery,
   normalizeImageUrl,
   normalizeOrder,
-  normalizePrice,
 } from "./normalize";
 
 function localized(row: Record<string, unknown>, field: string): Record<Locale, string> {
@@ -52,7 +51,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
 
   const category = localized(row, "category");
   const imageUrl = normalizeImageUrl(row.image_url);
-  const priceType = cleanText(row.price_type)?.toLowerCase() === "fixed" ? "fixed" : "quote";
 
   return {
     id,
@@ -68,8 +66,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
     color: localized(row, "color"),
     dimensions: cleanText(row.dimensions) ?? "",
     customizationOptions: splitOptions(row.customization_options),
-    priceType,
-    priceEtb: normalizePrice(row.price_etb),
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };

@@ -16,8 +16,6 @@ export type FurnitureDesign = {
   color: Record<Locale, string>;
   dimensions: string;
   customizationOptions: string[];
-  priceType: "fixed" | "quote";
-  priceEtb?: number;
   leadTime: Record<Locale, string>;
   order: number;
 };
@@ -99,13 +97,6 @@ function splitOptions(value: unknown): string[] {
   return [...new Set(text.split(/[|,;\n]+/).map((item) => item.trim()).filter(Boolean))];
 }
 
-function normalizePrice(value: unknown): number | undefined {
-  const text = cleanText(value);
-  if (!text) return undefined;
-  const parsed = Number(text.replace(/[\s,]/g, ""));
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
-}
-
 function normalizeOrder(value: unknown): number {
   const parsed = Number(cleanText(value) ?? "");
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 999999;
@@ -133,7 +124,6 @@ export function normalizeMadeToOrderRow(value: unknown): FurnitureDesign | null 
   const category = localized(row, "category");
   const imageUrl = safeImageUrl(row.image_url);
   const gallery = galleryUrls(row.gallery_urls);
-  const priceType = cleanText(row.price_type)?.toLowerCase() === "fixed" ? "fixed" : "quote";
 
   return {
     id,
@@ -149,8 +139,6 @@ export function normalizeMadeToOrderRow(value: unknown): FurnitureDesign | null 
     color: localized(row, "color"),
     dimensions: cleanText(row.dimensions) ?? "",
     customizationOptions: splitOptions(row.customization_options),
-    priceType,
-    priceEtb: normalizePrice(row.price_etb),
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };

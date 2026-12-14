@@ -37,8 +37,8 @@ export const en = {
   featured: {
     eyebrow: "Featured", title: "Featured pieces",
     sampleNotice: "Temporary sample products shown as a design preview. The real catalogue will replace them.",
-    sampleTag: "Sample", priceOnRequest: "Price on request", currency: "ETB",
-    viewDetails: "View Details", inquire: "Inquire",
+    sampleTag: "Sample",
+    viewDetails: "View Details", inquire: "Inquire About This Product",
     inquiryText: "Hello ALEYNA, I would like to ask about:", viewAll: "View all products",
   },
   about: {

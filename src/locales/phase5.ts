@@ -2,7 +2,14 @@ import type { Locale } from "@/i18n/config";
 
 /** Extra UI copy added in Phase 5. Keep all three languages in sync. */
 export const phase5Labels: Record<Locale, {
-  catalogue: { sortLabel: string; sortRecommended: string; sortNameAsc: string; sortPriceAsc: string; sortPriceDesc: string };
+  catalogue: {
+    sortLabel: string;
+    sortRecommended: string;
+    sortFeatured: string;
+    sortNameAsc: string;
+    sortNameDesc: string;
+    sortCustomOrder: string;
+  };
   product: { inquiryProduct: string; inquiryUrl: string; inquiryRequest: string; whatsappNotConfigured: string; relatedTitle: string };
   contact: { openMaps: string };
   form: {
@@ -18,9 +25,10 @@ export const phase5Labels: Record<Locale, {
     catalogue: {
       sortLabel: "Sort products",
       sortRecommended: "Recommended",
+      sortFeatured: "Featured",
       sortNameAsc: "Name: A to Z",
-      sortPriceAsc: "Price: Low to high",
-      sortPriceDesc: "Price: High to low",
+      sortNameDesc: "Name: Z to A",
+      sortCustomOrder: "Custom Order",
     },
     product: {
       inquiryProduct: "Product",
@@ -43,9 +51,10 @@ export const phase5Labels: Record<Locale, {
     catalogue: {
       sortLabel: "ምርቶችን ደርድር",
       sortRecommended: "የተመከረ",
+      sortFeatured: "ተለይተው የቀረቡ",
       sortNameAsc: "ስም፦ ከ A እስከ Z",
-      sortPriceAsc: "ዋጋ፦ ከዝቅተኛ ወደ ከፍተኛ",
-      sortPriceDesc: "ዋጋ፦ ከከፍተኛ ወደ ዝቅተኛ",
+      sortNameDesc: "ስም፦ ከ Z እስከ A",
+      sortCustomOrder: "በተበጀ ቅደም ተከተል",
     },
     product: {
       inquiryProduct: "ምርት",
@@ -68,9 +77,10 @@ export const phase5Labels: Record<Locale, {
     catalogue: {
       sortLabel: "ምርታት ደርድሩ",
       sortRecommended: "ዝተመከረ",
+      sortFeatured: "ፍሉይ ተመሪጾም ዝቐረቡ",
       sortNameAsc: "ስም፦ ካብ A ክሳብ Z",
-      sortPriceAsc: "ዋጋ፦ ካብ ትሑት ናብ ልዑል",
-      sortPriceDesc: "ዋጋ፦ ካብ ልዑል ናብ ትሑት",
+      sortNameDesc: "ስም፦ ካብ Z ክሳብ A",
+      sortCustomOrder: "ብተመደበ ቅደም ተኸተል",
     },
     product: {
       inquiryProduct: "ምርቲ",

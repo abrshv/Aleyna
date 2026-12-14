@@ -19,15 +19,15 @@ A combined Phase 4 + Phase 5 source overlay for the existing ALEYNA Next.js repo
 - Sheet-driven category cards on the all-collections page.
 - Existing category links/filter chips.
 - Search across the product name fields for English, Amharic and Tigrinya.
-- Sorting by recommended order, localized name, ascending price and descending price.
-- Products without a price remain at the bottom of price sorts.
+- Sorting by Recommended, Featured, Name A–Z, Name Z–A and Custom Order.
+- Product and made-to-order design prices are not displayed. The public Apps Script feeds do not expose the internal price columns.
 - Existing loading/error/empty-state components are retained.
 
 ### Product details
 
 - Existing Phase 4 remote main image and thumbnail gallery.
 - Product name and description localized to the selected route.
-- Price, material, colour, dimensions and availability.
+- Material, colour, dimensions and availability. Prices are not displayed.
 - Up to four related products from the same category.
 - Product-specific WhatsApp inquiry containing the localized product name and its full page URL.
 - Clear Contact-page fallback when a WhatsApp number has not been configured.

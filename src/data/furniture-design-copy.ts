@@ -43,13 +43,13 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
   en: {
     navLabel: "Furniture Designs",
     eyebrow: "MADE TO ORDER",
-    title: "A design you love, made for your space.",
+    title: "Custom Furniture",
     description: "Explore furniture design concepts and request the pieces you would like ALEYNA to make. Share your preferred dimensions, colours and finishes, then discuss the details with the team.",
     madeToOrder: "Made to order",
     stepsTitle: "From design to your home",
     steps: ["Choose a design", "Share your preferred size and finish", "ALEYNA reviews your request and confirms the quotation and production details"],
     noticeTitle: "Made-to-order, not ready stock",
-    noticeText: "These design previews are illustrative. Final dimensions, materials, finishes, price and production feasibility are confirmed with ALEYNA before an order is accepted.",
+    noticeText: "These design previews are illustrative. Final dimensions, materials, finishes and production feasibility are confirmed with ALEYNA before an order is accepted.",
     conceptLabel: "Design concept",
     viewDesign: "Explore design",
     viewAll: "Explore all designs",
@@ -72,7 +72,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
   am: {
     navLabel: "የቤት ዕቃ ዲዛይኖች",
     eyebrow: "በትዕዛዝ የሚሠራ",
-    title: "የወደዱት ዲዛይን፣ ለቤትዎ የሚዘጋጅ።",
+    title: "በትዕዛዝ የሚሠሩ የቤት ዕቃዎች",
     description: "ALEYNA እንዲያዘጋጅልዎ የሚፈልጉትን የቤት ዕቃ ዲዛይኖች ይመልከቱ። የሚፈልጉትን መጠን፣ ቀለምና ጨርቅ ያጋሩ፣ ከዚያም ዝርዝሩን ከቡድኑ ጋር ይወያዩ።",
     madeToOrder: "በትዕዛዝ የሚዘጋጅ",
     stepsTitle: "ከዲዛይን እስከ ቤትዎ",
@@ -89,7 +89,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
   ti: {
     navLabel: "ንድፊ ኣቑሑት ገዛ",
     eyebrow: "ብትእዛዝ ዝዳሎ",
-    title: "ዝፈተኹሞ ንድፊ፣ ንቦታኹም ዝዳሎ።",
+    title: "ብትእዛዝ ዝስርሑ ኣቑሑት ገዛ",
     description: "ALEYNA ክሰርሖ እትደልዩዎ ንድፍታት ኣቑሑት ገዛ ተመልከቱ። ዝመረጽኩሞ መጠን፣ ሕብሪን ኣጨራርሓን ኣካፍሉ፣ ድሕሪኡ ዝርዝሩ ምስ ጉጅለ ዘትዩ።",
     madeToOrder: "ብትእዛዝ ዝዳሎ",
     stepsTitle: "ካብ ንድፊ ናብ ገዛኹም",

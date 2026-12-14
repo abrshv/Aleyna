@@ -37,12 +37,10 @@ const specificationLabels: Record<Locale, {
   dimensions: string;
   customization: string;
   leadTime: string;
-  price: string;
-  quote: string;
 }> = {
-  en: { category: "Category", material: "Materials", color: "Colors", dimensions: "Dimensions", customization: "Customization options", leadTime: "Production lead time", price: "Price", quote: "Request a quote" },
-  am: { category: "ምድብ", material: "ቁሳቁሶች", color: "ቀለሞች", dimensions: "መጠን", customization: "የማበጀት አማራጮች", leadTime: "የማምረቻ ጊዜ", price: "ዋጋ", quote: "ዋጋ ይጠይቁ" },
-  ti: { category: "ምድብ", material: "ንብረት", color: "ሕብርታት", dimensions: "መጠን", customization: "ናይ ምትኽኻል ኣማራጺታት", leadTime: "ግዜ ምህርቲ", price: "ዋጋ", quote: "ዋጋ ሕተቱ" },
+  en: { category: "Category", material: "Materials", color: "Colors", dimensions: "Dimensions", customization: "Customization options", leadTime: "Production lead time" },
+  am: { category: "ምድብ", material: "ቁሳቁሶች", color: "ቀለሞች", dimensions: "መጠን", customization: "የማበጀት አማራጮች", leadTime: "የማምረቻ ጊዜ" },
+  ti: { category: "ምድብ", material: "ንብረት", color: "ሕብርታት", dimensions: "መጠን", customization: "ናይ ምትኽኻል ኣማራጺታት", leadTime: "ግዜ ምህርቲ" },
 };
 
 export default async function FurnitureDesignDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -55,10 +53,6 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
   const copy = furnitureDesignCopy[locale];
   const labels = specificationLabels[locale];
   const images = [...new Set([design.imageUrl, ...design.gallery].filter((image): image is string => Boolean(image)))];
-  const priceText = design.priceType === "fixed" && design.priceEtb !== undefined && design.priceEtb > 0
-    ? `ETB ${new Intl.NumberFormat("en-ET").format(design.priceEtb)}`
-    : labels.quote;
-
   return (
     <div className="bg-ivory py-10 sm:py-14">
       <div className="mx-auto max-w-site px-5 lg:px-8">
@@ -103,7 +97,6 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
                   [labels.dimensions, design.dimensions],
                   [labels.customization, design.customizationOptions.join(", ")],
                   [labels.leadTime, design.leadTime[locale]],
-                  [labels.price, priceText],
                 ].filter((entry) => Boolean(entry[1])).map(([label, value]) => (
                   <div key={label} className="border-b border-charcoal/10 pb-3">
                     <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-walnut">{label}</dt>

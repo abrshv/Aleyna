@@ -12,8 +12,8 @@ The repository already contained the localized `/en`, `/am`, and `/ti` routes; h
 
 - All-collections page now adds image-led category cards while preserving category links and filtering.
 - Catalogue search continues to match product names in all three languages.
-- Added recommended, localized name, and ascending/descending price sorting. Missing prices stay at the end of price sorts.
-- Product detail continues to use the Phase 4 remote image gallery, display price/specification/availability, and now displays up to four related products from the same category.
+- Catalogue sorting now offers Recommended, Featured, Name A–Z, Name Z–A, and Custom Order. Recommended prioritizes featured products, then follows Google Sheets sort_order.
+- Product detail continues to use the Phase 4 remote image gallery, displays specifications and availability without prices, and displays up to four related products from the same category.
 - Product inquiries from product cards and product details now include the product name and full product URL in the localized WhatsApp message.
 - If WhatsApp is not configured, the customer is directed to Contact and sees an explicit configuration message.
 - Contact and custom inquiry forms include a preferred reply-language selector.

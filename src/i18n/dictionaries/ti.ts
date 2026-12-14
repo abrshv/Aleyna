@@ -35,8 +35,8 @@ export const ti: Dictionary = {
   featured: {
     eyebrow: "ዝተመረጹ", title: "ዝተመረጹ ምርታት",
     sampleNotice: "ከም ቅድመ ዕይታ ዲዛይን ዝቐረቡ ግዚያዊ ናሙና ምርታት እዮም። ሓቀኛ ካታሎግ ይትክኦም።",
-    sampleTag: "ናሙና", priceOnRequest: "ዋጋ ብሕቶ", currency: "ብር",
-    viewDetails: "ዝርዝር ርአዩ", inquire: "ሕተቱ",
+    sampleTag: "ናሙና",
+    viewDetails: "ዝርዝር ርአዩ", inquire: "ብዛዕባ እዚ ምርቲ ሕተቱ",
     inquiryText: "ሰላም ኣለይና፣ ብዛዕባ እዚ ምርቲ ክሓትት ደሊ ኣሎኹ፦", viewAll: "ኩሎም ምርታት ርአዩ",
   },
   about: {

@@ -106,7 +106,7 @@ Verify:
 - Set `active=TRUE` to publish; `active=FALSE` to hide.
 - Set `featured=TRUE` to feature a product.
 - Set `available=FALSE` to show the unavailable status.
-- Use blank `price_etb` for price-on-request; do not enter zero to hide price.
+- `price_etb` is optional and internal only. The public Apps Script feed does not return it, and the website does not display prices.
 - Use direct, public HTTPS image URLs. A regular Google Drive sharing page may not be a direct image URL.
 - The Next.js catalogue fetch revalidates every five minutes, so ordinary spreadsheet edits do not require a site redeploy.
 

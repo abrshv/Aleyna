@@ -36,8 +36,8 @@ export const am: DeepPartial<Dictionary> = {
   featured: {
     eyebrow: "ተመራጭ", title: "ተመራጭ ምርቶች",
     sampleNotice: "ለዲዛይን ቅድመ እይታ የቀረቡ ጊዜያዊ የናሙና ምርቶች ናቸው። እውነተኛው ካታሎግ ይተካቸዋል።",
-    sampleTag: "ናሙና", priceOnRequest: "ዋጋ በጥያቄ", currency: "ብር",
-    viewDetails: "ዝርዝር ይመልከቱ", inquire: "ይጠይቁ",
+    sampleTag: "ናሙና",
+    viewDetails: "ዝርዝር ይመልከቱ", inquire: "ስለዚህ ምርት ይጠይቁ",
     inquiryText: "ሰላም አለይና፣ ስለዚህ ምርት መጠየቅ እፈልጋለሁ፦", viewAll: "ሁሉንም ምርቶች ይመልከቱ",
   },
   about: {
@@ -76,7 +76,7 @@ export const am: DeepPartial<Dictionary> = {
     errorTitle: "ካታሎጉን መጫን አልተቻለም", errorBody: "እባክዎ ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
   },
   product: {
-    category: "ምድብ", price: "ዋጋ", description: "መግለጫ", details: "ዝርዝር",
+    category: "ምድብ", description: "መግለጫ", details: "ዝርዝር",
     material: "ቁሳቁስ", color: "ቀለም", dimensions: "መጠን", availability: "ተገኝነት",
     available: "ይገኛል", unavailable: "አሁን አይገኝም",
     inquire: "ስለዚህ ምርት ይጠይቁ", call: "ይደውሉልን", backToCollection: "ወደ ስብስቦች ተመለስ",

@@ -35,8 +35,8 @@ export const am: Dictionary = {
   featured: {
     eyebrow: "ተመራጭ", title: "ተመራጭ ምርቶች",
     sampleNotice: "ለዲዛይን ቅድመ እይታ የቀረቡ ጊዜያዊ የናሙና ምርቶች ናቸው። እውነተኛው ካታሎግ ይተካቸዋል።",
-    sampleTag: "ናሙና", priceOnRequest: "ዋጋ በጥያቄ", currency: "ብር",
-    viewDetails: "ዝርዝር ይመልከቱ", inquire: "ይጠይቁ",
+    sampleTag: "ናሙና",
+    viewDetails: "ዝርዝር ይመልከቱ", inquire: "ስለዚህ ምርት ይጠይቁ",
     inquiryText: "ሰላም አለይና፣ ስለዚህ ምርት መጠየቅ እፈልጋለሁ፦", viewAll: "ሁሉንም ምርቶች ይመልከቱ",
   },
   about: {

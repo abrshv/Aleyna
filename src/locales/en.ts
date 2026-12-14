@@ -38,8 +38,8 @@ export const en = {
   featured: {
     eyebrow: "Featured", title: "Featured pieces",
     sampleNotice: "Temporary sample products shown as a design preview. The real catalogue will replace them.",
-    sampleTag: "Sample", priceOnRequest: "Price on request", currency: "ETB",
-    viewDetails: "View Details", inquire: "Inquire",
+    sampleTag: "Sample",
+    viewDetails: "View Details", inquire: "Inquire About This Product",
     inquiryText: "Hello ALEYNA, I would like to ask about:", viewAll: "View all products",
   },
   about: {
@@ -78,7 +78,7 @@ export const en = {
     errorTitle: "Could not load the catalogue", errorBody: "Please try again in a moment.",
   },
   product: {
-    category: "Category", price: "Price", description: "Description", details: "Details",
+    category: "Category", description: "Description", details: "Details",
     material: "Material", color: "Color", dimensions: "Dimensions", availability: "Availability",
     available: "Available", unavailable: "Currently unavailable",
     inquire: "Inquire About This Product", call: "Call Us", backToCollection: "Back to collections",

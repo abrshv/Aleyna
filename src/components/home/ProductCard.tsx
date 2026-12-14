@@ -22,7 +22,7 @@ export function ProductCard({ product, locale, dict, categoryName }: { product: 
     request: labels.inquiryRequest,
   }, name.text, absoluteDetail);
   const wa = whatsappHref(message);
-  const btn = "!px-4 !py-3 !text-[0.68rem] whitespace-nowrap max-[479px]:flex-1";
+  const btn = "!px-4 !py-3 !text-[0.68rem] max-w-full whitespace-normal text-center leading-tight";
 
   return (
     <article className="group flex h-full flex-col bg-white ring-1 ring-stone transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(41,39,36,0.35)]">
@@ -33,8 +33,7 @@ export function ProductCard({ product, locale, dict, categoryName }: { product: 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-walnut">{categoryName ?? categories[product.category]}</p>
         <h3 lang={name.lang} className="mt-1.5 font-display text-lg leading-snug text-charcoal sm:text-xl">{name.text}</h3>
-        <p className="mt-2 text-sm text-charcoal/70">{product.priceEtb !== undefined ? `${f.currency} ${product.priceEtb.toLocaleString("en-US")}` : f.priceOnRequest}</p>
-        <div className="mt-auto flex flex-col gap-2 pt-5 max-[479px]:flex-row">
+        <div className="mt-auto flex flex-col items-stretch gap-2 pt-5">
           <ButtonLink href={detail} variant="outline" className={btn}>{f.viewDetails}</ButtonLink>
           {wa ? <ButtonLink href={wa} external className={btn}>{f.inquire}</ButtonLink> : <ButtonLink href={`/${locale}/contact`} className={btn}>{f.inquire}</ButtonLink>}
         </div>

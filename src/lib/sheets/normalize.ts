@@ -25,13 +25,6 @@ export function normalizeBoolean(value: unknown): boolean | undefined {
   return undefined;
 }
 
-export function normalizePrice(value: unknown): number | undefined {
-  const raw = cleanText(value);
-  if (!raw) return undefined;
-  const parsed = Number(raw.replace(/[\s,]/g, "").replace(/^(ETB|birr)\s*/i, ""));
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
-}
-
 export function normalizeOrder(value: unknown, fallback = 999): number {
   const raw = cleanText(value);
   if (!raw) return fallback;
@@ -92,7 +85,6 @@ export function normalizeProductRow(value: unknown): Product | null {
     description_en: cleanText(row.description_en),
     description_am: cleanText(row.description_am),
     description_ti: cleanText(row.description_ti),
-    priceEtb: normalizePrice(row.price_etb),
     mainImage: normalizeImageUrl(row.image_url),
     gallery: normalizeGallery(row.gallery_urls),
     material: materialEn,

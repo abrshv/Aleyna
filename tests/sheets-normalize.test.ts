@@ -3,7 +3,6 @@ import {
   normalizeBoolean,
   normalizeCategoryRow,
   normalizeImageUrl,
-  normalizePrice,
   normalizeProductRow,
 } from "../src/lib/sheets/normalize";
 
@@ -25,7 +24,7 @@ const activeSofa = {
 };
 
 describe("Google Sheets row normalization", () => {
-  it("normalizes an active product to the existing UI model", () => {
+  it("normalizes an active product without exposing its internal price field", () => {
     const product = normalizeProductRow(activeSofa);
     expect(product).not.toBeNull();
     expect(product).toMatchObject({
@@ -33,11 +32,11 @@ describe("Google Sheets row normalization", () => {
       slug: "modern-sofa",
       category: "sofas",
       name_en: "Modern Sofa",
-      priceEtb: 12500,
       featured: true,
       available: false,
       order: 2,
     });
+    expect(product).not.toHaveProperty("priceEtb");
     expect(product?.gallery).toHaveLength(2);
   });
 
@@ -45,12 +44,6 @@ describe("Google Sheets row normalization", () => {
     expect(normalizeProductRow({ ...activeSofa, active: "FALSE" })).toBeNull();
     expect(normalizeProductRow({ ...activeSofa, category_id: "unknown" })).toBeNull();
     expect(normalizeProductRow({ ...activeSofa, name_en: "" })).toBeNull();
-  });
-
-  it("treats blank and invalid prices as missing, not zero", () => {
-    expect(normalizePrice("")).toBeUndefined();
-    expect(normalizePrice("not a price")).toBeUndefined();
-    expect(normalizePrice("ETB 4,250")).toBe(4250);
   });
 
   it("accepts only secure HTTPS image URLs", () => {

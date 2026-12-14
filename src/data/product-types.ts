@@ -11,7 +11,6 @@ export type Product = {
   description_en?: string;
   description_am?: string;
   description_ti?: string;
-  priceEtb?: number;
   mainImage?: string;
   gallery?: string[];
   material?: string;

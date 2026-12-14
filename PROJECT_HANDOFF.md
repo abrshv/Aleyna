@@ -67,8 +67,8 @@ The combined Phase 5 overlay includes:
 
 - Category image cards on the all-collections page.
 - Search across product names in English, Amharic and Tigrinya.
-- Recommended, name A–Z, low-to-high price and high-to-low price sorting. Products without a price remain at the bottom of price sorts.
-- Product detail pages with gallery, description, price, category, material, color, dimensions, availability and related products.
+- Price-free product cards and detail pages, with Recommended, Featured, Name A–Z, Name Z–A, and Custom Order sorting. Recommended prioritizes featured products, then follows Google Sheets sort_order.
+- Product detail pages with gallery, description, category, material, color, dimensions, availability and related products. Product prices are not displayed.
 - Product-specific WhatsApp inquiry text with the localized product name and product-page URL.
 - Contact and custom-made forms with preferred response language.
 - Optional custom-made reference image selector with file-type and 5 MB size checks.

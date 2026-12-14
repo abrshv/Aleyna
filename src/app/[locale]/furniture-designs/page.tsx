@@ -32,7 +32,7 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
       <section className="border-b border-charcoal/10 bg-ivory py-14 sm:py-20">
         <div className="mx-auto max-w-site px-5 lg:px-8">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand">{copy.eyebrow}</p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.12] text-charcoal sm:text-5xl lg:text-6xl">{copy.title}</h1>
+          <h1 className="mt-3 max-w-4xl font-display text-4xl font-medium leading-tight text-charcoal sm:text-5xl">{copy.title}</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">{copy.description}</p>
           <div className="mt-8 grid gap-3 border-t border-charcoal/10 pt-6 md:grid-cols-3">
             {copy.steps.map((step, index) => (

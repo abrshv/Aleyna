@@ -29,7 +29,7 @@ const PRODUCT_HEADERS = [
   'description_en',
   'description_am',
   'description_ti',
-  'price_etb',
+  // price_etb may remain in the worksheet for internal management; do not publish it.
   'image_url',
   'gallery_urls',
   'material_en',
@@ -97,9 +97,7 @@ const DESIGN_HEADERS = [
 
   'customization_options',
 
-  'price_type',
-  'price_etb',
-
+  // price_type and price_etb may remain in the worksheet for internal management; do not publish them.
   'lead_time_en',
   'lead_time_am',
   'lead_time_ti',

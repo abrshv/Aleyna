@@ -66,9 +66,10 @@ export function CatalogueBrowser({ products, categories }: { products: Product[]
             className="w-full rounded-ui border border-charcoal/25 bg-white px-3.5 py-3 text-sm focus:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <option value="recommended">{labels.sortRecommended}</option>
+            <option value="featured">{labels.sortFeatured}</option>
             <option value="name-asc">{labels.sortNameAsc}</option>
-            <option value="price-asc">{labels.sortPriceAsc}</option>
-            <option value="price-desc">{labels.sortPriceDesc}</option>
+            <option value="name-desc">{labels.sortNameDesc}</option>
+            <option value="custom-order">{labels.sortCustomOrder}</option>
           </select>
         </div>
       </div>

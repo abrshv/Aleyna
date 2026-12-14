@@ -11,7 +11,7 @@ This project reads a **public, read-only catalogue feed** from Google Apps Scrip
 3. Import the two CSV templates in `sample-data/` into the matching tabs, or copy their first row as the header row.
 4. Keep the spreadsheet's general access restricted. Do not share the spreadsheet publicly.
 
-The Apps Script endpoint publishes only the approved fields listed in `google-apps-script/Code.gs`; it does not publish other tabs or private spreadsheet content.
+The Apps Script endpoint publishes only the approved fields listed in `google-apps-script/Code.gs`; it does not publish other tabs, private spreadsheet content, or the internal product/design price columns.
 
 ## 2. Products worksheet
 
@@ -27,7 +27,7 @@ Rules:
 - `slug`: unique URL-safe value, for example `modern-beige-sofa`.
 - `category_id`: one of `living`, `bedroom`, `dining`, `sofas`, `tables`, `chairs`, `wardrobes`, `accessories`.
 - `name_en`: required English product name. Amharic and Tigrinya names are optional but recommended.
-- `price_etb`: numeric Birr price. Leave blank to show the localized “Price on request” label. Do not enter a zero just to hide a price.
+- `price_etb`: optional internal-management field. It may remain in the private worksheet, but the public API whitelist does not publish it and the website does not display product prices.
 - `image_url`: direct public HTTPS URL for the main product photo.
 - `gallery_urls`: optional additional direct HTTPS image URLs separated with a vertical bar (`|`). Example: `https://cdn.example.com/sofa-side.jpg|https://cdn.example.com/sofa-back.jpg`.
 - `featured`: `TRUE` or `FALSE`.
@@ -118,7 +118,7 @@ If an image URL is blank, malformed, inaccessible, or not HTTPS, the website use
 - A valid response containing empty arrays: the live catalogue is empty; it does **not** silently republish sample products.
 - A product row is published only when `active=TRUE`, `id`, `slug`, `name_en`, and a supported `category_id` are present.
 - A category row is published only when `active=TRUE`, `id`, and `slug` are valid.
-- Empty or invalid prices are treated as “price on request”, not zero.
+- Product and made-to-order design prices are not part of the public API or website display. Keep any internal price columns in the private worksheet only.
 - Only valid HTTPS image URLs are used.
 
 ## 11. Update the Apps Script deployment
