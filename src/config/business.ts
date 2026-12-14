@@ -12,6 +12,8 @@ export const business = {
   phoneE164: "",
   /** PLACEHOLDER: WhatsApp number, same format as phoneE164. */
   whatsappE164: "",
+  /** PLACEHOLDER: public contact email address. */
+  email: "",
   /** PLACEHOLDER: exact street address (not invented). */
   streetAddress: "",
   /** PLACEHOLDER: public Google Maps URL for the verified showroom location. */
