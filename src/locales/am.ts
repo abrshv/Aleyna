@@ -119,7 +119,7 @@ export const am: DeepPartial<Dictionary> = {
     formEyebrow: "ጥያቄ ይላኩ", formTitle: "መልእክት ይላኩልን", formIntro: "የሚፈልጉትን ይግለጹ። ጥያቄዎን በቀላሉ እንድንረዳ የምርቱን ስም ወይም ስለ ሀሳብዎ ጥቂት ዝርዝሮችን ያካትቱ።",
     formNote: "መልእክትዎ በዋትስአፕ ለመላክ ይዘጋጃል። መልእክቱን ለመላክ የአለይና ዋትስአፕ ቁጥር መዋቀር አለበት።",
     bottomTitle: "የተለየ የቤት ዕቃ ዲዛይን ይፈልጋሉ?", bottomBody: "የቤት ዕቃ ዲዛይኖቻችንን ይመልከቱና ለቦታዎ የሚስማማውን ዘይቤ ይምረጡ።", bottomCta: "የቤት ዕቃ ዲዛይኖችን ይመልከቱ",
-    mapTitle: "አለይናን ያግኙ", mapIntro: "ካርታው የከተማውን አካባቢ ያሳያል፤ የትክክለኛውን የማሳያ ሱቅ አቅጣጫ ለማግኘት ያግኙን።", mapOpenLink: "በGoogle Maps ይክፈቱ",
+    mapTitle: "አለይናን ያግኙ", mapIntro: "ካርታው የከተማውን አካባቢ ያሳያል፤ የትክክለኛውን የማሳያ ሱቅ አቅጣጫ ለማግኘት ያግኙን።", mapOpenLink: "አቅጣጫ ያግኙ",
   },
   customPage: {
     eyebrow: "በትዕዛዝ የሚሠራ", title: "በትዕዛዝ የሚሠራ የቤት ዕቃ",
