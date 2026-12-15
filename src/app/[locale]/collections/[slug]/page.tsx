@@ -48,13 +48,27 @@ export default async function CollectionSlugPage({ params }: Props) {
     ...data.products.filter((item) => item.category === product.category),
     ...data.products.filter((item) => item.category !== product.category),
   ];
-  // Exclude the current product by both ID and slug, then remove duplicate sheet rows.
+  // Exclude the current product even if the sheet contains a duplicate row
+  // with a different ID or slug. Then keep only one card per product identity.
+  const normalizeIdentity = (value?: string) => value?.trim().toLocaleLowerCase().replace(/\\s+/g, " ") ?? "";
+  const currentName = normalizeIdentity(product.name_en);
+  const currentImage = normalizeIdentity(product.mainImage);
   const seenRelatedIds = new Set<string>([product.id]);
   const seenRelatedSlugs = new Set<string>([product.slug]);
+  const seenRelatedNames = new Set<string>(currentName ? [currentName] : []);
   const relatedProducts = relatedCandidates.filter((item) => {
-    if (seenRelatedIds.has(item.id) || seenRelatedSlugs.has(item.slug)) return false;
+    const name = normalizeIdentity(item.name_en);
+    const image = normalizeIdentity(item.mainImage);
+    if (
+      seenRelatedIds.has(item.id) ||
+      seenRelatedSlugs.has(item.slug) ||
+      (name && seenRelatedNames.has(name)) ||
+      (currentImage && image === currentImage)
+    ) return false;
+
     seenRelatedIds.add(item.id);
     seenRelatedSlugs.add(item.slug);
+    if (name) seenRelatedNames.add(name);
     return true;
   }).slice(0, 4);
 
