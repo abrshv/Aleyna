@@ -39,7 +39,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   }, []);
 
   return (
-    <header className="site-header on-brand sticky top-0 z-40 bg-[#e40a16] shadow-sm">
+    <header className="site-header on-brand sticky top-0 z-40 bg-[#e40a18] shadow-sm">
       <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-6 px-5 lg:h-[4.5rem] lg:px-8">
         <div className="header-logo-enter shrink-0">
           <Logo locale={locale} variant="header" />
