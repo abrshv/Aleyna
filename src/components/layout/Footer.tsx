@@ -67,7 +67,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
           <h2 className={`${h} mt-8`}>{footer.socialTitle}</h2>
           <ul className="mt-4 flex flex-wrap items-center gap-3">
             {socials.map(({ name, url, icon }) => (
-              <li key={name}>
+              <li key={name} className="group">
                 {url ? (
                   <a
                     href={url}
@@ -83,7 +83,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
                   <span
                     aria-label={`${name}: ${footer.notConfigured}`}
                     title={`${name}: ${footer.notConfigured}`}
-                    className="grid h-11 w-11 place-items-center rounded-full border border-white bg-white text-black shadow-sm"
+                    className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white bg-white text-black shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#e40a18] hover:bg-[#e40a18] hover:text-white group-hover:border-[#e40a18] group-hover:bg-[#e40a18] group-hover:text-white"
                   >
                     <span className="grid h-5 w-5 place-items-center"><SocialIcon name={icon} /></span>
                   </span>
