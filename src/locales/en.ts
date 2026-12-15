@@ -121,7 +121,7 @@ export const en = {
     formEyebrow: "Send an inquiry", formTitle: "Send us a message", formIntro: "Tell us what you are looking for. Include a product name or a few details about your idea so we can understand your request.",
     formNote: "Your message is prepared for WhatsApp. ALEYNA’s WhatsApp number must be configured before the message can be sent.",
     bottomTitle: "Looking for a particular furniture design?", bottomBody: "Explore the furniture designs and find a style that suits your space.", bottomCta: "Browse Furniture Designs",
-    mapTitle: "Find ALEYNA", mapIntro: "The map shows the city area; contact us for precise showroom directions.", mapOpenLink: "Open in Google Maps",
+    mapTitle: "Find ALEYNA", mapIntro: "The map shows the city area; contact us for precise showroom directions.", mapOpenLink: "Get directions",
   },
   customPage: {
     eyebrow: "Custom Made", title: "Custom Made Furniture",
