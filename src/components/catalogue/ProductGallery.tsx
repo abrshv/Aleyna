@@ -44,6 +44,8 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
     setZoom(1);
   };
 
+  const imageCount = visibleImages.length;
+
   useEffect(() => {
     if (!isZoomOpen) return;
 
@@ -51,9 +53,18 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeZoom();
-      if (event.key === "ArrowLeft") showPrevious();
-      if (event.key === "ArrowRight") showNext();
+      if (event.key === "Escape") {
+        setIsZoomOpen(false);
+        setZoom(1);
+      }
+      if (imageCount > 1 && event.key === "ArrowLeft") {
+        setActiveIndex((current) => (current - 1 + imageCount) % imageCount);
+        setZoom(1);
+      }
+      if (imageCount > 1 && event.key === "ArrowRight") {
+        setActiveIndex((current) => (current + 1) % imageCount);
+        setZoom(1);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -61,7 +72,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isZoomOpen, visibleImages.length]);
+  }, [isZoomOpen, imageCount]);
 
   if (!visibleImages.length) {
     return <SitePhoto slot={`product-${product.id}`} scene={scene} alt={alt} sizes="(min-width:1024px) 600px, 100vw" className="aspect-[5/4] max-h-[560px] rounded-card" />;
