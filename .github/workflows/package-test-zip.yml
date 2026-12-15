@@ -1,0 +1,27 @@
+name: Package ALEYNA local test ZIP
+
+on:
+  push:
+    branches:
+      - feature/brand-lockup-and-related-designs
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+      - name: Create source archive
+        run: |
+          zip -r /tmp/ALEYNA-local-test.zip . \
+            -x ".git/*" "node_modules/*" ".next/*"
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALEYNA-local-test
+          path: /tmp/ALEYNA-local-test.zip
+          if-no-files-found: error
+          retention-days: 7
