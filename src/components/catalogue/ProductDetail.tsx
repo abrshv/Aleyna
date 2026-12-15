@@ -30,6 +30,16 @@ export function ProductDetail({
 }) {
   const { product: p, featured: f, categories: categoryDictionary } = dict;
   const labels = phase5Labels[locale].product;
+  // Keep the current item and duplicate catalogue rows out of recommendations,
+  // even when a caller passes an unfiltered relatedProducts list.
+  const seenRelatedIds = new Set<string>([product.id]);
+  const seenRelatedSlugs = new Set<string>([product.slug]);
+  const visibleRelatedProducts = relatedProducts.filter((item) => {
+    if (seenRelatedIds.has(item.id) || seenRelatedSlugs.has(item.slug)) return false;
+    seenRelatedIds.add(item.id);
+    seenRelatedSlugs.add(item.slug);
+    return true;
+  }).slice(0, 4);
   const { name, description } = localizeProduct(product, locale);
   const categoryName = category ? categoryLabel(category, locale, categoryDictionary[product.category]) : categoryDictionary[product.category];
   const detailPath = `/${locale}/collections/${product.slug}`;
@@ -78,12 +88,12 @@ export function ProductDetail({
         </div>
       </section>
 
-      {relatedProducts.length > 0 && (
+      {visibleRelatedProducts.length > 0 && (
         <section className="border-t border-stone bg-ivory py-16 lg:py-20">
           <div className="mx-auto max-w-site px-5 lg:px-8">
             <h2 className="font-display text-3xl font-medium text-charcoal sm:text-4xl">{labels.relatedTitle}</h2>
             <ul className="mt-8 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
-              {relatedProducts.slice(0, 4).map((related) => {
+              {visibleRelatedProducts.map((related) => {
                 const relatedCategory = categories.find((item) => item.key === related.category);
                 return (
                   <li key={related.id}>
