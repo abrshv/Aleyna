@@ -28,7 +28,7 @@ export default async function ContactPage({ params }: Props) {
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email) ? business.email.trim() : "";
   const safeMapsUrl = business.mapsUrl.startsWith("https://") ? business.mapsUrl : "";
   const mapCoordinates = `${business.latitude},${business.longitude}`;
-  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapCoordinates)}&z=17&output=embed`;
+  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapCoordinates)}&t=k&z=19&output=embed`;
   const mapOpenUrl = safeMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapCoordinates)}`;
 
   const contactCards = [
