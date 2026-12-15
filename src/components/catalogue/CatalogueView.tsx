@@ -10,10 +10,8 @@ import { CatalogueBrowser } from "./CatalogueBrowser";
 import { SitePhoto } from "@/components/ui/SitePhoto";
 
 /**
- * Collections page.
- * The large category image cards have been removed from this page.
- * Product filtering by category remains available through the filter chips.
- * Products continue to come from the existing cached Google Sheets request.
+ * Collections overview with category imagery, filters, and searchable products.
+ * Category images appear only on the main collections route.
  */
 export async function CatalogueView({
   locale,
@@ -74,8 +72,6 @@ export async function CatalogueView({
       )}
 
       <section className="mx-auto max-w-site px-5 py-8 lg:px-8 lg:py-12">
-        {/* Category image cards intentionally removed. Keep these filters so
-            visitors can still browse products by furniture category. */}
         <nav aria-label={c.filterLabel}>
           <ul className="mb-10 flex flex-wrap gap-2">
             <li>
