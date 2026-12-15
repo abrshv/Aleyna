@@ -27,11 +27,9 @@ export default async function ContactPage({ params }: Props) {
   const wa = whatsappHref();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email) ? business.email.trim() : "";
   const safeMapsUrl = business.mapsUrl.startsWith("https://") ? business.mapsUrl : "";
-  const mapQuery = business.streetAddress.trim()
-    ? `${business.streetAddress}, ${business.city}, ${business.region}, ${business.country}`
-    : `${business.city}, ${business.region}, ${business.country}`;
-  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
-  const mapOpenUrl = safeMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapCoordinates = `${business.latitude},${business.longitude}`;
+  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapCoordinates)}&z=17&output=embed`;
+  const mapOpenUrl = safeMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapCoordinates)}`;
 
   const contactCards = [
     { Icon: Phone, label: c.callUs, value: tel ? `+${business.phoneE164}` : c.notConfigured, href: tel || undefined },
