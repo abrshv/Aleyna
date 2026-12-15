@@ -5,7 +5,7 @@ import { normalizeFurnitureDesignRows } from "./furniture-designs";
 import { normalizeCategoryRows, normalizeProductRows, asRecord } from "./normalize";
 import type { AppsScriptPayload, CatalogueCategory, CatalogueData } from "./types";
 
-const REVALIDATE_SECONDS = 300;
+const REVALIDATE_SECONDS = 60;
 
 type PublicPayload = AppsScriptPayload & Record<string, unknown>;
 
@@ -65,7 +65,9 @@ export async function getCatalogueData(): Promise<CatalogueData> {
     }
 
     const sheetCategories = normalizeCategoryRows(payload.categories);
-    const categories = sheetCategories.length ? sheetCategories : localCategoryFallback();
+    // A successful feed with zero active category rows is intentional: keep it empty.
+    // Local categories are used only when the Sheets feed itself is unavailable.
+    const categories = sheetCategories;
     const visibleCategoryKeys = new Set(categories.map((category) => category.key));
     const products = normalizeProductRows(payload.products).filter((product) => visibleCategoryKeys.has(product.category));
 
