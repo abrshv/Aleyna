@@ -73,7 +73,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
                     href={url}
                     aria-label={name}
                     title={name}
-                    className="grid h-11 w-11 place-items-center rounded-full border border-white bg-white text-black shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#e40a16] hover:bg-[#e40a16] hover:text-white"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-white bg-white text-black shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#e40a18] hover:bg-[#e40a18] hover:text-white transition-all hover:-translate-y-0.5 hover:border-[#e40a18] hover:bg-[#e40a18] hover:text-white"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
