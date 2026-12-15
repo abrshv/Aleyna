@@ -59,7 +59,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
   const h = "text-xs font-semibold uppercase tracking-[0.2em] text-white";
 
   return (
-    <footer className="bg-charcoal text-white/80">
+    <footer className="bg-black text-white/90">
       <div className="mx-auto grid max-w-site gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
         <div>
           <Logo locale={locale} variant="footer" />
@@ -73,19 +73,19 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
                     href={url}
                     aria-label={name}
                     title={name}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-white hover:bg-white/10 hover:text-white"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-white bg-white text-black shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#e40a16] hover:bg-[#e40a16] hover:text-white"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <SocialIcon name={icon} />
+                    <span className="grid h-5 w-5 place-items-center"><SocialIcon name={icon} /></span>
                   </a>
                 ) : (
                   <span
                     aria-label={`${name}: ${footer.notConfigured}`}
                     title={`${name}: ${footer.notConfigured}`}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/35"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-white bg-white text-black shadow-sm"
                   >
-                    <SocialIcon name={icon} />
+                    <span className="grid h-5 w-5 place-items-center"><SocialIcon name={icon} /></span>
                   </span>
                 )}
               </li>
