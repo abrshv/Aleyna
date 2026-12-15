@@ -18,12 +18,12 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
       aria-label="ALEYNA Turkish Furniture"
     >
       <Image
-        src="/images/logo-mark-black.webp"
+        src={isFooter ? "/images/logo-mark-black.webp" : "/images/logo-mark-white.webp"}
         alt=""
         width={44}
         height={44}
         priority={!isFooter}
-        className={`h-10 w-10 shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[8deg] ${isFooter ? "" : "brightness-0 invert"}`}
+        className={`h-10 w-10 shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[8deg] `}
       />
       <span className="leading-none">
         <span className={`block font-display text-[1.4rem] font-semibold tracking-[0.12em] ${isFooter ? "text-charcoal" : "text-white"}`}>
