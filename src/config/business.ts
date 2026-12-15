@@ -16,8 +16,11 @@ export const business = {
   email: "",
   /** PLACEHOLDER: exact street address (not invented). */
   streetAddress: "",
-  /** PLACEHOLDER: public Google Maps URL for the verified showroom location. */
-  mapsUrl: "",
+  /** Exact showroom map pin supplied for ALEYNA Turkish Furniture. */
+  latitude: 13.48054617415847,
+  longitude: 39.45459182826004,
+  /** Opens the exact showroom coordinates in Google Maps. */
+  mapsUrl: "https://www.google.com/maps?q=13.48054617415847,39.45459182826004",
   /** PLACEHOLDER: opening hours (not invented). */
   openingHours: "",
   /** PLACEHOLDER: social profile URLs. */
