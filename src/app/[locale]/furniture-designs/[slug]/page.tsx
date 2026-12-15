@@ -7,6 +7,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
 import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
 import { DesignInquiryForm } from "@/components/designs/DesignInquiryForm";
+import { DesignCard } from "@/components/designs/DesignCard";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 
 export const dynamic = "force-dynamic";
@@ -47,8 +48,17 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
 
-  const design = await getMadeToOrderDesignBySlug(slug);
+  const designs = await getMadeToOrderDesigns();
+  const design = designs.find((item) => item.slug === slug);
   if (!design) notFound();
+  const relatedDesigns = designs
+    .filter((item) => item.slug !== design.slug)
+    .sort((a, b) => {
+      const aSameCategory = Number(Boolean(design.categoryFilter && a.categoryFilter === design.categoryFilter));
+      const bSameCategory = Number(Boolean(design.categoryFilter && b.categoryFilter === design.categoryFilter));
+      return bSameCategory - aSameCategory || a.order - b.order;
+    })
+    .slice(0, 4);
 
   const copy = furnitureDesignCopy[locale];
   const labels = specificationLabels[locale];
@@ -114,6 +124,18 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
             <DesignInquiryForm design={design} locale={locale} />
           </aside>
         </div>
+        {relatedDesigns.length > 0 && (
+          <section className="mt-16 border-t border-charcoal/10 pt-12">
+            <h2 className="font-display text-3xl text-charcoal sm:text-4xl">{copy.relatedTitle}</h2>
+            <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedDesigns.map((related) => (
+                <li key={related.slug}>
+                  <DesignCard design={related} locale={locale} copy={copy} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );
