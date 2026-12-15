@@ -44,9 +44,10 @@ export default async function CollectionSlugPage({ params }: Props) {
   if (!product) notFound();
 
   const productCategory = data.categories.find((item) => item.key === product.category);
-  const relatedProducts = data.products
-    .filter((item) => item.id !== product.id && item.category === product.category)
-    .slice(0, 4);
+  const relatedProducts = [
+    ...data.products.filter((item) => item.id !== product.id && item.category === product.category),
+    ...data.products.filter((item) => item.id !== product.id && item.category !== product.category),
+  ].slice(0, 4);
 
   return (
     <ProductDetail

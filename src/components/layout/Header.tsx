@@ -17,7 +17,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     setOpenFor((cur) => ((typeof v === "function" ? v(cur === pathname) : v) ? pathname : null));
   const isActive = (href: string) =>
     href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`);
-  const { nav, brand } = dict;
+  const { nav } = dict;
   const furnitureDesignsLabel = ({
     en: "Furniture Designs",
     am: "የቤት ዕቃ ዲዛይኖች",
@@ -39,10 +39,10 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   }, []);
 
   return (
-    <header className="site-header on-brand sticky top-0 z-40 bg-brand shadow-sm">
+    <header className="site-header on-brand sticky top-0 z-40 bg-[#e40a18] shadow-sm">
       <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-6 px-5 lg:h-[4.5rem] lg:px-8">
         <div className="header-logo-enter shrink-0">
-          <Logo locale={locale} name={brand.name} tagline={brand.tagline} />
+          <Logo locale={locale} variant="header" />
         </div>
         <nav aria-label={nav.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-8">

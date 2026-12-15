@@ -1,18 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 
-/** Original mark: a diamond containing an "A" whose crossbar reads as a sofa back. */
-export function Logo({ locale, name, tagline }: { locale: Locale; name: string; tagline: string }) {
+type LogoProps = {
+  locale: Locale;
+  variant?: "header" | "footer";
+};
+
+/**
+ * Uses the exact supplied ALEYNA wordmark artwork.
+ * The English brand name and "TURKISH FURNITURE" are baked into both images
+ * and are intentionally independent of the selected site language.
+ */
+export function Logo({ locale, variant = "header" }: LogoProps) {
+  const isFooter = variant === "footer";
+
   return (
-    <Link href={`/${locale}`} className="group flex items-center gap-3 text-white" aria-label={`${name} ${tagline}`}>
-      <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0 transition-transform duration-500 group-hover:rotate-[8deg]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-        <path d="M20 2l18 18-18 18L2 20z" />
-        <path d="M13.5 28L20 12l6.5 16M15.8 23h8.4" />
-      </svg>
-      <span className="leading-none">
-        <span className="block font-display text-[1.4rem] font-semibold tracking-[0.12em]">{name}</span>
-        <span className="mt-1.5 block whitespace-nowrap text-[0.56rem] uppercase tracking-[0.2em] text-white/90">{tagline}</span>
-      </span>
+    <Link
+      href={`/${locale}`}
+      aria-label="ALEYNA Turkish Furniture"
+      className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
+    >
+      <Image
+        src={isFooter ? "/images/aleyna-logo-footer.webp" : "/images/aleyna-logo-header.webp"}
+        alt=""
+        width={340}
+        height={isFooter ? 97 : 98}
+        priority={!isFooter}
+        className={isFooter
+          ? "h-auto w-[min(260px,100%)]"
+          : "h-auto w-[clamp(150px,17vw,205px)]"}
+      />
     </Link>
   );
 }

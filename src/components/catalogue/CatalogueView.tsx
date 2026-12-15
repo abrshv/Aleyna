@@ -7,12 +7,11 @@ import { categoryLabel } from "@/lib/sheets/normalize";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatePanel } from "@/components/ui/StatePanel";
 import { CatalogueBrowser } from "./CatalogueBrowser";
+import { SitePhoto } from "@/components/ui/SitePhoto";
 
 /**
- * Collections page.
- * The large category image cards have been removed from this page.
- * Product filtering by category remains available through the filter chips.
- * Products continue to come from the existing cached Google Sheets request.
+ * Collections overview with category imagery, filters, and searchable products.
+ * Category images appear only on the main collections route.
  */
 export async function CatalogueView({
   locale,
@@ -40,9 +39,39 @@ export async function CatalogueView({
     <>
       <PageHeader eyebrow={c.eyebrow} title={title} subtitle={c.subtitle} />
 
-      <section className="mx-auto max-w-site px-5 py-12 lg:px-8 lg:py-16">
-        {/* Category image cards intentionally removed. Keep these filters so
-            visitors can still browse products by furniture category. */}
+      {!active && (
+        <section className="mx-auto max-w-site px-5 pb-8 pt-8 lg:px-8 lg:pb-10 lg:pt-10">
+          <h2 className="font-display text-2xl font-medium text-charcoal sm:text-3xl">
+            {dict.collections.title}
+          </h2>
+          <ul className={`mt-5 grid gap-x-5 gap-y-7 sm:gap-x-6 ${data.categories.length === 1 ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"}`}>
+            {data.categories.map((item) => (
+              <li key={item.key} className={data.categories.length === 1 ? "w-full max-w-md" : undefined}>
+                <Link href={`/${locale}/collections/${item.slug}`} className="group block">
+                  <div className="overflow-hidden rounded-card">
+                    <SitePhoto
+                      slot={`category-${item.key}`}
+                      src={item.imageUrl}
+                      alt={categoryLabel(item, locale, dict.categories[item.key])}
+                      scene={item.scene}
+                      sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
+                      className="aspect-[4/5] transition-transform duration-700 group-hover:scale-[1.035]"
+                    />
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-2 border-b border-stone pb-3 transition-colors group-hover:border-brand">
+                    <h3 className="font-display text-lg text-charcoal sm:text-xl">
+                      {categoryLabel(item, locale, dict.categories[item.key])}
+                    </h3>
+                    <span className="text-sm text-walnut transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-site px-5 py-8 lg:px-8 lg:py-12">
         <nav aria-label={c.filterLabel}>
           <ul className="mb-10 flex flex-wrap gap-2">
             <li>
