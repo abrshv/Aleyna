@@ -43,7 +43,7 @@ The `Categories` tab must have these exact headers in row 1:
 id,slug,name_en,name_am,name_ti,image_url,active,sort_order
 ```
 
-Use the category IDs listed above. Category IDs are intentionally limited to the eight supported category keys in the current website, so a spreadsheet typo cannot silently create a broken category route. `active=TRUE` publishes the category. The website uses its built-in category list as a fallback until active sheet categories are available.
+Use the category IDs listed above. Category IDs are intentionally limited to the eight supported category keys in the current website, so a spreadsheet typo cannot silently create a broken category route. `active=TRUE` publishes the category; `active=FALSE` hides it. If the feed is working and no categories are active, the website shows no categories. The built-in category list is used only when the Google Sheets feed is unavailable.
 
 ## 4. Install the Apps Script
 
@@ -88,7 +88,7 @@ For Netlify, add the same variable in **Site configuration → Environment varia
 6. Open a product slug at `/{locale}/collections/{slug}`.
 7. Check the browser and server logs if the site is using the sample fallback.
 
-The Next.js data fetch is cached for five minutes. Changes to the sheet may therefore take up to five minutes to appear. A production redeploy is not required for ordinary product edits.
+The Next.js data fetch is cached for up to one minute. Changes to the sheet may therefore take about one minute to appear. A production redeploy is not required for ordinary product or category edits.
 
 ## 8. Add, update, translate, or hide a product
 
