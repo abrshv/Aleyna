@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Facebook, Instagram, MapPin, MessageCircle, Music2, Phone, Send } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { business, telHref, whatsappHref } from "@/config/business";
 import { getCategories } from "@/data/catalogue";
 import { categoryLabel } from "@/lib/sheets/normalize";
@@ -9,11 +9,36 @@ import { LanguageLinks } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
 const socials = [
-  { name: "Facebook", url: business.social.facebook, Icon: Facebook },
-  { name: "Instagram", url: business.social.instagram, Icon: Instagram },
-  { name: "TikTok", url: business.social.tiktok, Icon: Music2 },
-  { name: "Telegram", url: business.social.telegram, Icon: Send },
+  { name: "Facebook", url: business.social.facebook, icon: "facebook" },
+  { name: "Instagram", url: business.social.instagram, icon: "instagram" },
+  { name: "TikTok", url: business.social.tiktok, icon: "tiktok" },
+  { name: "Telegram", url: business.social.telegram, icon: "telegram" },
 ] as const;
+
+/** Inline brand marks avoid importing social-brand icons from lucide-react. */
+function SocialIcon({ name }: { name: (typeof socials)[number]["icon"] }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    className: "h-[18px] w-[18px]",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  switch (name) {
+    case "facebook":
+      return <svg {...common} fill="currentColor" stroke="none"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.7v3.1h2.7v8h3.2Z" /></svg>;
+    case "instagram":
+      return <svg {...common}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none" /></svg>;
+    case "tiktok":
+      return <svg {...common} fill="currentColor" stroke="none"><path d="M14.2 3h3.1c.2 1.8 1.3 3.2 3.2 3.7v3.2a8.1 8.1 0 0 1-3.2-1.2v6.4a6 6 0 1 1-6-6h.6v3.3a2.8 2.8 0 1 0 2.3 2.7V3Z" /></svg>;
+    case "telegram":
+      return <svg {...common} fill="currentColor" stroke="none"><path d="m21.6 4.2-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.8 12.7.9 11.2c-1.1-.4-1.1-1.1.2-1.6L20.2 2.3c.9-.3 1.7.2 1.4 1.9Z" /></svg>;
+  }
+}
 
 export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { footer, nav, categories: categoryNames } = dict;
@@ -41,7 +66,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
           <p className="mt-5 max-w-xs text-sm">{footer.about}</p>
           <h2 className={`${h} mt-8`}>{footer.socialTitle}</h2>
           <ul className="mt-4 flex flex-wrap items-center gap-3">
-            {socials.map(({ name, url, Icon }) => (
+            {socials.map(({ name, url, icon }) => (
               <li key={name}>
                 {url ? (
                   <a
@@ -52,7 +77,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <SocialIcon name={icon} />
                   </a>
                 ) : (
                   <span
@@ -60,7 +85,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
                     title={`${name}: ${footer.notConfigured}`}
                     className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/35"
                   >
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    <SocialIcon name={icon} />
                   </span>
                 )}
               </li>
