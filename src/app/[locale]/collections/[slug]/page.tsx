@@ -44,10 +44,19 @@ export default async function CollectionSlugPage({ params }: Props) {
   if (!product) notFound();
 
   const productCategory = data.categories.find((item) => item.key === product.category);
-  const relatedProducts = [
-    ...data.products.filter((item) => item.id !== product.id && item.category === product.category),
-    ...data.products.filter((item) => item.id !== product.id && item.category !== product.category),
-  ].slice(0, 4);
+  const relatedCandidates = [
+    ...data.products.filter((item) => item.category === product.category),
+    ...data.products.filter((item) => item.category !== product.category),
+  ];
+  // Exclude the current product by both ID and slug, then remove duplicate sheet rows.
+  const seenRelatedIds = new Set<string>([product.id]);
+  const seenRelatedSlugs = new Set<string>([product.slug]);
+  const relatedProducts = relatedCandidates.filter((item) => {
+    if (seenRelatedIds.has(item.id) || seenRelatedSlugs.has(item.slug)) return false;
+    seenRelatedIds.add(item.id);
+    seenRelatedSlugs.add(item.slug);
+    return true;
+  }).slice(0, 4);
 
   return (
     <ProductDetail
