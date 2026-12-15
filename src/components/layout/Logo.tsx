@@ -24,8 +24,8 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
       <Image
         src={isFooter ? "/images/aleyna-logo-footer.webp" : "/images/aleyna-logo-header.webp"}
         alt=""
-        width={600}
-        height={178}
+        width={420}
+        height={isFooter ? 122 : 123}
         priority={!isFooter}
         className={isFooter
           ? "h-auto w-[min(260px,100%)]"
