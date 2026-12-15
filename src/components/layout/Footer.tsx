@@ -59,7 +59,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
   const h = "text-xs font-semibold uppercase tracking-[0.2em] text-white";
 
   return (
-    <footer className="bg-black text-white/90">
+    <footer className="bg-[#1a1a1a] text-white/90">
       <div className="mx-auto grid max-w-site gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
         <div>
           <Logo locale={locale} variant="footer" />
