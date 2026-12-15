@@ -162,28 +162,15 @@ export default async function ContactPage({ params }: Props) {
             <p className="mt-4 text-sm leading-7 text-charcoal/70 sm:text-base">{c.mapIntro}</p>
           </div>
 
-          <div className="group relative mt-8 overflow-hidden rounded-card border border-stone bg-white shadow-[0_12px_36px_rgba(31,41,55,0.08)]">
+          <div className="mt-8 overflow-hidden rounded-card border border-stone bg-white shadow-[0_12px_36px_rgba(31,41,55,0.08)]">
             <iframe
               title={`${business.name} location map`}
               src={mapEmbedUrl}
-              className="pointer-events-none block h-[320px] w-full border-0 sm:h-[400px] lg:h-[460px]"
+              className="block h-[320px] w-full border-0 sm:h-[400px] lg:h-[460px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
-            <a
-              href={mapOpenUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${c.mapOpenLink} to ${business.name} in Google Maps`}
-              className="absolute inset-0 z-10 flex items-end justify-center p-4 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-6px] focus-visible:outline-brand sm:p-6"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-5 py-3 text-sm font-semibold text-brand shadow-lg backdrop-blur-sm transition duration-200 group-hover:-translate-y-1 group-hover:bg-brand group-hover:text-white">
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                {c.mapOpenLink}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </a>
           </div>
 
           <a
