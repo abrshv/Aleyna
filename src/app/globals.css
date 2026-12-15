@@ -61,9 +61,35 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
 .hero-cta svg { transition: transform 260ms ease; }
 .hero-cta:hover svg { transform: translateX(4px); }
 
-.value-item { transition: color 250ms ease; }
-.value-icon { transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.value-item:hover .value-icon { transform: translateY(-3px) scale(1.06); }
+/* Compact homepage value tiles with a restrained brand-colour hover. */
+.value-item {
+  cursor: default;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+.value-icon {
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .value-item:hover {
+    transform: translateY(-3px);
+    border-color: rgb(201 21 32 / 42%);
+    background-color: #fff;
+    box-shadow: 0 8px 22px rgb(41 39 36 / 9%);
+  }
+  .value-item:hover .value-icon {
+    color: var(--color-brand-dark);
+    transform: translateY(-1px) rotate(-6deg) scale(1.1);
+  }
+  .value-item:hover span {
+    color: var(--color-brand-dark);
+  }
+}
 
 .mobile-menu-enter { transform-origin: top; animation: menu-enter 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
