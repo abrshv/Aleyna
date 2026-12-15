@@ -22,10 +22,10 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
       className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
     >
       <Image
-        src={isFooter ? "/images/aleyna-logo-footer.webp" : "/images/aleyna-logo-header.webp"}
+        src={isFooter ? "/images/aleyna-logo-footer.webp" : "/images/aleyna-logo-header-white.png"}
         alt=""
         width={340}
-        height={isFooter ? 97 : 98}
+        height={isFooter ? 97 : 92}
         priority={!isFooter}
         className={isFooter
           ? "h-auto w-[min(260px,100%)]"
