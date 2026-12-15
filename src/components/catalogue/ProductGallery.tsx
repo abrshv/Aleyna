@@ -75,13 +75,13 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
   }, [isZoomOpen, imageCount]);
 
   if (!visibleImages.length) {
-    return <SitePhoto slot={`product-${product.id}`} scene={scene} alt={alt} sizes="(min-width:1024px) 600px, 100vw" className="aspect-[5/4] max-h-[560px] rounded-card" />;
+    return <SitePhoto slot={`product-${product.id}`} scene={scene} alt={alt} sizes="(min-width:1024px) 600px, 100vw" className="aspect-[5/4] rounded-card lg:aspect-auto lg:h-full lg:min-h-[560px]" />;
   }
 
   return (
-    <div className="w-full">
+    <div className="relative h-full w-full">
       {/* Main product image: kept compact so the details remain visible without excessive scrolling. */}
-      <div className="group relative aspect-[5/4] max-h-[560px] overflow-hidden rounded-card bg-[#f3f1ee]">
+      <div className="group relative aspect-[5/4] overflow-hidden rounded-card bg-[#f3f1ee] lg:aspect-auto lg:h-full lg:min-h-[560px]">
         <button
           type="button"
           onClick={openZoom}
@@ -129,7 +129,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
       </div>
 
       {visibleImages.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Product image gallery">
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:absolute lg:bottom-4 lg:left-4 lg:right-4 lg:z-20 lg:mt-0 lg:justify-center lg:rounded-md lg:bg-white/85 lg:p-2 lg:backdrop-blur-sm" aria-label="Product image gallery">
           {visibleImages.map((image, index) => (
             <button
               key={`${image}-${index}`}
@@ -137,7 +137,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               onClick={() => setActiveIndex(index)}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={selectedIndex === index}
-              className={`relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[76px] sm:w-[76px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
+              className={`relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -171,7 +171,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setZoom((current) => Math.max(1, Number((current - 0.5).toFixed(1))))}
+                onClick={() => setZoom((current) => Math.max(1, Number((current - 0.1).toFixed(1))))}
                 disabled={zoom <= 1}
                 aria-label="Zoom out"
                 className="grid h-10 w-10 place-items-center rounded-full border border-white/25 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
@@ -181,7 +181,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               <span className="min-w-12 text-center text-xs tabular-nums text-white/80">{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
-                onClick={() => setZoom((current) => Math.min(3, Number((current + 0.5).toFixed(1))))}
+                onClick={() => setZoom((current) => Math.min(3, Number((current + 0.1).toFixed(1))))}
                 disabled={zoom >= 3}
                 aria-label="Zoom in"
                 className="grid h-10 w-10 place-items-center rounded-full border border-white/25 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
@@ -215,7 +215,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               <img
                 src={selectedImage}
                 alt={alt}
-                onClick={() => setZoom((current) => current === 1 ? 2 : 1)}
+                onClick={() => setZoom((current) => Math.min(3, Number((current + 0.1).toFixed(1))))}
                 className={`cursor-${zoom === 1 ? "zoom-in" : "zoom-out"} object-contain transition-[width] duration-200 ${zoom === 1 ? "max-h-full max-w-full" : "max-h-none max-w-none"}`}
                 style={zoom === 1 ? { width: "auto", height: "auto" } : { width: `${zoom * 100}%`, height: "auto" }}
               />
@@ -232,7 +232,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
             )}
           </div>
           <p className="shrink-0 pb-3 text-center text-[0.68rem] text-white/55">
-            Use the arrows to browse. Select the image to toggle zoom.
+            Use the arrows to browse. Each click or zoom button changes magnification by 10%.
           </p>
         </div>
       )}
