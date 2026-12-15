@@ -20,7 +20,7 @@ export const business = {
   latitude: 13.48054617415847,
   longitude: 39.45459182826004,
   /** Opens the exact showroom coordinates in Google Maps. */
-  mapsUrl: "https://www.google.com/maps?q=13.48054617415847,39.45459182826004",
+  mapsUrl: "https://www.google.com/maps/@?api=1&map_action=map&center=13.48054617415847%2C39.45459182826004&zoom=19&basemap=satellite",
   /** PLACEHOLDER: opening hours (not invented). */
   openingHours: "",
   /** PLACEHOLDER: social profile URLs. */
