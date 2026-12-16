@@ -1,4 +1,4 @@
-import { categories as localCategories } from "@/data/categories";
+import { categories as localCategories, type CategoryKey } from "@/data/categories";
 import { sampleProducts } from "@/data/sample-products";
 import type { FurnitureDesign } from "@/data/furniture-designs";
 import { normalizeFurnitureDesignRows } from "./furniture-designs";
@@ -23,6 +23,22 @@ function fallbackData(): CatalogueData {
     categories: localCategoryFallback(),
     source: "sample",
   };
+}
+
+/** Ensure TV Unit and Kitchen stay available while the live category sheet is migrated. */
+function ensureRequiredCollections(categories: CatalogueCategory[]): CatalogueCategory[] {
+  const byKey = new Map(categories.map((category) => [category.key, category]));
+  const fallbackByKey = new Map(localCategoryFallback().map((category) => [category.key, category]));
+
+  const requiredKeys: CategoryKey[] = ["tv-unit", "kitchen"];
+  for (const key of requiredKeys) {
+    if (!byKey.has(key)) {
+      const fallback = fallbackByKey.get(key);
+      if (fallback) byKey.set(key, fallback);
+    }
+  }
+
+  return [...byKey.values()].sort((a, b) => a.order - b.order);
 }
 
 function getEndpoint(): string | null {
@@ -65,7 +81,9 @@ export async function getCatalogueData(): Promise<CatalogueData> {
     }
 
     const sheetCategories = normalizeCategoryRows(payload.categories);
-    const categories = sheetCategories.length ? sheetCategories : localCategoryFallback();
+    const categories = ensureRequiredCollections(
+      sheetCategories.length ? sheetCategories : localCategoryFallback(),
+    );
     const visibleCategoryKeys = new Set(categories.map((category) => category.key));
     const products = normalizeProductRows(payload.products).filter((product) => visibleCategoryKeys.has(product.category));
 

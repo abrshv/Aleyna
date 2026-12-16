@@ -1,0 +1,41 @@
+name: Package ALEYNA collections update files
+
+on:
+  push:
+    branches:
+      - artifact/collections-only
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the update branch
+        uses: actions/checkout@v4
+
+      - name: Create ZIP with only the changed collection files
+        run: |
+          zip -r ALEYNA-Collections-Update.zip \
+            README-COLLECTIONS-UPDATE.txt \
+            src/data/categories.ts \
+            src/data/product-utils.ts \
+            src/components/ui/FurnitureArt.tsx \
+            src/lib/sheets/normalize.ts \
+            src/lib/sheets/catalogue.ts \
+            src/locales/en.ts \
+            src/locales/am.ts \
+            src/locales/ti.ts \
+            src/i18n/dictionaries/en.ts \
+            src/i18n/dictionaries/am.ts \
+            src/i18n/dictionaries/ti.ts \
+            sample-data/Categories.csv \
+            tests/sheets-normalize.test.ts
+
+      - name: Upload update ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALEYNA-Collections-Update
+          path: ALEYNA-Collections-Update.zip
+          retention-days: 7

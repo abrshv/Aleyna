@@ -46,6 +46,25 @@ describe("Google Sheets row normalization", () => {
     expect(normalizeProductRow({ ...activeSofa, name_en: "" })).toBeNull();
   });
 
+  it("accepts the TV Unit and Kitchen categories", () => {
+    expect(normalizeCategoryRow({ id: "tv-unit", slug: "tv-unit", name_en: "TV Unit", active: "TRUE" })?.key).toBe("tv-unit");
+    expect(normalizeCategoryRow({ id: "kitchen", slug: "kitchen", name_en: "Kitchen", active: "TRUE" })?.key).toBe("kitchen");
+  });
+
+  it("maps the legacy Living Room category and products to TV Unit", () => {
+    expect(normalizeCategoryRow({
+      id: "living",
+      slug: "living-room",
+      name_en: "Living Room",
+      active: "TRUE",
+    })).toMatchObject({
+      key: "tv-unit",
+      slug: "tv-unit",
+      name_en: "TV Unit",
+    });
+    expect(normalizeProductRow({ ...activeSofa, category_id: "living" })?.category).toBe("tv-unit");
+  });
+
   it("accepts only secure HTTPS image URLs", () => {
     expect(normalizeImageUrl("https://cdn.example.test/item.jpg")).toBe("https://cdn.example.test/item.jpg");
     expect(normalizeImageUrl("http://cdn.example.test/item.jpg")).toBeUndefined();
