@@ -59,7 +59,10 @@ function isSafeSlug(value: string | undefined): value is string {
 }
 
 function categoryKey(value: unknown): CategoryKey | undefined {
-  const key = cleanText(value)?.toLowerCase();
+  const rawKey = cleanText(value)?.toLowerCase();
+  // Existing Google Sheets rows may still use the previous Living Room ID.
+  // Treat those products and categories as TV Unit until the sheet is migrated.
+  const key = rawKey === "living" || rawKey === "living-room" ? "tv-unit" : rawKey;
   return key && CATEGORY_KEYS.has(key) ? (key as CategoryKey) : undefined;
 }
 
@@ -106,19 +109,25 @@ export function normalizeProductRow(value: unknown): Product | null {
 export function normalizeCategoryRow(value: unknown): CatalogueCategory | null {
   const row = asRecord(value);
   if (!row || normalizeBoolean(row.active) !== true) return null;
-  const key = categoryKey(row.id);
-  const slug = cleanText(row.slug)?.toLowerCase();
+
+  const sourceId = cleanText(row.id)?.toLowerCase();
+  const legacyLiving = sourceId === "living" || sourceId === "living-room";
+  const key = categoryKey(sourceId);
+  const sourceSlug = cleanText(row.slug)?.toLowerCase();
+  const slug = legacyLiving ? "tv-unit" : sourceSlug;
   if (!key || !isSafeSlug(slug)) return null;
+
   const fallback = fallbackCategories.find((category) => category.key === key);
   if (!fallback) return null;
+
   return {
     id: key,
     key,
     slug,
     scene: fallback.scene,
-    name_en: cleanText(row.name_en),
-    name_am: cleanText(row.name_am),
-    name_ti: cleanText(row.name_ti),
+    name_en: legacyLiving ? "TV Unit" : cleanText(row.name_en),
+    name_am: legacyLiving ? "ቲቪ መደርደሪያ" : cleanText(row.name_am),
+    name_ti: legacyLiving ? "ናይ ቲቪ መቐመጢ" : cleanText(row.name_ti),
     imageUrl: normalizeImageUrl(row.image_url),
     order: normalizeOrder(row.sort_order),
   };
@@ -130,7 +139,23 @@ export function normalizeProductRows(rows: unknown[]): Product[] {
 }
 
 export function normalizeCategoryRows(rows: unknown[]): CatalogueCategory[] {
-  return rows.map(normalizeCategoryRow).filter((category): category is CatalogueCategory => category !== null)
+  const selected = new Map<CategoryKey, { category: CatalogueCategory; canonicalId: boolean }>();
+
+  for (const row of rows) {
+    const category = normalizeCategoryRow(row);
+    if (!category) continue;
+
+    const sourceId = cleanText(asRecord(row)?.id)?.toLowerCase();
+    const canonicalId = sourceId === category.key;
+    const previous = selected.get(category.key);
+
+    // Prefer the new "tv-unit" row when both it and the old "living" row exist.
+    if (!previous || canonicalId || !previous.canonicalId) {
+      selected.set(category.key, { category, canonicalId });
+    }
+  }
+
+  return [...selected.values()].map(({ category }) => category)
     .sort((a, b) => a.order - b.order);
 }
 

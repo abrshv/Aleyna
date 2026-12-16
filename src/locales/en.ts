@@ -32,8 +32,8 @@ export const en = {
     subtitle: "Browse by room or by type of furniture.", explore: "Explore", viewAll: "View all collections",
   },
   categories: {
-    living: "Living Room", bedroom: "Bedroom", dining: "Dining Room", sofas: "Sofas",
-    tables: "Tables", chairs: "Chairs", wardrobes: "Wardrobes", accessories: "Accessories",
+    "tv-unit": "TV Unit", kitchen: "Kitchen", bedroom: "Bedroom", dining: "Dining Room",
+    sofas: "Sofas", tables: "Tables", chairs: "Chairs", wardrobes: "Wardrobes", accessories: "Accessories",
   },
   featured: {
     eyebrow: "Featured", title: "Featured pieces",
