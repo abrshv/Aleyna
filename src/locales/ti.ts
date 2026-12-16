@@ -7,7 +7,7 @@ export const ti: DeepPartial<Dictionary> = {
     title: "ኣለይና ቱርካዊ ኣቑሑት ገዛ | ዘመናዊ ኣቑሑት ገዛ ኣብ መቐለ፣ ትግራይ",
     description: "ኣለይና ቱርካዊ ኣቑሑት ገዛ ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ንዝርከቡ ገዛውቲ ብጥንቃቐ ዝተመርጹ ጽሩይ ኣቑሑት ገዛ የቕርብ።",
   },
-  brand: { name: "ALEYNA", tagline: "ቱርካዊ ኣቑሑት ገዛ" },
+  brand: { name: "ኣልይና", tagline: "ቱርካዊ ኣቑሑት ገዛ" },
   nav: {
     home: "መእተዊ", collections: "ክምችታት", about: "ብዛዕባና", custom: "ብትዕዛዝ ዝስራሕ", contact: "ርኸቡና",
     search: "ምርታት ድለዩ", openMenu: "ምናሌ ክፈት", closeMenu: "ምናሌ ዕጸው", mainNav: "ቀንዲ ምናሌ",

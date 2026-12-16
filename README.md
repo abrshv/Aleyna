@@ -1,7 +1,14 @@
-# ALEYNA Live Made-to-Order Integration
+# ALEYNA Turkish Furniture
 
-Replace the listed files under `src/` in your existing ALEYNA repository. Do not run an installer script.
+Complete Next.js source project for the ALEYNA furniture website, including English, Amharic and Tigrinya routes.
 
-The Made to Order home preview, catalogue and slug detail pages now request the Apps Script feed and consume `madeToOrderDesigns`. They no longer read the local sample furniture design list.
+## Quick start
 
-See `INSTALL.md` for installation, environment configuration, the expected log line, test URLs and image setup.
+```bash
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. The site redirects to the English locale; use `/en`, `/am` or `/ti` to check each language.
+
+See `INSTALL.md` for environment setup and verification commands.

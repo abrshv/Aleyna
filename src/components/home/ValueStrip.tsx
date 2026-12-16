@@ -13,14 +13,12 @@ export function ValueStrip({ dict }: { dict: Dictionary }) {
 
   return (
     <section aria-label={values.label} className="border-y border-stone bg-ivory">
-      <ul className="mx-auto grid max-w-site grid-cols-2 gap-2 px-4 py-3 sm:gap-3 sm:px-5 sm:py-4 lg:grid-cols-4 lg:gap-4 lg:px-8 lg:py-4">
+      <ul className="mx-auto grid max-w-site grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-stone">
         {items.map(({ Icon, text }, index) => (
-          <li key={text} className="min-w-0">
-            <Reveal delay={index * 90} className="h-full">
-              <div className="value-item group flex min-h-[58px] h-full items-center justify-center gap-2 rounded-md border border-stone/80 bg-white px-3 py-2 text-center text-xs font-medium text-charcoal sm:min-h-[62px] sm:gap-3 sm:px-4 sm:text-sm">
-                <Icon className="value-icon h-5 w-5 shrink-0 text-brand" strokeWidth={1.7} aria-hidden="true" />
-                <span>{text}</span>
-              </div>
+          <li key={text} className="px-4 py-5 sm:py-7 lg:py-9">
+            <Reveal delay={index * 90} className="value-item flex h-full flex-col items-center justify-center gap-3 text-center text-sm font-medium text-charcoal sm:flex-row sm:gap-4">
+              <Icon className="value-icon h-6 w-6 shrink-0 text-brand" strokeWidth={1.5} aria-hidden="true" />
+              <span>{text}</span>
             </Reveal>
           </li>
         ))}

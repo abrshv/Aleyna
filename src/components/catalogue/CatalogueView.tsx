@@ -7,12 +7,8 @@ import { categoryLabel } from "@/lib/sheets/normalize";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatePanel } from "@/components/ui/StatePanel";
 import { CatalogueBrowser } from "./CatalogueBrowser";
-import { SitePhoto } from "@/components/ui/SitePhoto";
 
-/**
- * Collections overview with category imagery, filters, and searchable products.
- * Category images appear only on the main collections route.
- */
+/** Collections overview with category imagery, filters, and searchable products. */
 export async function CatalogueView({
   locale,
   dict,

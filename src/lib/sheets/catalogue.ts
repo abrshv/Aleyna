@@ -5,7 +5,7 @@ import { normalizeFurnitureDesignRows } from "./furniture-designs";
 import { normalizeCategoryRows, normalizeProductRows, asRecord } from "./normalize";
 import type { AppsScriptPayload, CatalogueCategory, CatalogueData } from "./types";
 
-const REVALIDATE_SECONDS = 60;
+const REVALIDATE_SECONDS = 300;
 
 type PublicPayload = AppsScriptPayload & Record<string, unknown>;
 
@@ -81,9 +81,13 @@ export async function getCatalogueData(): Promise<CatalogueData> {
     }
 
     const sheetCategories = normalizeCategoryRows(payload.categories);
+<<<<<<< HEAD
     // TV Unit replaces the old Living Room collection; Kitchen is always included.
     // These two required collections remain available even before the live sheet is migrated.
     const categories = ensureRequiredCollections(sheetCategories);
+=======
+    const categories = sheetCategories.length ? sheetCategories : localCategoryFallback();
+>>>>>>> 1a12798 (logo update with language change)
     const visibleCategoryKeys = new Set(categories.map((category) => category.key));
     const products = normalizeProductRows(payload.products).filter((product) => visibleCategoryKeys.has(product.category));
 

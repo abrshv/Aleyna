@@ -1,33 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/locales/en";
 
 type LogoProps = {
   locale: Locale;
+  brand: Dictionary["brand"];
   variant?: "header" | "footer";
 };
 
-/** Uses the supplied ALEYNA SVG wordmarks with a cropped viewBox so the full
- * logo fills its display area. The brand lettering remains in English. */
-export function Logo({ locale, variant = "header" }: LogoProps) {
+/** Uses the supplied ALEYNA emblem with language-aware brand text. */
+export function Logo({ locale, brand, variant = "header" }: LogoProps) {
   const isFooter = variant === "footer";
+  const isEnglish = locale === "en";
 
   return (
     <Link
       href={`/${locale}`}
-      aria-label="ALEYNA Turkish Furniture"
-      className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
+      aria-label={`${brand.name} ${brand.tagline}`}
+      className={`group inline-flex shrink-0 items-center gap-2.5 rounded-sm ${isFooter ? "text-white" : "text-white"}`}
     >
       <Image
-        src={isFooter ? "/images/aleyna-logo-footer.svg" : "/images/aleyna-logo-header.svg"}
-        alt="ALEYNA Turkish Furniture"
-        width={1440}
-        height={420}
+        src={isFooter ? "/images/aleyna-symbol-footer.svg" : "/images/aleyna-symbol-header.svg"}
+        alt=""
+        width={56}
+        height={56}
         priority={!isFooter}
-        className={isFooter
-          ? "h-auto w-[min(260px,100%)]"
-          : "h-auto w-[clamp(150px,17vw,205px)]"}
+        className={`shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[6deg] ${isFooter ? "h-11 w-11" : "h-10 w-10 sm:h-11 sm:w-11"}`}
       />
+      <span className="min-w-0 leading-none">
+        <span
+          className={`block font-display ${isFooter ? "text-[1.18rem]" : "text-[1.28rem]"} font-semibold leading-tight ${isEnglish ? "tracking-[0.12em]" : "tracking-normal"} text-white`}
+        >
+          {brand.name}
+        </span>
+        <span
+          className={`mt-1.5 block font-sans font-medium leading-snug ${isEnglish ? `whitespace-nowrap ${isFooter ? "text-[0.53rem]" : "text-[0.56rem]"} uppercase tracking-[0.17em]` : `max-w-[155px] ${isFooter ? "text-[0.62rem]" : "text-[0.65rem]"} tracking-normal`} ${isFooter ? "text-white/75" : "text-white/90"}`}
+        >
+          {brand.tagline}
+        </span>
+      </span>
     </Link>
   );
 }

@@ -7,7 +7,7 @@ export const am: DeepPartial<Dictionary> = {
     title: "አለይና የቱርክ የቤት ዕቃ | ዘመናዊ የቤት ዕቃ በመቀሌ፣ ትግራይ",
     description: "አለይና የቱርክ የቤት ዕቃ በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች በጥንቃቄ የተመረጡ ጥራት ያላቸው የቤት ዕቃዎችን ያቀርባል።",
   },
-  brand: { name: "ALEYNA", tagline: "የቱርክ የቤት ዕቃ" },
+  brand: { name: "ኣልይና", tagline: "የቱርክ የቤት ዕቃ" },
   nav: {
     home: "መነሻ", collections: "ስብስቦች", about: "ስለ እኛ", custom: "በትዕዛዝ የሚሠራ", contact: "ያግኙን",
     search: "ምርቶችን ፈልግ", openMenu: "ምናሌ ክፈት", closeMenu: "ምናሌ ዝጋ", mainNav: "ዋና ምናሌ",
