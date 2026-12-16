@@ -59,28 +59,6 @@ describe("Google Sheets row normalization", () => {
     expect(normalizeBoolean("unknown")).toBeUndefined();
   });
 
-  it("accepts the new TV Unit and Kitchen collection IDs", () => {
-    expect(normalizeCategoryRow({ id: "tv-unit", slug: "tv-unit", name_en: "TV Unit", active: "TRUE" })?.key).toBe("tv-unit");
-    expect(normalizeCategoryRow({ id: "kitchen", slug: "kitchen", name_en: "Kitchen", active: "TRUE" })?.key).toBe("kitchen");
-  });
-
-  it("migrates the old Living Room category row to TV Unit", () => {
-    expect(normalizeCategoryRow({
-      id: "living",
-      slug: "living-room",
-      name_en: "Living Room",
-      active: "TRUE",
-    })).toMatchObject({
-      key: "tv-unit",
-      slug: "tv-unit",
-      name_en: "TV Unit",
-    });
-  });
-
-  it("maps existing products with the old living category ID to TV Unit", () => {
-    expect(normalizeProductRow({ ...activeSofa, category_id: "living" })?.category).toBe("tv-unit");
-  });
-
   it("accepts active categories only when their IDs are supported", () => {
     expect(normalizeCategoryRow({ id: "sofas", slug: "sofas", name_en: "Sofas", active: "TRUE" })?.key).toBe("sofas");
     expect(normalizeCategoryRow({ id: "custom-made", slug: "custom-made", active: "TRUE" })).toBeNull();

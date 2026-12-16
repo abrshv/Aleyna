@@ -1,4 +1,4 @@
-import { categories as localCategories, type CategoryKey } from "@/data/categories";
+import { categories as localCategories } from "@/data/categories";
 import { sampleProducts } from "@/data/sample-products";
 import type { FurnitureDesign } from "@/data/furniture-designs";
 import { normalizeFurnitureDesignRows } from "./furniture-designs";
@@ -23,22 +23,6 @@ function fallbackData(): CatalogueData {
     categories: localCategoryFallback(),
     source: "sample",
   };
-}
-
-/** Keep the two requested collection routes available while the live sheet is being updated. */
-function ensureRequiredCollections(categories: CatalogueCategory[]): CatalogueCategory[] {
-  const byKey = new Map(categories.map((category) => [category.key, category]));
-  const fallbackByKey = new Map(localCategoryFallback().map((category) => [category.key, category]));
-
-  const requiredKeys: CategoryKey[] = ["tv-unit", "kitchen"];
-  for (const key of requiredKeys) {
-    if (!byKey.has(key)) {
-      const fallback = fallbackByKey.get(key);
-      if (fallback) byKey.set(key, fallback);
-    }
-  }
-
-  return [...byKey.values()].sort((a, b) => a.order - b.order);
 }
 
 function getEndpoint(): string | null {
@@ -81,13 +65,7 @@ export async function getCatalogueData(): Promise<CatalogueData> {
     }
 
     const sheetCategories = normalizeCategoryRows(payload.categories);
-<<<<<<< HEAD
-    // TV Unit replaces the old Living Room collection; Kitchen is always included.
-    // These two required collections remain available even before the live sheet is migrated.
-    const categories = ensureRequiredCollections(sheetCategories);
-=======
     const categories = sheetCategories.length ? sheetCategories : localCategoryFallback();
->>>>>>> 1a12798 (logo update with language change)
     const visibleCategoryKeys = new Set(categories.map((category) => category.key));
     const products = normalizeProductRows(payload.products).filter((product) => visibleCategoryKeys.has(product.category));
 

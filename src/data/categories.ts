@@ -1,31 +1,9 @@
-/** Categories available to the ready-stock collections catalogue. */
-export type Scene =
-  | "living"
-  | "tv-unit"
-  | "kitchen"
-  | "bedroom"
-  | "dining"
-  | "sofa"
-  | "table"
-  | "chair"
-  | "wardrobe"
-  | "accessory"
-  | "custom";
-
-export type CategoryKey =
-  | "tv-unit"
-  | "kitchen"
-  | "bedroom"
-  | "dining"
-  | "sofas"
-  | "tables"
-  | "chairs"
-  | "wardrobes"
-  | "accessories";
+/** Temporary local category list. Will be configurable from Google Sheets in the data-layer phase. */
+export type Scene = "living" | "bedroom" | "dining" | "sofa" | "table" | "chair" | "wardrobe" | "accessory" | "custom";
+export type CategoryKey = "living" | "bedroom" | "dining" | "sofas" | "tables" | "chairs" | "wardrobes" | "accessories";
 
 export const categories: { key: CategoryKey; slug: string; scene: Scene }[] = [
-  { key: "tv-unit", slug: "tv-unit", scene: "tv-unit" },
-  { key: "kitchen", slug: "kitchen", scene: "kitchen" },
+  { key: "living", slug: "living-room", scene: "living" },
   { key: "bedroom", slug: "bedroom", scene: "bedroom" },
   { key: "dining", slug: "dining-room", scene: "dining" },
   { key: "sofas", slug: "sofas", scene: "sofa" },

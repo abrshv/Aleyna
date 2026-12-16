@@ -30,8 +30,8 @@ export const ti: DeepPartial<Dictionary> = {
     subtitle: "ብክፍሊ ወይ ብዓይነት ርአዩ።", explore: "ርአዩ", viewAll: "ኩሎም ክምችታት ርአዩ",
   },
   categories: {
-    "tv-unit": "ናይ ቲቪ መቐመጢ", kitchen: "ክሽነ", bedroom: "ክፍሊ ድቃስ", dining: "ክፍሊ መግቢ",
-    sofas: "ሶፋታት", tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", accessories: "ኣጸብቓታት",
+    living: "ሳሎን", bedroom: "ክፍሊ ድቃስ", dining: "ክፍሊ መግቢ", sofas: "ሶፋታት",
+    tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", accessories: "ኣጸብቓታት",
   },
   featured: {
     eyebrow: "ዝተመረጹ", title: "ዝተመረጹ ምርታት",

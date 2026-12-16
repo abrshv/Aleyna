@@ -47,50 +47,6 @@ function Vase({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 
 function Objects({ scene }: { scene: Scene }) {
   switch (scene) {
-    case "tv-unit":
-      return (
-        <>
-          <rect x="82" y="72" width="236" height="158" rx="4" fill={C.dk} />
-          <rect x="91" y="81" width="218" height="140" rx="2" fill="#252525" />
-          <rect x="99" y="89" width="202" height="124" rx="1" fill="#454545" />
-          <rect x="60" y="280" width="280" height="28" rx="3" fill={C.wal} />
-          <rect x="70" y="308" width="260" height="60" fill={C.lt} />
-          <rect x="80" y="318" width="78" height="40" fill={C.cream} opacity=".55" />
-          <rect x="164" y="318" width="92" height="40" fill={C.cream} opacity=".35" />
-          <rect x="262" y="318" width="58" height="40" fill={C.cream} opacity=".55" />
-          <path d="M160 318v40M258 318v40" stroke={C.dk} strokeWidth="3" />
-          <circle cx="151" cy="338" r="3" fill={C.dk} /><circle cx="267" cy="338" r="3" fill={C.dk} />
-          <rect x="74" y="368" width="252" height="10" fill={C.dk} />
-          <Vase x={48} y={265} s={0.65} />
-          <Vase x={350} y={265} s={0.65} />
-        </>
-      );
-    case "kitchen":
-      return (
-        <>
-          <rect x="52" y="112" width="296" height="104" fill={C.cream} />
-          {[62, 132, 202, 272].map((x) => (
-            <g key={x}>
-              <rect x={x} y="122" width="62" height="84" fill={C.lt} />
-              <rect x={x + 6} y="130" width="50" height="68" fill={C.cream} opacity=".35" />
-              <circle cx={x + 52} cy="164" r="2.5" fill={C.dk} />
-            </g>
-          ))}
-          <rect x="45" y="214" width="310" height="16" fill={C.dk} />
-          <rect x="55" y="230" width="290" height="140" fill={C.lt} />
-          {[65, 137, 209, 281].map((x) => (
-            <g key={x}>
-              <rect x={x} y="240" width="62" height="120" fill={C.cream} opacity=".28" stroke={C.dk} strokeWidth="2" />
-              <circle cx={x + 54} cy="300" r="2.5" fill={C.dk} />
-            </g>
-          ))}
-          <rect x="162" y="232" width="78" height="8" rx="2" fill={C.g2} />
-          <path d="M178 235v-12c0-10 18-10 18 0v12" stroke={C.dk} strokeWidth="3" fill="none" />
-          <rect x="267" y="236" width="58" height="8" fill={C.dk} />
-          <circle cx="281" cy="240" r="4" fill={C.g3} /><circle cx="309" cy="240" r="4" fill={C.g3} />
-          <rect x="42" y="370" width="316" height="10" fill={C.dk} />
-        </>
-      );
     case "sofa":
       return <Sofa />;
     case "table":

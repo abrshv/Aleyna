@@ -30,8 +30,8 @@ export const am: DeepPartial<Dictionary> = {
     subtitle: "በክፍል ወይም በየዓይነቱ ያስሱ።", explore: "ይመልከቱ", viewAll: "ሁሉንም ስብስቦች ይመልከቱ",
   },
   categories: {
-    "tv-unit": "ቲቪ መደርደሪያ", kitchen: "ወጥ ቤት", bedroom: "መኝታ ቤት", dining: "መመገቢያ ክፍል",
-    sofas: "ሶፋዎች", tables: "ጠረጴዛዎች", chairs: "ወንበሮች", wardrobes: "ቁምሳጥኖች", accessories: "ማስዋቢያዎች",
+    living: "ሳሎን", bedroom: "መኝታ ቤት", dining: "መመገቢያ ክፍል", sofas: "ሶፋዎች",
+    tables: "ጠረጴዛዎች", chairs: "ወንበሮች", wardrobes: "ቁምሳጥኖች", accessories: "ማስዋቢያዎች",
   },
   featured: {
     eyebrow: "ተመራጭ", title: "ተመራጭ ምርቶች",
