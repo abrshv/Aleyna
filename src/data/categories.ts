@@ -1,4 +1,5 @@
 /** Categories available to the ready-stock collections catalogue. */
+/** TV Unit replaces the former Living Room category; Kitchen is a separate collection. */
 export type Scene =
   | "living"
   | "tv-unit"
