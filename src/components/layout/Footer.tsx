@@ -62,7 +62,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
     <footer className="bg-[#1a1a1a] text-white/90">
       <div className="mx-auto grid max-w-site gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
         <div>
-          <Logo locale={locale} variant="footer" />
+          <Logo locale={locale} brand={dict.brand} variant="footer" />
           <p className="mt-5 max-w-xs text-sm">{footer.about}</p>
           <h2 className={`${h} mt-8`}>{footer.socialTitle}</h2>
           <ul className="mt-4 flex flex-wrap items-center gap-3">

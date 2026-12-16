@@ -42,7 +42,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <header className="site-header on-brand sticky top-0 z-40 bg-brand shadow-sm">
       <div className="mx-auto flex h-[64px] max-w-site items-center justify-between gap-6 px-5 lg:h-[72px] lg:px-8">
         <div className="header-logo-enter shrink-0">
-          <Logo locale={locale} variant="header" />
+          <Logo locale={locale} brand={dict.brand} variant="header" />
         </div>
         <nav aria-label={nav.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-8">
