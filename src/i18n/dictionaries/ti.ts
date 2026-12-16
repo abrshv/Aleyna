@@ -29,8 +29,8 @@ export const ti: Dictionary = {
     subtitle: "ብክፍሊ ወይ ብዓይነት ርአዩ።", explore: "ርአዩ", viewAll: "ኩሎም ክምችታት ርአዩ",
   },
   categories: {
-    living: "ሳሎን", bedroom: "ክፍሊ ድቃስ", dining: "ክፍሊ መግቢ", sofas: "ሶፋታት",
-    tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", accessories: "ኣጸብቓታት",
+    "tv-unit": "ናይ ቲቪ መቐመጢ", kitchen: "ክሽነ", bedroom: "ክፍሊ ድቃስ", dining: "ክፍሊ መግቢ",
+    sofas: "ሶፋታት", tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", accessories: "ኣጸብቓታት",
   },
   featured: {
     eyebrow: "ዝተመረጹ", title: "ዝተመረጹ ምርታት",

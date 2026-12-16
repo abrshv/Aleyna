@@ -4,8 +4,15 @@ import type { Product } from "./product-types";
 
 export const categoryScene = (key: CategoryKey): Scene => {
   const scenes: Record<CategoryKey, Scene> = {
-    living: "living", bedroom: "bedroom", dining: "dining", sofas: "sofa",
-    tables: "table", chairs: "chair", wardrobes: "wardrobe", accessories: "accessory",
+    "tv-unit": "tv-unit",
+    kitchen: "kitchen",
+    bedroom: "bedroom",
+    dining: "dining",
+    sofas: "sofa",
+    tables: "table",
+    chairs: "chair",
+    wardrobes: "wardrobe",
+    accessories: "accessory",
   };
   return scenes[key] ?? "living";
 };

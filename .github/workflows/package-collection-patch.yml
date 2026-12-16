@@ -1,0 +1,44 @@
+name: Package ALEYNA collection update
+
+on:
+  push:
+    branches:
+      - update/tv-unit-kitchen-patch
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-collection-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the collection update
+        uses: actions/checkout@v4
+
+      - name: Package only the changed collection files
+        run: |
+          zip -r Aleyna-Collections-Update.zip \
+            src/data/categories.ts \
+            src/data/product-utils.ts \
+            src/components/ui/FurnitureArt.tsx \
+            src/lib/sheets/normalize.ts \
+            src/lib/sheets/catalogue.ts \
+            src/locales/en.ts \
+            src/locales/am.ts \
+            src/locales/ti.ts \
+            src/i18n/dictionaries/en.ts \
+            src/i18n/dictionaries/am.ts \
+            src/i18n/dictionaries/ti.ts \
+            sample-data/Categories.csv \
+            tests/sheets-normalize.test.ts
+
+      - name: Upload the patch ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aleyna-Collections-Update
+          path: Aleyna-Collections-Update.zip
+          retention-days: 14
