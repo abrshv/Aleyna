@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   normalizeBoolean,
   normalizeCategoryRow,
+  normalizeCategoryRows,
   normalizeImageUrl,
   normalizeProductRow,
 } from "../src/lib/sheets/normalize";
@@ -44,6 +45,36 @@ describe("Google Sheets row normalization", () => {
     expect(normalizeProductRow({ ...activeSofa, active: "FALSE" })).toBeNull();
     expect(normalizeProductRow({ ...activeSofa, category_id: "unknown" })).toBeNull();
     expect(normalizeProductRow({ ...activeSofa, name_en: "" })).toBeNull();
+  });
+
+  it("accepts the new TV Unit and Kitchen collection IDs", () => {
+    expect(normalizeCategoryRow({ id: "tv-unit", slug: "tv-unit", name_en: "TV Unit", active: "TRUE" })?.key).toBe("tv-unit");
+    expect(normalizeCategoryRow({ id: "kitchen", slug: "kitchen", name_en: "Kitchen", active: "TRUE" })?.key).toBe("kitchen");
+  });
+
+  it("maps the old Living Room category and its products to TV Unit", () => {
+    expect(normalizeCategoryRow({
+      id: "living",
+      slug: "living-room",
+      name_en: "Living Room",
+      active: "TRUE",
+    })).toMatchObject({
+      key: "tv-unit",
+      slug: "tv-unit",
+      name_en: "TV Unit",
+    });
+    expect(normalizeProductRow({ ...activeSofa, category_id: "living" })?.category).toBe("tv-unit");
+  });
+
+  it("prefers the canonical TV Unit row when the old and new IDs coexist", () => {
+    const categories = normalizeCategoryRows([
+      { id: "living", slug: "living-room", name_en: "Living Room", active: "TRUE", sort_order: "1" },
+      { id: "tv-unit", slug: "tv-unit", name_en: "TV Unit", active: "TRUE", sort_order: "2" },
+      { id: "kitchen", slug: "kitchen", name_en: "Kitchen", active: "TRUE", sort_order: "3" },
+    ]);
+    expect(categories.filter((category) => category.key === "tv-unit")).toHaveLength(1);
+    expect(categories.find((category) => category.key === "tv-unit")?.slug).toBe("tv-unit");
+    expect(categories.some((category) => category.key === "kitchen")).toBe(true);
   });
 
   it("accepts only secure HTTPS image URLs", () => {
