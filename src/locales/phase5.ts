@@ -10,7 +10,7 @@ export const phase5Labels: Record<Locale, {
     sortNameDesc: string;
     sortCustomOrder: string;
   };
-  product: { inquiryProduct: string; inquiryUrl: string; inquiryRequest: string; whatsappNotConfigured: string; relatedTitle: string };
+  product: { inquiryProduct: string; inquiryUrl: string; inquiryRequest: string; relatedTitle: string };
   contact: { openMaps: string };
   form: {
     preferredLanguage: string;
@@ -34,7 +34,6 @@ export const phase5Labels: Record<Locale, {
       inquiryProduct: "Product",
       inquiryUrl: "Product page",
       inquiryRequest: "I would like to know more about this product, including its availability and details.",
-      whatsappNotConfigured: "WhatsApp contact is not configured yet. Please use the Contact page to reach the business.",
       relatedTitle: "You may also like",
     },
     contact: { openMaps: "Open location in Google Maps" },
@@ -60,7 +59,6 @@ export const phase5Labels: Record<Locale, {
       inquiryProduct: "ምርት",
       inquiryUrl: "የምርቱ ድረ-ገጽ",
       inquiryRequest: "ስለዚህ ምርት ተጨማሪ መረጃ፣ መገኘቱን እና ዝርዝሩን ማወቅ እፈልጋለሁ።",
-      whatsappNotConfigured: "የዋትስአፕ አድራሻ ገና አልተዋቀረም። ንግዱን ለማግኘት እባክዎ የእውቂያ ገጹን ይጠቀሙ።",
       relatedTitle: "እነዚህንም ሊወዱ ይችላሉ",
     },
     contact: { openMaps: "በGoogle Maps ላይ አካባቢውን ይክፈቱ" },
@@ -86,7 +84,6 @@ export const phase5Labels: Record<Locale, {
       inquiryProduct: "ምርቲ",
       inquiryUrl: "ገጽ እቲ ምርቲ",
       inquiryRequest: "ብዛዕባ እዚ ምርቲ፣ ተረኺቡ እንተሎን ዝርዝሩን ተወሳኺ ሓበሬታ ክፈልጥ ደሊ ኣለኹ።",
-      whatsappNotConfigured: "ናይ ዋትስኣፕ መራኸቢ ገና ኣይተዳለወን። ንንግዲ ንምርካብ በጃኹም ናይ መራኸቢ ገጽ ተጠቐሙ።",
       relatedTitle: "እዚኦም'ውን ክትፈትዉ ትኽእሉ ኢኹም",
     },
     contact: { openMaps: "ኣብ Google Maps እቲ ቦታ ክፈቱ" },
