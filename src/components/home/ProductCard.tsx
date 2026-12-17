@@ -37,7 +37,7 @@ export function ProductCard({ product, locale, dict, categoryName }: { product: 
           <ButtonLink href={detail} variant="outline" className={btn}>{f.viewDetails}</ButtonLink>
           {wa ? <ButtonLink href={wa} external className={btn}>{f.inquire}</ButtonLink> : <ButtonLink href={`/${locale}/contact`} className={btn}>{f.inquire}</ButtonLink>}
         </div>
-        {!wa && <p className="mt-2 text-xs leading-relaxed text-charcoal/60">{labels.whatsappNotConfigured}</p>}
+        {!wa && <p className="mt-2 text-xs leading-relaxed text-charcoal/60">{dict.form.status.notConfigured}</p>}
       </div>
     </article>
   );
