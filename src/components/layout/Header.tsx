@@ -56,7 +56,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <>
       <header className="site-header on-brand sticky top-0 z-40 bg-brand shadow-sm">
-        <div className="mx-auto flex h-[64px] max-w-site items-center justify-between gap-6 px-5 lg:h-[72px] lg:px-8">
+        <div className="mx-auto flex h-[64px] max-w-site items-center justify-between gap-2 px-3 sm:gap-6 sm:px-5 lg:h-[72px] lg:px-8">
           <div className="header-logo-enter shrink-0">
             <Logo locale={locale} variant="header" />
           </div>
@@ -75,8 +75,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               ))}
             </ul>
           </nav>
-          <div className="header-controls-enter flex items-center gap-1 text-white">
-            <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10">
+          <div className="header-controls-enter flex shrink-0 items-center gap-1 text-white">
+            <Link href={`/${locale}/collections`} aria-label={nav.search} className="hidden rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 sm:inline-flex">
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
             <a
@@ -89,14 +89,14 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             >
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </a>
-            <LanguageSwitcher locale={locale} label={nav.language} />
+            <div className="hidden sm:block"><LanguageSwitcher locale={locale} label={nav.language} /></div>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? nav.closeMenu : nav.openMenu}
-              className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 lg:hidden"
+              className="shrink-0 rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 lg:hidden"
             >
               {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             </button>
