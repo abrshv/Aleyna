@@ -33,14 +33,14 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-charcoal/10 bg-ivory py-14 sm:py-20">
+      <section className="border-b border-charcoal/10 bg-ivory pb-3 pt-14 sm:pb-4 sm:pt-20">
         <div className="mx-auto max-w-site px-5 lg:px-8">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand">{copy.eyebrow}</p>
           <h1 className="mt-3 max-w-4xl font-display text-4xl font-medium leading-tight text-charcoal sm:text-5xl">{copy.title}</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">{copy.description}</p>
         </div>
       </section>
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="pb-12 pt-3 sm:pb-16 sm:pt-4 lg:pb-20">
         <div className="mx-auto max-w-site px-5 lg:px-8">
           <div className="mb-9 flex flex-col gap-2 border-l-2 border-brand pl-4">
             <h2 className="font-display text-2xl text-charcoal">{copy.noticeTitle}</h2>
