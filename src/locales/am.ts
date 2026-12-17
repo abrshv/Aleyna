@@ -32,6 +32,7 @@ export const am: DeepPartial<Dictionary> = {
   categories: {
     living: "ሳሎን", bedroom: "መኝታ ቤት", dining: "መመገቢያ ክፍል", sofas: "ሶፋዎች",
     tables: "ጠረጴዛዎች", chairs: "ወንበሮች", wardrobes: "ቁምሳጥኖች", accessories: "ማስዋቢያዎች",
+    tv: "የቲቪ መደርደሪያ", kitchen: "ወጥ ቤት",
   },
   featured: {
     eyebrow: "ተመራጭ", title: "ተመራጭ ምርቶች",
