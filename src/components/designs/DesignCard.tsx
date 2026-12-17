@@ -19,7 +19,7 @@ export function DesignCard({
   return (
     <article className="group min-w-0">
       <Link href={`/${locale}/furniture-designs/${design.slug}`} className="block focus-visible:outline-offset-4">
-        <div data-image-motion className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone">
+        <div data-image-motion="true" className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone">
           {image ? (
             <Image
               src={image}
