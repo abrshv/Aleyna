@@ -8,8 +8,6 @@ export type FurnitureDesignCopy = {
   title: string;
   description: string;
   madeToOrder: string;
-  stepsTitle: string;
-  steps: [string, string, string];
   noticeTitle: string;
   noticeText: string;
   conceptLabel: string;
@@ -45,10 +43,8 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     navLabel: "Furniture Designs",
     eyebrow: "MADE TO ORDER",
     title: "Custom Furniture",
-    description: "Explore furniture design concepts and request the pieces you would like ALEYNA to make. Share your preferred dimensions, colours and finishes, then discuss the details with the team.",
+    description: "Explore ALEYNA’s custom furniture designs, made to order.",
     madeToOrder: "Made to order",
-    stepsTitle: "From design to your home",
-    steps: ["Choose a design", "Share your preferred size and finish", "ALEYNA reviews your request and confirms the quotation and production details"],
     noticeTitle: "Made-to-order, not ready stock",
     noticeText: "These design previews are illustrative. Final dimensions, materials, finishes and production feasibility are confirmed with ALEYNA before an order is accepted.",
     conceptLabel: "Design concept",
@@ -75,10 +71,8 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     navLabel: "የቤት ዕቃ ዲዛይኖች",
     eyebrow: "በትዕዛዝ የሚሠራ",
     title: "በትዕዛዝ የሚሠሩ የቤት ዕቃዎች",
-    description: "ALEYNA እንዲያዘጋጅልዎ የሚፈልጉትን የቤት ዕቃ ዲዛይኖች ይመልከቱ። የሚፈልጉትን መጠን፣ ቀለምና ጨርቅ ያጋሩ፣ ከዚያም ዝርዝሩን ከቡድኑ ጋር ይወያዩ።",
+    description: "የአለይናን በትዕዛዝ የሚዘጋጁ የቤት ዕቃ ዲዛይኖች ይመልከቱ።",
     madeToOrder: "በትዕዛዝ የሚዘጋጅ",
-    stepsTitle: "ከዲዛይን እስከ ቤትዎ",
-    steps: ["ዲዛይን ይምረጡ", "የሚፈልጉትን መጠንና ጨርቅ ያጋሩ", "ALEYNA ጥያቄዎን በመገምገም ዋጋና የሥራ ዝርዝር ያረጋግጣል"],
     noticeTitle: "በትዕዛዝ የሚሠራ፣ በመደብር የተዘጋጀ አይደለም",
     noticeText: "እነዚህ የዲዛይን ምሳሌዎች ለማሳያ ናቸው። የመጨረሻ መጠን፣ ቁሳቁስ፣ ቀለም፣ ዋጋና የማምረት አቅም ትዕዛዝ ከመቀበሉ በፊት ከALEYNA ጋር ይረጋገጣሉ።",
     conceptLabel: "የዲዛይን ሐሳብ", viewDesign: "ዲዛይኑን ይመልከቱ", viewAll: "ሁሉንም ዲዛይኖች ይመልከቱ",
@@ -92,10 +86,8 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     navLabel: "ንድፊ ኣቑሑት ገዛ",
     eyebrow: "ብትእዛዝ ዝዳሎ",
     title: "ብትእዛዝ ዝስርሑ ኣቑሑት ገዛ",
-    description: "ALEYNA ክሰርሖ እትደልዩዎ ንድፍታት ኣቑሑት ገዛ ተመልከቱ። ዝመረጽኩሞ መጠን፣ ሕብሪን ኣጨራርሓን ኣካፍሉ፣ ድሕሪኡ ዝርዝሩ ምስ ጉጅለ ዘትዩ።",
+    description: "ናይ ALEYNA ብትእዛዝ ዝዳለዉ ንድፊ ኣቑሑት ገዛ ተመልከቱ።",
     madeToOrder: "ብትእዛዝ ዝዳሎ",
-    stepsTitle: "ካብ ንድፊ ናብ ገዛኹም",
-    steps: ["ንድፊ ምረጹ", "ዝመረጽኩሞ መጠንን ኣጨራርሓን ኣካፍሉ", "ALEYNA ሕቶኹም ገምጊሙ ዋጋን ዝርዝር ምህርትን የረጋግጽ"],
     noticeTitle: "ብትእዛዝ ዝስራሕ፣ ኣብ ስቶክ ዘይኮነ",
     noticeText: "እዞም ቅድመ-ርእይቶታት ንምሳሌ እዮም። መወዳእታ መጠን፣ ንብረት፣ ሕብሪ፣ ዋጋን ክእለት ምህርትን ትእዛዝ ቅድሚ ምቕባሉ ምስ ALEYNA ይረጋገጹ።",
     conceptLabel: "ናይ ንድፊ ሓሳብ", viewDesign: "ንድፊ ርአዩ", viewAll: "ኩሎም ንድፍታት ርአዩ",
