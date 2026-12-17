@@ -23,7 +23,7 @@ export function RemoteCatalogueImage({ src, alt, scene, priority }: Props) {
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="absolute inset-0 h-full w-full object-cover"
+      className="image-motion-media absolute inset-0 h-full w-full object-cover"
     />
   );
 }
