@@ -27,11 +27,9 @@ export default async function ContactPage({ params }: Props) {
   const wa = whatsappHref();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email) ? business.email.trim() : "";
   const safeMapsUrl = business.mapsUrl.startsWith("https://") ? business.mapsUrl : "";
-  const mapQuery = business.streetAddress.trim()
-    ? `${business.streetAddress}, ${business.city}, ${business.region}, ${business.country}`
-    : `${business.city}, ${business.region}, ${business.country}`;
-  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
-  const mapOpenUrl = safeMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapCoordinates = [business.mapCoordinates.latitude, business.mapCoordinates.longitude].join(",");
+  const mapEmbedUrl = "https://www.google.com/maps?q=" + encodeURIComponent(mapCoordinates) + "&t=k&z=18&output=embed";
+  const mapOpenUrl = safeMapsUrl || "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(mapCoordinates) + "&travelmode=driving";
 
   const contactCards = [
     { Icon: Phone, label: c.callUs, value: tel ? `+${business.phoneE164}` : c.notConfigured, href: tel || undefined },
@@ -179,7 +177,7 @@ export default async function ContactPage({ params }: Props) {
             href={mapOpenUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />{c.mapOpenLink}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
