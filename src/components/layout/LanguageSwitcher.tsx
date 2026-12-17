@@ -68,7 +68,7 @@ export function LanguageLinks({ locale, inline = false, onNavigate }: { locale: 
         <li key={l}>
           <Link href={hrefFor(l)} lang={l} hrefLang={l} onClick={onClick(l, onNavigate)} aria-current={l === locale ? "true" : undefined}
             className={inline
-              ? "block rounded-ui border border-white/40 px-4 py-2 text-sm text-white aria-[current=true]:bg-white aria-[current=true]:font-semibold aria-[current=true]:text-brand-dark"
+              ? "block rounded-ui border border-stone px-4 py-2 text-sm text-charcoal transition-colors hover:border-brand hover:text-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand aria-[current=true]:font-semibold aria-[current=true]:text-white"
               : "underline-offset-4 hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-white"}>
             {localeNames[l].native}
           </Link>
