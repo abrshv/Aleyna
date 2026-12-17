@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { MessageCircle, Paperclip } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { whatsappHref } from "@/config/business";
 import { categories } from "@/data/categories";
 import { useI18n } from "@/i18n/provider";
@@ -11,7 +11,6 @@ import type { Locale } from "@/i18n/config";
 
 type Status = "idle" | "invalid" | "opening" | "unconfigured";
 type Values = { name: string; phone: string; message: string; furnitureType: string; dimensions: string };
-const MAX_REFERENCE_IMAGE_BYTES = 5 * 1024 * 1024;
 const inputCls = "w-full rounded-ui border border-charcoal/25 bg-white px-4 py-3 text-sm placeholder:text-charcoal/45 focus:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[invalid=true]:border-brand";
 
 function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: ReactNode }) {
@@ -30,11 +29,7 @@ const languageName: Record<Locale, string> = {
   ti: "Tigrinya",
 };
 
-/**
- * Contact/custom inquiry form. There is intentionally no hidden upload backend:
- * the selected reference image stays on the customer's device and must be attached manually
- * after the WhatsApp chat opens.
- */
+/** Contact/custom inquiry form that opens a pre-filled WhatsApp message. */
 export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
   const { locale, dict, t } = useI18n();
   const f = dict.form;
@@ -43,8 +38,6 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
   const uid = useId();
   const [values, setValues] = useState<Values>({ name: "", phone: "", message: "", furnitureType: "", dimensions: "" });
   const [preferredLanguage, setPreferredLanguage] = useState<Locale>(locale);
-  const [referenceImage, setReferenceImage] = useState<File | null>(null);
-  const [referenceImageError, setReferenceImageError] = useState<string>("");
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
 
@@ -53,28 +46,6 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
   };
   const id = (key: string) => `${uid}-${key}`;
   const strip = (value: string) => value.replace(/\s*[(（].*[)）]\s*$/, "");
-
-  function onReferenceImageChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0] ?? null;
-    setReferenceImageError("");
-    if (!file) {
-      setReferenceImage(null);
-      return;
-    }
-    if (!file.type.startsWith("image/")) {
-      setReferenceImage(null);
-      setReferenceImageError(labels.referenceImageType);
-      event.target.value = "";
-      return;
-    }
-    if (file.size > MAX_REFERENCE_IMAGE_BYTES) {
-      setReferenceImage(null);
-      setReferenceImageError(labels.referenceImageTooLarge);
-      event.target.value = "";
-      return;
-    }
-    setReferenceImage(file);
-  }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -86,20 +57,11 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
       document.getElementById(id(first))?.focus();
       return;
     }
-    if (referenceImageError) {
-      setStatus("invalid");
-      document.getElementById(id("referenceImage"))?.focus();
-      return;
-    }
-
     const typeLabel = values.furnitureType === "other"
       ? f.other
       : values.furnitureType
         ? dict.categories[values.furnitureType as keyof typeof dict.categories]
         : undefined;
-    const referenceText = referenceImage
-      ? `${referenceImage.name}. ${labels.attachImageInWhatsApp}`
-      : undefined;
     const url = whatsappHref(buildInquiryMessage(f.whatsappIntro, [
       [f.name, values.name],
       [f.phone, values.phone],
@@ -107,7 +69,6 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
       [f.furnitureType, custom ? typeLabel : undefined],
       [strip(f.dimensions), custom ? values.dimensions : undefined],
       [custom ? f.details : f.message, values.message],
-      [labels.referenceImage, custom ? referenceText : undefined],
     ]));
 
     if (!url) {
@@ -160,25 +121,6 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
           <Field id={id("dimensions")} label={f.dimensions} optional>
             <input id={id("dimensions")} type="text" value={values.dimensions} onChange={set("dimensions")} className={inputCls} />
           </Field>
-          <Field id={id("referenceImage")} label={labels.referenceImage} optional error={referenceImageError}>
-            <div className="rounded-ui border border-dashed border-charcoal/30 bg-ivory p-4">
-              <label htmlFor={id("referenceImage")} className="flex cursor-pointer items-center gap-2 text-sm font-medium text-charcoal hover:text-brand">
-                <Paperclip className="h-4 w-4" aria-hidden="true" />
-                {labels.referenceImage}
-              </label>
-              <input
-                id={id("referenceImage")}
-                type="file"
-                accept="image/*"
-                onChange={onReferenceImageChange}
-                className="mt-3 block w-full text-sm file:mr-3 file:rounded-sm file:border-0 file:bg-brand file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-dark"
-                aria-invalid={referenceImageError ? true : undefined}
-                aria-describedby={referenceImageError ? `${id("referenceImage")}-help ${id("referenceImage")}-err` : `${id("referenceImage")}-help`}
-              />
-              <p id={`${id("referenceImage")}-help`} className="mt-2 text-xs leading-relaxed text-charcoal/65">{labels.referenceImageHelp}</p>
-              {referenceImage && <p className="mt-2 break-all text-xs text-charcoal">{referenceImage.name}</p>}
-            </div>
-          </Field>
         </>
       )}
 
@@ -190,7 +132,7 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
         <MessageCircle className="h-4 w-4" aria-hidden="true" />{f.send}
       </button>
       <p role={status === "unconfigured" || status === "invalid" ? "alert" : "status"} className={`text-sm ${status === "opening" ? "text-charcoal/70" : "text-brand-dark"}`}>
-        {status === "invalid" && (referenceImageError || f.status.fixErrors)}
+        {status === "invalid" && f.status.fixErrors}
         {status === "opening" && f.status.opening}
         {status === "unconfigured" && f.status.notConfigured}
       </p>
