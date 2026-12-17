@@ -71,7 +71,6 @@ export function ProductDetail({
               {specs.map(([label, value]) => <div key={label} className="grid grid-cols-[8rem_1fr] gap-4 py-3"><dt className="text-charcoal/60">{label}</dt><dd>{value}</dd></div>)}
             </dl>
           )}
-          {!wa && <p className="mt-3 text-sm leading-relaxed text-charcoal/65" role="note">{labels.whatsappNotConfigured}</p>}
           {product.sample && <p className="mt-8 border-l-2 border-walnut pl-4 text-sm text-charcoal/70">{f.sampleNotice}</p>}
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             {wa ? <ButtonLink href={wa} external>{p.inquire}</ButtonLink> : <ButtonLink href={`/${locale}/contact`}>{p.inquire}</ButtonLink>}
