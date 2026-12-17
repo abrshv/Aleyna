@@ -16,8 +16,10 @@ export const business = {
   email: "",
   /** PLACEHOLDER: exact street address (not invented). */
   streetAddress: "",
-  /** PLACEHOLDER: public Google Maps URL for the verified showroom location. */
-  mapsUrl: "",
+  /** Verified showroom coordinates from the supplied Google Maps location. */
+  mapCoordinates: { latitude: 13.4805879, longitude: 39.4545703 },
+  /** Google Maps directions destination for the showroom. */
+  mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=13.4805879%2C39.4545703&travelmode=driving",
   /** PLACEHOLDER: opening hours (not invented). */
   openingHours: "",
   /** PLACEHOLDER: social profile URLs. */
