@@ -96,7 +96,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         id="mobile-menu"
         aria-label={nav.mainNav}
         hidden={!open}
-        className={`mobile-menu-panel border-t border-white/20 bg-brand-dark lg:hidden ${open ? "mobile-menu-enter" : ""}`}
+        className={`mobile-menu-panel border-t border-black/10 bg-white text-charcoal lg:hidden ${open ? "mobile-menu-enter" : ""}`}
       >
         <ul className="mx-auto max-w-site px-5 py-3">
           {links.map((l) => (
@@ -105,14 +105,14 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 href={`/${locale}${l.href}`}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(l.href) ? "page" : undefined}
-                className="block border-b border-white/10 py-3.5 text-sm font-medium uppercase tracking-[0.1em] text-white last:border-0 aria-[current=page]:font-semibold"
+                className="block border-b border-stone py-3.5 text-sm font-medium uppercase tracking-[0.1em] text-charcoal transition-colors hover:text-brand last:border-0 aria-[current=page]:bg-brand/5 aria-[current=page]:font-semibold aria-[current=page]:text-brand"
               >
                 {l.label}
               </Link>
             </li>
           ))}
           <li className="py-4">
-            <p className="mb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white/70">{nav.language}</p>
+            <p className="mb-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-charcoal/60">{nav.language}</p>
             <LanguageLinks locale={locale} inline onNavigate={() => setOpen(false)} />
           </li>
         </ul>
