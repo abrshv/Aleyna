@@ -14,11 +14,6 @@ export const phase5Labels: Record<Locale, {
   contact: { openMaps: string };
   form: {
     preferredLanguage: string;
-    referenceImage: string;
-    referenceImageHelp: string;
-    referenceImageTooLarge: string;
-    referenceImageType: string;
-    attachImageInWhatsApp: string;
   };
 }> = {
   en: {
@@ -39,11 +34,6 @@ export const phase5Labels: Record<Locale, {
     contact: { openMaps: "Open location in Google Maps" },
     form: {
       preferredLanguage: "Preferred language for the reply",
-      referenceImage: "Reference image",
-      referenceImageHelp: "Optional. Choose an image up to 5 MB. The website will not upload it. After WhatsApp opens, attach the image manually in the chat.",
-      referenceImageTooLarge: "The image must be 5 MB or smaller.",
-      referenceImageType: "Please choose an image file.",
-      attachImageInWhatsApp: "Please attach the selected reference image in WhatsApp. It has not been uploaded by this website.",
     },
   },
   am: {
@@ -64,11 +54,6 @@ export const phase5Labels: Record<Locale, {
     contact: { openMaps: "በGoogle Maps ላይ አካባቢውን ይክፈቱ" },
     form: {
       preferredLanguage: "መልስ የሚፈልጉበት ቋንቋ",
-      referenceImage: "ማጣቀሻ ምስል",
-      referenceImageHelp: "አማራጭ ነው። እስከ 5 MB የሚደርስ ምስል ይምረጡ። ድረ-ገጹ ምስሉን አይልክም። ዋትስአፕ ከተከፈተ በኋላ ምስሉን በውይይቱ ውስጥ እራስዎ ያያይዙ።",
-      referenceImageTooLarge: "የምስሉ መጠን 5 MB ወይም ከዚያ በታች መሆን አለበት።",
-      referenceImageType: "እባክዎ የምስል ፋይል ይምረጡ።",
-      attachImageInWhatsApp: "እባክዎ የመረጡትን ማጣቀሻ ምስል በዋትስአፕ ውይይት ውስጥ ያያይዙ። በዚህ ድረ-ገጽ አልተላከም።",
     },
   },
   ti: {
@@ -89,11 +74,6 @@ export const phase5Labels: Record<Locale, {
     contact: { openMaps: "ኣብ Google Maps እቲ ቦታ ክፈቱ" },
     form: {
       preferredLanguage: "መልሲ ክትረኽቡሉ እትደልዩ ቋንቋ",
-      referenceImage: "መወከሲ ስእሊ",
-      referenceImageHelp: "ኣማራጺ እዩ። ክሳብ 5 MB ዝኸውን ስእሊ ምረጹ። እቲ ዌብሳይት ነቲ ስእሊ ኣይሰዶን እዩ። ዋትስኣፕ ምስ ተኸፍተ ኣብቲ ዕላል ባዕልኹም ኣተሓሕዙዎ።",
-      referenceImageTooLarge: "ዓቐን እቲ ስእሊ 5 MB ወይ ካብኡ ንታሕቲ ክኸውን ኣለዎ።",
-      referenceImageType: "በጃኹም ናይ ስእሊ ፋይል ምረጹ።",
-      attachImageInWhatsApp: "በጃኹም ነቲ ዝመረጽኩሞ መወከሲ ስእሊ ኣብ ዋትስኣፕ ዕላል ኣተሓሕዙ። ብእዚ ዌብሳይት ኣይተሰደደን።",
     },
   },
 };
