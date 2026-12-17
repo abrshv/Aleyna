@@ -57,11 +57,9 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
       document.getElementById(id(first))?.focus();
       return;
     }
-    const typeLabel = values.furnitureType === "other"
-      ? f.other
-      : values.furnitureType
-        ? dict.categories[values.furnitureType as keyof typeof dict.categories]
-        : undefined;
+    const typeLabel = values.furnitureType
+      ? dict.categories[values.furnitureType as keyof typeof dict.categories]
+      : undefined;
     const url = whatsappHref(buildInquiryMessage(f.whatsappIntro, [
       [f.name, values.name],
       [f.phone, values.phone],
@@ -114,8 +112,9 @@ export function InquiryForm({ mode }: { mode: "contact" | "custom" }) {
           <Field id={id("furnitureType")} label={f.furnitureType} error={error("furnitureType")}>
             <select value={values.furnitureType} onChange={set("furnitureType")} className={inputCls} {...a11y("furnitureType")}>
               <option value="">{f.furnitureTypeChoose}</option>
-              {categories.map((category) => <option key={category.key} value={category.key}>{dict.categories[category.key]}</option>)}
-              <option value="other">{f.other}</option>
+              {categories
+                .filter((category) => ["bedroom", "dining", "tv", "tables", "kitchen", "wardrobes", "accessories"].includes(category.key))
+                .map((category) => <option key={category.key} value={category.key}>{dict.categories[category.key]}</option>)}
             </select>
           </Field>
           <Field id={id("dimensions")} label={f.dimensions} optional>
