@@ -51,18 +51,22 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
 .image-motion-media {
   transition: rotate 680ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-html.image-motion-ready [data-image-motion] {
-  opacity: 0;
-  translate: 0 16px;
-  will-change: opacity, translate;
-  transition:
-    opacity 760ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    translate 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Scroll-driven image reveals are CSS-only, so hydration never sees DOM mutations. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-image-motion="true"] > img:first-child,
+    [data-image-motion="true"] > svg:first-child,
+    [data-image-motion="true"] > button,
+    [data-image-motion="true"] > div:first-child {
+      animation: aleyna-image-reveal 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+  }
 }
-html.image-motion-ready [data-image-motion].image-motion-visible {
-  opacity: 1;
-  translate: 0 0;
-  will-change: auto;
+@keyframes aleyna-image-reveal {
+  from { opacity: 0.72; transform: translate3d(0, 14px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @media (hover: hover) and (pointer: fine) {
   .image-motion-frame:hover {
@@ -70,15 +74,12 @@ html.image-motion-ready [data-image-motion].image-motion-visible {
     box-shadow: 0 14px 30px rgb(201 21 32 / 15%), 0 3px 12px rgb(41 39 36 / 8%);
   }
   .image-motion-frame:hover .image-motion-media { rotate: 0.14deg; }
-  html.image-motion-ready [data-image-motion].image-motion-visible:hover { translate: 0 -4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.image-motion-ready [data-image-motion] {
-    opacity: 1 !important;
-    translate: none !important;
-    transition: none !important;
-    will-change: auto;
-  }
+  [data-image-motion="true"] > img:first-child,
+  [data-image-motion="true"] > svg:first-child,
+  [data-image-motion="true"] > button,
+  [data-image-motion="true"] > div:first-child { animation: none !important; }
   .image-motion-frame, .image-motion-media { transition: none !important; }
   .image-motion-media { rotate: none !important; }
 }
