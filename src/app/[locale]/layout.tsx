@@ -13,6 +13,7 @@ import { buildMetadata } from "@/i18n/metadata";
 import { I18nProvider } from "@/i18n/provider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ImageMotion } from "@/components/motion/ImageMotion";
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 
@@ -35,6 +36,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-ui focus:bg-white focus:px-4 focus:py-2">
             {dict.nav.skip}
           </a>
+          <ImageMotion />
           <Header locale={locale} dict={dict} />
           <main id="main">{children}</main>
           <Footer locale={locale} dict={dict} />
