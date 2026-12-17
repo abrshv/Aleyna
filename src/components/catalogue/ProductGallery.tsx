@@ -178,7 +178,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
         >
           <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <p className="text-xs font-medium tracking-wide text-white/75">
-              {visibleImages.length > 1 ? `Image ${selectedIndex + 1} of ${visibleImages.length}` : "Product image"}
+              {images.length > 1 ? `Image ${selectedIndex + 1} of ${images.length}` : "Product image"}
             </p>
             <div className="flex items-center gap-2">
               <button
@@ -212,7 +212,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
           </div>
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 pb-5 sm:px-6">
-            {visibleImages.length > 1 && (
+            {images.length > 1 && (
               <button
                 type="button"
                 onClick={showPrevious}
@@ -232,7 +232,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
                 style={zoom === 1 ? { width: "auto", height: "auto" } : { width: `${zoom * 100}%`, height: "auto" }}
               />
             </div>
-            {visibleImages.length > 1 && (
+            {images.length > 1 && (
               <button
                 type="button"
                 onClick={showNext}
