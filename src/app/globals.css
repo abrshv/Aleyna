@@ -41,6 +41,48 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
+/* Shared ALEYNA image treatment: reserved frames, soft red depth and motion-safe reveals. */
+.image-motion-frame {
+  box-shadow: 0 6px 20px rgb(201 21 32 / 8%);
+  transition:
+    translate 520ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.image-motion-media {
+  transition: rotate 680ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.image-motion-ready [data-image-motion] {
+  opacity: 0;
+  translate: 0 16px;
+  will-change: opacity, translate;
+  transition:
+    opacity 760ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.image-motion-ready [data-image-motion].image-motion-visible {
+  opacity: 1;
+  translate: 0 0;
+  will-change: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .image-motion-frame:hover {
+    translate: 0 -4px;
+    box-shadow: 0 14px 30px rgb(201 21 32 / 15%), 0 3px 12px rgb(41 39 36 / 8%);
+  }
+  .image-motion-frame:hover .image-motion-media { rotate: 0.14deg; }
+  html.image-motion-ready [data-image-motion].image-motion-visible:hover { translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.image-motion-ready [data-image-motion] {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+  .image-motion-frame, .image-motion-media { transition: none !important; }
+  .image-motion-media { rotate: none !important; }
+}
+
 /* Cinematic first impression. Animations use transform and opacity to stay smooth. */
 .site-header { animation: header-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .header-logo-enter { animation: fade-slide-left 720ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
