@@ -119,7 +119,7 @@ export const ti: DeepPartial<Dictionary> = {
     formEyebrow: "ሕቶ ስደዱ", formTitle: "መልእኽቲ ስደዱልና", formIntro: "እንታይ ከም እትደልዩ ግለጹ። ሕቶኹም ብቐሊሉ ክንርዳእ ስም ምርቲ ወይ ብዛዕባ ሓሳብኩም ሓጺር ዝርዝር ኣካትቱ።",
     formNote: "መልእኽትኹም ብዋትሳፕ ንምስዳድ ይዳሎ። እቲ መልእኽቲ ክስደድ ናይ ኣለይና ዋትሳፕ ቁጽሪ ክውቀር ኣለዎ።",
     bottomTitle: "ፍሉይ ናይ ኣቑሑት ገዛ ዲዛይን ትደልዩ ዶ?", bottomBody: "ዲዛይናት ኣቑሑት ገዛና ርአዩን ንቦታኹም ዝሰማማዕ ቅዲ ምረጹን።", bottomCta: "ዲዛይናት ኣቑሑት ገዛ ርአዩ",
-    mapTitle: "ኣለይና ርኸቡ", mapIntro: "ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ብደሓን ምጹ። እቲ ካርታ ከባቢ ከተማ የርኢ፤ ትኽክለኛ ኣንፈት ሾውሩም ንምርካብ ተራኸቡና።", mapOpenLink: "ብGoogle Maps ክፈቱ",
+    mapTitle: "ኣለይና ርኸቡ", mapIntro: "ናብ ሾውሩምና ንምምጻእ፣ ብGoogle Maps ናብ ኣለይና ዝወስደኩም ኣንፈት ንምርካብ፣ ኣብ ታሕቲ ዘሎ መጠወቒ ጠውቑ።", mapOpenLink: "ኣንፈት ርኸቡ",
   },
   customPage: {
     eyebrow: "ብትዕዛዝ ዝስራሕ", title: "ብትዕዛዝ ዝስራሕ ኣቑሑት ገዛ",
