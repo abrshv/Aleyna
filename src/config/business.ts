@@ -9,11 +9,11 @@ export const business = {
   region: "Tigray",
   country: "Ethiopia",
   /** PLACEHOLDER: international format with country code, e.g. 2519XXXXXXXX. */
-  phoneE164: "",
+  phoneE164: "251986775164",
   /** PLACEHOLDER: WhatsApp number, same format as phoneE164. */
-  whatsappE164: "",
+  whatsappE164: "251986775164",
   /** PLACEHOLDER: public contact email address. */
-  email: "",
+  email: "abrshg33@gmail.com",
   /** PLACEHOLDER: exact street address (not invented). */
   streetAddress: "",
   /** Verified showroom coordinates from the supplied Google Maps location. */
@@ -23,7 +23,7 @@ export const business = {
   /** PLACEHOLDER: opening hours (not invented). */
   openingHours: "",
   /** PLACEHOLDER: social profile URLs. */
-  social: { facebook: "", instagram: "", tiktok: "", telegram: "" },
+  social: { facebook: "https://www.facebook.com/abrsh.dagnew", instagram: "", tiktok: "https://www.tiktok.com/@abrsh.space", telegram: "https://t.me/AbrshTele" },
   /** PLACEHOLDER: production domain, used for canonical and product inquiry URLs. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === "production" ? "https://aleyna3.netlify.app" : "http://localhost:3000"),
 } as const;
