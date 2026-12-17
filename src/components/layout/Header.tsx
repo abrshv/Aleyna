@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { MapPin, Menu, Search, X } from "lucide-react";
+import { business } from "@/config/business";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
 import { Logo } from "./Logo";
@@ -18,6 +19,11 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const isActive = (href: string) =>
     href === "" ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${href}`);
   const { nav } = dict;
+  const locationLabel = ({
+    en: "Get directions to ALEYNA",
+    am: "ወደ አለይና አቅጣጫ ያግኙ",
+    ti: "ናብ ኣለይና ኣንፈት ርኸቡ",
+  } as const)[locale];
   const furnitureDesignsLabel = ({
     en: "Furniture Designs",
     am: "የቤት ዕቃ ዲዛይኖች",
@@ -63,6 +69,16 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10">
             <Search className="h-5 w-5" aria-hidden="true" />
           </Link>
+          <a
+            href={business.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={locationLabel}
+            title={locationLabel}
+            className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <MapPin className="h-5 w-5" aria-hidden="true" />
+          </a>
           <LanguageSwitcher locale={locale} label={nav.language} />
           <button
             type="button"
