@@ -61,6 +61,42 @@ function Objects({ scene }: { scene: Scene }) {
           <g transform="translate(150 0) scale(0.8) translate(-20 95)"><Chair /></g>
         </>
       );
+    case "tv":
+      return (
+        <>
+          <rect x="88" y="105" width="224" height="142" rx="5" fill={C.dk} />
+          <rect x="97" y="114" width="206" height="124" rx="2" fill="#353432" />
+          <rect x="110" y="127" width="180" height="98" rx="1" fill="#77736D" opacity=".35" />
+          <rect x="70" y="270" width="260" height="18" rx="3" fill={C.wal} />
+          <rect x="82" y="288" width="236" height="72" fill={C.lt} />
+          <rect x="94" y="300" width="100" height="48" fill="none" stroke={C.dk} strokeWidth="3" />
+          <rect x="206" y="300" width="100" height="48" fill="none" stroke={C.dk} strokeWidth="3" />
+          <circle cx="184" cy="324" r="2.5" fill={C.cream} />
+          <circle cx="216" cy="324" r="2.5" fill={C.cream} />
+          <rect x="82" y="360" width="8" height="18" fill={C.dk} />
+          <rect x="310" y="360" width="8" height="18" fill={C.dk} />
+        </>
+      );
+    case "kitchen":
+      return (
+        <>
+          <rect x="64" y="82" width="272" height="110" fill={C.lt} />
+          <path d="M64 82h272v12H64z" fill={C.dk} />
+          <path d="M76 104h116v76H76zM208 104h116v76H208z" fill="none" stroke={C.wal} strokeWidth="4" />
+          <circle cx="181" cy="142" r="3" fill={C.dk} />
+          <circle cx="219" cy="142" r="3" fill={C.dk} />
+          <rect x="64" y="207" width="272" height="15" fill={C.cream} />
+          <rect x="64" y="222" width="272" height="10" fill={C.dk} />
+          <rect x="76" y="232" width="248" height="124" fill={C.wal} />
+          <path d="M88 244h104v98H88zM208 244h104v98H208z" fill="none" stroke={C.cream} strokeWidth="4" />
+          <circle cx="180" cy="292" r="3" fill={C.cream} />
+          <circle cx="220" cy="292" r="3" fill={C.cream} />
+          <rect x="112" y="187" width="58" height="18" rx="5" fill={C.g2} />
+          <path d="M120 187v-16h42v16" fill="none" stroke={C.dk} strokeWidth="4" />
+          <rect x="240" y="182" width="48" height="24" rx="3" fill={C.dk} />
+          <path d="M248 190h32M248 198h32" stroke={C.cream} strokeWidth="2" />
+        </>
+      );
     case "bedroom":
       return (
         <>
