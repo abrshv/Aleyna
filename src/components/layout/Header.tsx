@@ -76,7 +76,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </ul>
           </nav>
           <div className="header-controls-enter flex shrink-0 items-center gap-1 text-white">
-            <Link href={`/${locale}/collections`} aria-label={nav.search} className="hidden rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 sm:inline-flex">
+            <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10">
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
             <a
@@ -85,11 +85,11 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               rel="noopener noreferrer"
               aria-label={locationLabel}
               title={locationLabel}
-              className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="hidden rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
             >
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </a>
-            <div className="hidden sm:block"><LanguageSwitcher locale={locale} label={nav.language} /></div>
+            <LanguageSwitcher locale={locale} label={nav.language} />
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
