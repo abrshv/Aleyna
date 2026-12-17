@@ -43,6 +43,8 @@ describe("Google Sheets row normalization", () => {
   it("does not publish inactive or malformed products", () => {
     expect(normalizeProductRow({ ...activeSofa, active: "FALSE" })).toBeNull();
     expect(normalizeProductRow({ ...activeSofa, category_id: "unknown" })).toBeNull();
+    expect(normalizeProductRow({ ...activeSofa, category_id: "tv" })?.category).toBe("tv");
+    expect(normalizeProductRow({ ...activeSofa, category_id: "kitchen" })?.category).toBe("kitchen");
     expect(normalizeProductRow({ ...activeSofa, name_en: "" })).toBeNull();
   });
 
@@ -61,6 +63,8 @@ describe("Google Sheets row normalization", () => {
 
   it("accepts active categories only when their IDs are supported", () => {
     expect(normalizeCategoryRow({ id: "sofas", slug: "sofas", name_en: "Sofas", active: "TRUE" })?.key).toBe("sofas");
+    expect(normalizeCategoryRow({ id: "tv", slug: "tv-unit", name_en: "TV Unit", active: "TRUE" })?.key).toBe("tv");
+    expect(normalizeCategoryRow({ id: "kitchen", slug: "kitchen", name_en: "Kitchen", active: "TRUE" })?.key).toBe("kitchen");
     expect(normalizeCategoryRow({ id: "custom-made", slug: "custom-made", active: "TRUE" })).toBeNull();
     expect(normalizeCategoryRow({ id: "sofas", slug: "sofas", active: "FALSE" })).toBeNull();
   });
