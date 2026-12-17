@@ -20,11 +20,11 @@ type Props = {
 export function SitePhoto({ slot, scene, alt, landscape, priority, sizes, className = "", src }: Props) {
   const photo = getPhoto(slot);
   return (
-    <div className={`relative overflow-hidden bg-stone ${className}`}>
+    <div data-image-motion className={`image-motion-frame relative overflow-hidden bg-stone ${className}`}>
       {src ? (
         <RemoteCatalogueImage src={src} alt={alt ?? ""} scene={scene} priority={priority} />
       ) : photo ? (
-        <Image src={photo.src} alt={alt ?? ""} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={photo.src} alt={alt ?? ""} fill sizes={sizes} priority={priority} className="image-motion-media object-cover" />
       ) : (
         <FurnitureArt scene={scene} landscape={landscape} label={alt} />
       )}
