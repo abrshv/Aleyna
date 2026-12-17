@@ -81,7 +81,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
   return (
     <div className="relative h-full w-full">
       {/* Main product image: kept compact so the details remain visible without excessive scrolling. */}
-      <div className="group relative aspect-[5/4] overflow-hidden rounded-card bg-[#f3f1ee] lg:aspect-auto lg:h-full lg:min-h-[560px]">
+      <div data-image-motion className="image-motion-frame group relative aspect-[5/4] overflow-hidden rounded-card bg-[#f3f1ee] lg:aspect-auto lg:h-full lg:min-h-[560px]">
         <button
           type="button"
           onClick={openZoom}
@@ -96,7 +96,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => handleImageError(selectedImage)}
-            className="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.015]"
+            className="image-motion-media absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.015]"
           />
           <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 text-[0.68rem] font-medium text-charcoal opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
             Click to zoom
@@ -137,7 +137,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               onClick={() => setActiveIndex(index)}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={selectedIndex === index}
-              className={`relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
+              data-image-motion className={`image-motion-frame relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -147,7 +147,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => handleImageError(image)}
-                className="absolute inset-0 h-full w-full object-contain p-1"
+                className="image-motion-media absolute inset-0 h-full w-full object-contain p-1"
               />
             </button>
           ))}
