@@ -7,27 +7,41 @@ type LogoProps = {
   variant?: "header" | "footer";
 };
 
-/** Uses the supplied ALEYNA SVG wordmarks with a cropped viewBox so the full
- * logo fills its display area. The brand lettering remains in English. */
+const localizedTagline: Record<Locale, string> = {
+  en: "Turkish Furniture",
+  am: "የቱርክ የቤት ዕቃ",
+  ti: "ቱርካዊ ኣቑሑት ገዛ",
+};
+
+/** Keeps the ALEYNA name consistent while translating the descriptor by locale. */
 export function Logo({ locale, variant = "header" }: LogoProps) {
   const isFooter = variant === "footer";
+  const tagline = localizedTagline[locale];
 
   return (
     <Link
-      href={`/${locale}`}
-      aria-label="ALEYNA Turkish Furniture"
-      className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
+      href={"/" + locale}
+      aria-label={"ALEYNA " + tagline}
+      className="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-offset-4"
     >
       <Image
-        src={isFooter ? "/images/aleyna-logo-footer.svg" : "/images/aleyna-logo-header.svg"}
-        alt="ALEYNA Turkish Furniture"
-        width={1440}
-        height={420}
+        src="/images/logo-mark-white.webp"
+        alt=""
+        width={96}
+        height={96}
         priority={!isFooter}
-        className={isFooter
-          ? "h-auto w-[min(260px,100%)]"
-          : "h-auto w-[clamp(150px,17vw,205px)]"}
+        className={isFooter ? "h-12 w-12 shrink-0 object-contain" : "h-10 w-10 shrink-0 object-contain"}
       />
+      <span className="flex min-w-0 flex-col">
+        <span className={isFooter
+          ? "font-display text-2xl font-semibold leading-none tracking-[0.14em] text-white"
+          : "font-display text-xl font-semibold leading-none tracking-[0.14em] text-white"}>
+          ALEYNA
+        </span>
+        <span className={"mt-1 whitespace-nowrap text-[0.62rem] font-semibold text-white/90 " + (locale === "en" ? "uppercase tracking-[0.13em]" : "tracking-normal")}>
+          {tagline}
+        </span>
+      </span>
     </Link>
   );
 }
