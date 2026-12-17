@@ -33,8 +33,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { href: "", label: nav.home },
     { href: "/collections", label: nav.collections },
     { href: "/furniture-designs", label: furnitureDesignsLabel },
-    { href: "/about", label: nav.about },
     { href: "/custom-made", label: nav.custom },
+    { href: "/about", label: nav.about },
     { href: "/contact", label: nav.contact },
   ];
 
