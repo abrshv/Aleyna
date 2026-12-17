@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
 import { getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
+import { getCatalogueCategories } from "@/lib/sheets/catalogue";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 import { DesignCatalogue } from "@/components/designs/DesignCatalogue";
 
@@ -25,7 +26,10 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
   if (!isLocale(locale)) notFound();
 
   const copy = furnitureDesignCopy[locale];
-  const designs = await getMadeToOrderDesigns();
+  const [designs, categories] = await Promise.all([
+    getMadeToOrderDesigns(),
+    getCatalogueCategories(),
+  ]);
 
   return (
     <div className="bg-ivory">
@@ -50,7 +54,7 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
             <h2 className="font-display text-2xl text-charcoal">{copy.noticeTitle}</h2>
             <p className="max-w-4xl text-sm leading-relaxed text-charcoal/65">{copy.noticeText}</p>
           </div>
-          <DesignCatalogue locale={locale} designs={designs} />
+          <DesignCatalogue locale={locale} designs={designs} categories={categories} />
         </div>
       </section>
     </div>
