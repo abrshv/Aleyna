@@ -1,6 +1,9 @@
+import type { CategoryKey } from "@/data/categories";
 import type { Locale } from "@/i18n/config";
+import { normalizeCategoryRows } from "./normalize";
+import type { CatalogueCategory } from "./types";
 
-export type FurnitureDesignCategory = "living" | "sofas" | "bedroom" | "dining" | "storage";
+export type FurnitureDesignCategory = CategoryKey;
 
 export type FurnitureDesign = {
   id: string;
@@ -25,6 +28,7 @@ type ApiPayload = {
   success?: unknown;
   message?: unknown;
   updatedAt?: unknown;
+  categories?: unknown;
   madeToOrderDesigns?: unknown;
 };
 
@@ -48,7 +52,7 @@ function isTrue(value: unknown): boolean {
 function localized(row: Row, field: string): Record<Locale, string> {
   const en = cleanText(row[`${field}_en`]) ?? "";
   return {
-    en: en,
+    en,
     am: cleanText(row[`${field}_am`]) ?? en,
     ti: cleanText(row[`${field}_ti`]) ?? en,
   } as Record<Locale, string>;
@@ -102,17 +106,54 @@ function normalizeOrder(value: unknown): number {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 999999;
 }
 
-function categoryFilter(value: string): FurnitureDesignCategory | undefined {
-  const normalized = value.trim().toLowerCase().replace(/[_-]+/g, " ");
-  if (/sofa|couch|sectional|settee/.test(normalized)) return "sofas";
-  if (/living|lounge|sitting/.test(normalized)) return "living";
-  if (/bed|bedroom|sleep/.test(normalized)) return "bedroom";
-  if (/dining|dinner|table/.test(normalized)) return "dining";
-  if (/storage|wardrobe|closet|cabinet|cupboard/.test(normalized)) return "storage";
-  return undefined;
+/** Normalize category names, IDs and slugs into comparable labels. */
+function categoryToken(value: string): string {
+  return value
+    .normalize("NFKC")
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-export function normalizeMadeToOrderRow(value: unknown): FurnitureDesign | null {
+function categoryVariants(value: string): string[] {
+  const token = categoryToken(value);
+  if (!token) return [];
+  const variants = [token];
+  // Allow common singular/plural differences such as Sofa/Sofas and Table/Tables.
+  if (token.length > 3 && token.endsWith("s")) variants.push(token.slice(0, -1));
+  return variants;
+}
+
+/** Resolve the design's spreadsheet category against active rows from the Categories worksheet. */
+function categoryFilter(
+  values: Record<Locale, string>,
+  categories: CatalogueCategory[],
+): FurnitureDesignCategory | undefined {
+  const designTokens = new Set(Object.values(values).flatMap(categoryVariants));
+  if (designTokens.size === 0) return undefined;
+
+  return categories.find((category) => {
+    const identifiers = [
+      category.key,
+      category.id,
+      category.slug,
+      category.name_en,
+      category.name_am,
+      category.name_ti,
+    ].filter((value): value is string => Boolean(value));
+    return identifiers.some((identifier) =>
+      categoryVariants(identifier).some((token) => designTokens.has(token)),
+    );
+  })?.key;
+}
+
+export function normalizeMadeToOrderRow(
+  value: unknown,
+  categories: CatalogueCategory[] = [],
+): FurnitureDesign | null {
   const row = asRecord(value);
   if (!row || !isTrue(row.active) || !isTrue(row.available_for_order)) return null;
 
@@ -130,7 +171,7 @@ export function normalizeMadeToOrderRow(value: unknown): FurnitureDesign | null 
     slug,
     code: id,
     category,
-    categoryFilter: categoryFilter(category.en),
+    categoryFilter: categoryFilter(category, categories),
     name,
     description: localized(row, "description"),
     imageUrl,
@@ -144,9 +185,12 @@ export function normalizeMadeToOrderRow(value: unknown): FurnitureDesign | null 
   };
 }
 
-export function normalizeMadeToOrderRows(rows: unknown[]): FurnitureDesign[] {
+export function normalizeMadeToOrderRows(
+  rows: unknown[],
+  categories: CatalogueCategory[] = [],
+): FurnitureDesign[] {
   return rows
-    .map(normalizeMadeToOrderRow)
+    .map((row) => normalizeMadeToOrderRow(row, categories))
     .filter((design): design is FurnitureDesign => design !== null)
     .sort((a, b) => a.order - b.order || a.name.en.localeCompare(b.name.en));
 }
@@ -170,7 +214,7 @@ function getEndpoint(): string {
   return parsed.toString();
 }
 
-/** Server-only, no-store fetch so fresh sheet rows are not hidden by a stale Next.js cache. */
+/** Server-only, no-store fetch. Both design records and their category filters come from the public Sheets feed. */
 export async function getMadeToOrderDesigns(): Promise<FurnitureDesign[]> {
   try {
     const response = await fetch(getEndpoint(), {
@@ -193,9 +237,13 @@ export async function getMadeToOrderDesigns(): Promise<FurnitureDesign[]> {
     if (!Array.isArray(payload.madeToOrderDesigns)) {
       throw new Error("API response is missing the madeToOrderDesigns array.");
     }
+    if (!Array.isArray(payload.categories)) {
+      throw new Error("API response is missing the Categories worksheet data.");
+    }
 
-    const designs = normalizeMadeToOrderRows(payload.madeToOrderDesigns);
-    console.info(`[ALEYNA made-to-order] API rows: ${payload.madeToOrderDesigns.length}; valid active designs: ${designs.length}.`);
+    const categories = normalizeCategoryRows(payload.categories);
+    const designs = normalizeMadeToOrderRows(payload.madeToOrderDesigns, categories);
+    console.info(`[ALEYNA made-to-order] API rows: ${payload.madeToOrderDesigns.length}; active categories: ${categories.length}; valid active designs: ${designs.length}.`);
     return designs;
   } catch (error) {
     console.error("[ALEYNA made-to-order] Could not load designs from Google Sheets.", error);
