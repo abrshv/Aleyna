@@ -71,9 +71,9 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
         </Link>
         <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div>
-            <div className="relative aspect-[4/3] overflow-hidden bg-stone sm:aspect-[5/4]">
+            <div data-image-motion className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone sm:aspect-[5/4]">
               {images[0] ? (
-                <Image src={images[0]} alt={design.name[locale]} fill unoptimized sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" priority />
+                <Image src={images[0]} alt={design.name[locale]} fill unoptimized sizes="(max-width: 1024px) 100vw, 55vw" className="image-motion-media object-cover" priority />
               ) : (
                 <div className="flex h-full items-center justify-center text-sm text-charcoal/50">{copy.conceptLabel}</div>
               )}
@@ -81,7 +81,7 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
             {images.length > 1 && (
               <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
                 {images.slice(1).map((image, index) => (
-                  <div key={image} className="relative aspect-[4/3] overflow-hidden bg-stone">
+                  <div key={image} data-image-motion className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone">
                     <Image src={image} alt={`${design.name[locale]} ${index + 2}`} fill unoptimized sizes="(max-width: 640px) 30vw, 15vw" className="object-cover" />
                   </div>
                 ))}
