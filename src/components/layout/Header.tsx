@@ -75,8 +75,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               ))}
             </ul>
           </nav>
-          <div className="header-controls-enter flex shrink-0 items-center gap-1 text-white">
-            <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-2 transition-colors duration-300 hover:bg-white/10">
+          <div className="header-controls-enter flex shrink-0 items-center gap-0 text-white sm:gap-1">
+            <Link href={`/${locale}/collections`} aria-label={nav.search} className="rounded-ui p-1 transition-colors duration-300 hover:bg-white/10 sm:p-2">
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
             <a
@@ -85,7 +85,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               rel="noopener noreferrer"
               aria-label={locationLabel}
               title={locationLabel}
-              className="hidden rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+              className="rounded-ui p-1 transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-2"
             >
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </a>
@@ -96,7 +96,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? nav.closeMenu : nav.openMenu}
-              className="shrink-0 rounded-ui p-2 transition-colors duration-300 hover:bg-white/10 lg:hidden"
+              className="shrink-0 rounded-ui p-1 transition-colors duration-300 hover:bg-white/10 sm:p-2 lg:hidden"
             >
               {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             </button>
