@@ -34,6 +34,7 @@ export const en = {
   categories: {
     living: "Living Room", bedroom: "Bedroom", dining: "Dining Room", sofas: "Sofas",
     tables: "Tables", chairs: "Chairs", wardrobes: "Wardrobes", accessories: "Accessories",
+    tv: "TV Unit", kitchen: "Kitchen",
   },
   featured: {
     eyebrow: "Featured", title: "Featured pieces",
