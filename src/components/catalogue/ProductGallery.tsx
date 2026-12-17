@@ -135,7 +135,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
       </div>
 
       {images.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:absolute lg:bottom-4 lg:left-4 lg:right-4 lg:z-20 lg:mt-0 lg:justify-center lg:rounded-md lg:bg-white/85 lg:p-2 lg:backdrop-blur-sm" aria-label="Product image gallery">
+        <div data-image-motion="true" className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:absolute lg:bottom-4 lg:left-4 lg:right-4 lg:z-20 lg:mt-0 lg:justify-center lg:rounded-md lg:bg-white/85 lg:p-2 lg:backdrop-blur-sm" aria-label="Product image gallery">
           {images.map((image, index) => (
             <button
               key={`${image}-${index}`}
@@ -143,7 +143,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               onClick={() => setActiveIndex(index)}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={selectedIndex === index}
-              data-image-motion="true" className={`image-motion-frame relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
+              className={`relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition-[border-color,box-shadow] duration-200 sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand shadow-[0_3px_10px_rgba(201,21,32,0.14)]" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
             >
               {failedImages.includes(image) ? (
                 <span className="absolute inset-0 block bg-stone">
@@ -158,7 +158,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
                   decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => handleImageError(image)}
-                  className="image-motion-media absolute inset-0 h-full w-full object-contain p-1"
+                  className="absolute inset-0 h-full w-full object-contain p-1"
                 />
               )}
             </button>
