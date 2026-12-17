@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Product } from "@/data/product-types";
 import type { Scene } from "@/data/categories";
 import { SitePhoto } from "@/components/ui/SitePhoto";
+import { FurnitureArt } from "@/components/ui/FurnitureArt";
 
 export function ProductGallery({ product, scene, alt }: { product: Product; scene: Scene; alt: string }) {
   const images = [...new Set([product.mainImage, ...(product.gallery ?? [])].filter((value): value is string => Boolean(value)))];
@@ -12,26 +13,26 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
-  const visibleImages = images.filter((image) => !failedImages.includes(image));
+  // Keep every supplied image in the strip. Failed URLs become placeholders instead of disappearing.
 
-  const selectedIndex = Math.min(activeIndex, Math.max(visibleImages.length - 1, 0));
-  const selectedImage = visibleImages[selectedIndex];
+  const selectedIndex = Math.min(activeIndex, Math.max(images.length - 1, 0));
+  const selectedImage = images[selectedIndex];
+  const selectedImageFailed = Boolean(selectedImage && failedImages.includes(selectedImage));
 
   const showPrevious = () => {
-    if (visibleImages.length < 2) return;
-    setActiveIndex((current) => (current - 1 + visibleImages.length) % visibleImages.length);
+    if (images.length < 2) return;
+    setActiveIndex((current) => (current - 1 + images.length) % images.length);
     setZoom(1);
   };
 
   const showNext = () => {
-    if (visibleImages.length < 2) return;
-    setActiveIndex((current) => (current + 1) % visibleImages.length);
+    if (images.length < 2) return;
+    setActiveIndex((current) => (current + 1) % images.length);
     setZoom(1);
   };
 
   const handleImageError = (image: string) => {
     setFailedImages((current) => current.includes(image) ? current : [...current, image]);
-    setActiveIndex(0);
   };
 
   const openZoom = () => {
@@ -44,7 +45,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
     setZoom(1);
   };
 
-  const imageCount = visibleImages.length;
+  const imageCount = images.length;
 
   useEffect(() => {
     if (!isZoomOpen) return;
@@ -74,36 +75,41 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
     };
   }, [isZoomOpen, imageCount]);
 
-  if (!visibleImages.length) {
+  if (!images.length) {
     return <SitePhoto slot={`product-${product.id}`} scene={scene} alt={alt} sizes="(min-width:1024px) 600px, 100vw" className="aspect-[5/4] rounded-card lg:aspect-auto lg:h-full lg:min-h-[560px]" />;
   }
 
   return (
     <div className="relative h-full w-full">
       {/* Main product image: kept compact so the details remain visible without excessive scrolling. */}
-      <div data-image-motion className="image-motion-frame group relative aspect-[5/4] overflow-hidden rounded-card bg-[#f3f1ee] lg:aspect-auto lg:h-full lg:min-h-[560px]">
+      <div data-image-motion="true" className="image-motion-frame group relative aspect-[5/4] overflow-hidden rounded-card bg-[#f3f1ee] lg:aspect-auto lg:h-full lg:min-h-[560px]">
         <button
           type="button"
           onClick={openZoom}
-          aria-label="Open image viewer and zoom"
+          aria-label={selectedImageFailed ? "Selected product image unavailable" : "Open image viewer and zoom"}
+          disabled={selectedImageFailed}
           className="absolute inset-0 block h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={selectedImage}
-            alt={alt}
-            loading="eager"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => handleImageError(selectedImage)}
-            className="image-motion-media absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.015]"
-          />
+          {selectedImageFailed ? (
+            <FurnitureArt scene={scene} label={alt} />
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={selectedImage}
+              alt={alt}
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => handleImageError(selectedImage)}
+              className="image-motion-media absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.015]"
+            />
+          )}
           <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 text-[0.68rem] font-medium text-charcoal opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
             Click to zoom
           </span>
         </button>
 
-        {visibleImages.length > 1 && (
+        {images.length > 1 && (
           <>
             <button
               type="button"
@@ -122,39 +128,45 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
             <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-1.5 text-xs font-medium text-white">
-              {selectedIndex + 1} / {visibleImages.length}
+              {selectedIndex + 1} / {images.length}
             </span>
           </>
         )}
       </div>
 
-      {visibleImages.length > 1 && (
+      {images.length > 1 && (
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:absolute lg:bottom-4 lg:left-4 lg:right-4 lg:z-20 lg:mt-0 lg:justify-center lg:rounded-md lg:bg-white/85 lg:p-2 lg:backdrop-blur-sm" aria-label="Product image gallery">
-          {visibleImages.map((image, index) => (
+          {images.map((image, index) => (
             <button
               key={`${image}-${index}`}
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={selectedIndex === index}
-              data-image-motion className={`image-motion-frame relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
+              data-image-motion="true" className={`image-motion-frame relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={() => handleImageError(image)}
-                className="image-motion-media absolute inset-0 h-full w-full object-contain p-1"
-              />
+              {failedImages.includes(image) ? (
+                <span className="absolute inset-0 block bg-stone">
+                  <FurnitureArt scene={scene} />
+                </span>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => handleImageError(image)}
+                  className="image-motion-media absolute inset-0 h-full w-full object-contain p-1"
+                />
+              )}
             </button>
           ))}
         </div>
       )}
 
-      {isZoomOpen && selectedImage && (
+      {isZoomOpen && selectedImage && !selectedImageFailed && (
         <div
           role="dialog"
           aria-modal="true"
