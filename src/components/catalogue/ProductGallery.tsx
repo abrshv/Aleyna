@@ -140,7 +140,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
             <button
               key={`${image}-${index}`}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={() => { setActiveIndex(index); setZoom(1); }}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={selectedIndex === index}
               className={`relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-sm border bg-[#f3f1ee] transition-[border-color,box-shadow] duration-200 sm:h-[64px] sm:w-[64px] ${selectedIndex === index ? "border-brand ring-1 ring-brand shadow-[0_3px_10px_rgba(201,21,32,0.14)]" : "border-stone hover:border-brand/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"}`}
