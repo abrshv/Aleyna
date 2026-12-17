@@ -38,14 +38,6 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand">{copy.eyebrow}</p>
           <h1 className="mt-3 max-w-4xl font-display text-4xl font-medium leading-tight text-charcoal sm:text-5xl">{copy.title}</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">{copy.description}</p>
-          <div className="mt-8 grid gap-3 border-t border-charcoal/10 pt-6 md:grid-cols-3">
-            {copy.steps.map((step, index) => (
-              <div key={step} className="flex gap-3 text-sm leading-relaxed text-charcoal/75">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-xs font-semibold text-white">{index + 1}</span>
-                <span>{step}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
       <section className="py-12 sm:py-16 lg:py-20">
