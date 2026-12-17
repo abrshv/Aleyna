@@ -12,6 +12,7 @@ import { absoluteProductUrl, buildProductInquiryMessage } from "@/lib/product-in
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ProductCard } from "@/components/home/ProductCard";
 import { ProductGallery } from "./ProductGallery";
+import { ProductDetailScrollReset } from "./ProductDetailScrollReset";
 
 export function ProductDetail({
   product,
@@ -53,6 +54,7 @@ export function ProductDetail({
 
   return (
     <>
+      <ProductDetailScrollReset key={product.id} />
       <section className="mx-auto grid max-w-site items-stretch gap-10 px-5 py-10 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">
         <div className="relative min-w-0 lg:h-full">
           <ProductGallery key={product.id} product={product} scene={categoryScene(product.category)} alt={name.text} />
