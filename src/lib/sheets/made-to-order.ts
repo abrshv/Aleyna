@@ -1,6 +1,7 @@
 import type { CategoryKey } from "@/data/categories";
 import type { Locale } from "@/i18n/config";
 import { normalizeCategoryRows } from "./normalize";
+import { getCatalogueCategories } from "./catalogue";
 import type { CatalogueCategory } from "./types";
 
 export type FurnitureDesignCategory = CategoryKey;
@@ -237,11 +238,12 @@ export async function getMadeToOrderDesigns(): Promise<FurnitureDesign[]> {
     if (!Array.isArray(payload.madeToOrderDesigns)) {
       throw new Error("API response is missing the madeToOrderDesigns array.");
     }
-    if (!Array.isArray(payload.categories)) {
-      throw new Error("API response is missing the Categories worksheet data.");
-    }
-
-    const categories = normalizeCategoryRows(payload.categories);
+    // Older deployed Apps Script versions may not yet include categories in
+    // the combined response. Never let that prevent valid made-to-order designs
+    // from loading; use the shared catalogue category loader only when absent.
+    const categories = Array.isArray(payload.categories)
+      ? normalizeCategoryRows(payload.categories)
+      : await getCatalogueCategories();
     const designs = normalizeMadeToOrderRows(payload.madeToOrderDesigns, categories);
     console.info(`[ALEYNA made-to-order] API rows: ${payload.madeToOrderDesigns.length}; active categories: ${categories.length}; valid active designs: ${designs.length}.`);
     return designs;
