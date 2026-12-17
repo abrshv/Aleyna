@@ -19,7 +19,7 @@ export function DesignCard({
   return (
     <article className="group min-w-0">
       <Link href={`/${locale}/furniture-designs/${design.slug}`} className="block focus-visible:outline-offset-4">
-        <div className="relative aspect-[4/3] overflow-hidden bg-stone">
+        <div data-image-motion className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone">
           {image ? (
             <Image
               src={image}
@@ -27,7 +27,7 @@ export function DesignCard({
               fill
               unoptimized
               sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+              className="image-motion-media object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-charcoal/45">
