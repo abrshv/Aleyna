@@ -13,7 +13,13 @@ const localizedTagline: Record<Locale, string> = {
   ti: "ቱርካዊ ኣቑሑት ገዛ",
 };
 
-/** Keeps the ALEYNA name consistent while translating the descriptor by locale. */
+const localizedBrandName: Record<Locale, string> = {
+  en: "ALEYNA",
+  am: "አለይና",
+  ti: "ኣልይና",
+};
+
+/** Keeps the brand name and descriptor aligned with the selected language. */
 export function Logo({ locale, variant = "header" }: LogoProps) {
   const isFooter = variant === "footer";
   const tagline = localizedTagline[locale];
@@ -21,7 +27,7 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
   return (
     <Link
       href={"/" + locale}
-      aria-label={"ALEYNA " + tagline}
+      aria-label={localizedBrandName[locale] + " " + tagline}
       className="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-offset-4"
     >
       <Image
@@ -36,7 +42,7 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
         <span className={isFooter
           ? "font-display text-2xl font-semibold leading-none tracking-[0.14em] text-white"
           : "font-display text-xl font-semibold leading-none tracking-[0.14em] text-white"}>
-          {locale === "en" ? "ALEYNA" : "ኣልይና"}
+          {localizedBrandName[locale]}
         </span>
         <span className={"mt-1 whitespace-nowrap text-[0.62rem] font-semibold text-white/90 " + (locale === "en" ? "uppercase tracking-[0.13em]" : "tracking-normal")}>
           {tagline}
