@@ -87,9 +87,18 @@ export function DesignImageGallery({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeZoom();
-      if (imageCount > 1 && event.key === "ArrowLeft") showImage(selectedIndex - 1);
-      if (imageCount > 1 && event.key === "ArrowRight") showImage(selectedIndex + 1);
+      if (event.key === "Escape") {
+        setIsZoomOpen(false);
+        setZoom(1);
+      }
+      if (imageCount > 1 && event.key === "ArrowLeft") {
+        setActiveIndex((current) => (current - 1 + imageCount) % imageCount);
+        setZoom(1);
+      }
+      if (imageCount > 1 && event.key === "ArrowRight") {
+        setActiveIndex((current) => (current + 1) % imageCount);
+        setZoom(1);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -97,7 +106,7 @@ export function DesignImageGallery({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isZoomOpen, imageCount, selectedIndex]);
+  }, [isZoomOpen, imageCount]);
 
   if (!imageCount) {
     return (
