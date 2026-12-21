@@ -39,9 +39,9 @@ const specificationLabels: Record<Locale, {
   customization: string;
   leadTime: string;
 }> = {
-  en: { category: "Category", material: "Materials", color: "Colors", dimensions: "Dimensions", customization: "Customization options", leadTime: "Production lead time" },
-  am: { category: "ምድብ", material: "ቁሳቁሶች", color: "ቀለሞች", dimensions: "መጠን", customization: "የማበጀት አማራጮች", leadTime: "የማምረቻ ጊዜ" },
-  ti: { category: "ምድብ", material: "ንብረት", color: "ሕብርታት", dimensions: "መጠን", customization: "ናይ ምትኽኻል ኣማራጺታት", leadTime: "ግዜ ምህርቲ" },
+  en: { category: "Type", material: "Material", color: "Color", dimensions: "Size", customization: "Options", leadTime: "Lead time" },
+  am: { category: "ዓይነት", material: "ቁሳቁስ", color: "ቀለም", dimensions: "መጠን", customization: "አማራጮች", leadTime: "ጊዜ" },
+  ti: { category: "ዓይነት", material: "ንብረት", color: "ሕብሪ", dimensions: "መጠን", customization: "ኣማራጺታት", leadTime: "ግዜ" },
 };
 
 export default async function FurnitureDesignDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
