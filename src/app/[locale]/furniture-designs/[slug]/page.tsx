@@ -91,7 +91,7 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
                 {[
                   [labels.material, design.material[locale]],
                   [labels.color, design.color[locale]],
-                  [labels.dimensions, design.dimensions],
+                  [labels.dimensions, design.dimensions[locale]],
                   [labels.leadTime, design.leadTime[locale]],
                 ].filter((entry) => Boolean(entry[1])).map(([label, value]) => (
                   <div key={label} className="border-b border-charcoal/10 pb-3">
