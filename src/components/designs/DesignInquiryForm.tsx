@@ -58,7 +58,7 @@ export function DesignInquiryForm({ design, locale }: { design: FurnitureDesign;
       </div>
       <div>
         <label htmlFor={`${uid}-dimensions`} className="text-sm font-medium">{f.dimensions}</label>
-        <input id={`${uid}-dimensions`} name="dimensions" value={dimensions} onChange={(event) => setDimensions(event.target.value)} className={fieldClass} placeholder="e.g. room size or preferred width" />
+        <input id={`${uid}-dimensions`} name="dimensions" value={dimensions} onChange={(event) => setDimensions(event.target.value)} className={fieldClass} placeholder={f.dimensionsPlaceholder} />
       </div>
       <div>
         <label htmlFor={`${uid}-finish`} className="text-sm font-medium">{f.finish}</label>
