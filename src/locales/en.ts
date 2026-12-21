@@ -120,7 +120,7 @@ export const en = {
     infoEyebrow: "Get in touch", infoTitle: "Contact information", infoIntro: "Choose the contact option that works best for you. Our location is in Mekelle, Tigray, Ethiopia.",
     addressLabel: "Location", callUs: "Call Us", emailLabel: "Email", hoursLabel: "Opening hours", notConfigured: "Contact details will be added soon", socialTitle: "Follow ALEYNA", socialIntro: "Stay connected with ALEYNA for new furniture, designs and updates.", socialVisit: "Visit our profile", socialComingSoon: "Profile coming soon",
     formEyebrow: "Send an inquiry", formTitle: "Send us a message", formIntro: "Tell us what you are looking for. Include a product name or a few details about your idea so we can understand your request.",
-    formNote: "Your message is prepared for WhatsApp. ALEYNA’s WhatsApp number must be configured before the message can be sent.",
+    formNote: "",
     bottomTitle: "Looking for a particular furniture design?", bottomBody: "Explore the furniture designs and find a style that suits your space.", bottomCta: "Browse Furniture Designs",
     mapTitle: "Find ALEYNA", mapIntro: "To visit our showroom, click the button below to get directions to ALEYNA on Google Maps.", mapOpenLink: "Get Directions",
   },

@@ -21,8 +21,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { nav } = dict;
   const locationLabel = ({
     en: "Get directions to ALEYNA",
-    am: "ወደ አለይና አቅጣጫ ያግኙ",
-    ti: "ናብ ኣለይና ኣንፈት ርኸቡ",
+    am: "ወደ አሌይና አቅጣጫ ያግኙ",
+    ti: "ናብ ኣሌይና ኣንፈት ርኸቡ",
   } as const)[locale];
   const furnitureDesignsLabel = ({
     en: "Furniture Designs",

@@ -36,7 +36,7 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
         <span className={isFooter
           ? "font-display text-2xl font-semibold leading-none tracking-[0.14em] text-white"
           : "font-display text-xl font-semibold leading-none tracking-[0.14em] text-white"}>
-          {locale === "en" ? "ALEYNA" : "ኣልይና"}
+          {locale === "en" ? "ALEYNA" : "ኣሌይና"}
         </span>
         <span className={"mt-1 whitespace-nowrap text-[0.62rem] font-semibold text-white/90 " + (locale === "en" ? "uppercase tracking-[0.13em]" : "tracking-normal")}>
           {tagline}
