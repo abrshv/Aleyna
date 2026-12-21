@@ -26,12 +26,6 @@ function categoryFilter(value: string): FurnitureDesignCategory | undefined {
   return undefined;
 }
 
-function splitOptions(value: unknown): string[] {
-  const text = cleanText(value);
-  if (!text) return [];
-  return [...new Set(text.split(/[|,;\n]/).map((item) => item.trim()).filter(Boolean))];
-}
-
 function isSafeSlug(value: string): boolean {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }
@@ -49,15 +43,13 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
   const name = localized(row, "name");
   if (!id || !slug || !isSafeSlug(slug) || !name.en) return null;
 
-  const category = localized(row, "category");
   const imageUrl = normalizeImageUrl(row.image_url);
 
   return {
     id,
     slug,
     code: id,
-    category,
-    categoryFilter: categoryFilter(category.en),
+    categoryFilter: categoryFilter(`${slug} ${name.en}`),
     name,
     description: localized(row, "description"),
     imageUrl,
@@ -65,7 +57,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
     material: localized(row, "material"),
     color: localized(row, "color"),
     dimensions: cleanText(row.dimensions) ?? "",
-    customizationOptions: splitOptions(row.customization_options),
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
