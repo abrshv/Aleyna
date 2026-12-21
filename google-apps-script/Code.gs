@@ -89,7 +89,9 @@ const DESIGN_HEADERS = [
   'color_am',
   'color_ti',
 
-  'dimensions',
+  'dimensions_en',
+  'dimensions_am',
+  'dimensions_ti',
 
   'lead_time_en',
   'lead_time_am',
