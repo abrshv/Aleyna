@@ -30,7 +30,7 @@ export const am: Dictionary = {
   },
   categories: {
     living: "ሳሎን", bedroom: "መኝታ ቤት", dining: "መመገቢያ ክፍል", sofas: "ሶፋዎች",
-    tables: "ጠረጴዛዎች", chairs: "ወንበሮች", wardrobes: "ቁምሳጥኖች", accessories: "ማስዋቢያዎች",
+    tables: "ጠረጴዛዎች", chairs: "ወንበሮች", wardrobes: "ቁምሳጥኖች", storage: "የማከማቻ ዕቃዎች", accessories: "ማስዋቢያዎች",
   },
   featured: {
     eyebrow: "ተመራጭ", title: "ተመራጭ ምርቶች",
