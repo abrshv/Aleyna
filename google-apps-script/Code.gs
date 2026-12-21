@@ -74,10 +74,6 @@ const DESIGN_HEADERS = [
   'name_am',
   'name_ti',
 
-  'category_en',
-  'category_am',
-  'category_ti',
-
   'description_en',
   'description_am',
   'description_ti',
@@ -95,15 +91,11 @@ const DESIGN_HEADERS = [
 
   'dimensions',
 
-  'customization_options',
-
-  // price_type and price_etb may remain in the worksheet for internal management; do not publish them.
   'lead_time_en',
   'lead_time_am',
   'lead_time_ti',
 
   'available_for_order',
-
   'active',
   'sort_order'
 ];
