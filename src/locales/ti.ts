@@ -31,7 +31,7 @@ export const ti: DeepPartial<Dictionary> = {
   },
   categories: {
     living: "ሳሎን", bedroom: "ክፍሊ መደቀሲ", dining: "ክፍሊ መመገቢ", sofas: "ሶፋታት",
-    tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", accessories: "ተወሰኽቲ ኣቕሑ",
+    tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", storage: "ናይ መዕቆሪ ኣቕሑ", accessories: "ተወሰኽቲ ኣቕሑ",
     tv: "መቐመጢ ቲቪ", kitchen: "ክሽና",
   },
   featured: {
