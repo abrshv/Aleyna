@@ -11,6 +11,7 @@ export const categoryScene = (key: CategoryKey): Scene => {
     tables: "table",
     chairs: "chair",
     wardrobes: "wardrobe",
+    storage: "wardrobe",
     accessories: "accessory",
     tv: "tv",
     kitchen: "kitchen",
