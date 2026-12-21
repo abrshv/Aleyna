@@ -101,11 +101,9 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
               <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{copy.specificationsText}</p>
               <dl className="mt-5 grid gap-4 sm:grid-cols-2">
                 {[
-                  [labels.category, design.category[locale]],
                   [labels.material, design.material[locale]],
                   [labels.color, design.color[locale]],
                   [labels.dimensions, design.dimensions],
-                  [labels.customization, design.customizationOptions.join(", ")],
                   [labels.leadTime, design.leadTime[locale]],
                 ].filter((entry) => Boolean(entry[1])).map(([label, value]) => (
                   <div key={label} className="border-b border-charcoal/10 pb-3">
