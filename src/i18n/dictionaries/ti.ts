@@ -30,7 +30,7 @@ export const ti: Dictionary = {
   },
   categories: {
     living: "ሳሎን", bedroom: "ክፍሊ ድቃስ", dining: "ክፍሊ መግቢ", sofas: "ሶፋታት",
-    tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", accessories: "ኣጸብቓታት",
+    tables: "ጠረጴዛታት", chairs: "ወንበራት", wardrobes: "ቁም ሳጥናት", storage: "ናይ መዕቆሪ ኣቕሑ", accessories: "ኣጸብቓታት",
   },
   featured: {
     eyebrow: "ዝተመረጹ", title: "ዝተመረጹ ምርታት",
