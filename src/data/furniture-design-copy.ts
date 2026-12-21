@@ -60,7 +60,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     specificationsTitle: "Discuss your specifications",
     specificationsText: "Dimensions, materials, colours and other details are discussed and confirmed before production.",
     form: {
-      name: "Your name", phone: "Phone number", dimensions: "Dimensions (optional)", dimensionsPlaceholder: "e.g. room size or preferred width",
+      name: "Your name", phone: "Phone number", dimensions: "Preferred dimensions (optional)", dimensionsPlaceholder: "e.g. room size or preferred width",
       finish: "Preferred colour or finish (optional)", notes: "Additional details", submit: "Request this design",
       required: "Please enter your name, phone number and a short message.",
       unconfigured: "ALEYNA's WhatsApp contact is not configured yet. Please use the contact page to reach the team.",
@@ -81,7 +81,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     backToDesigns: "ወደ የቤት ዕቃ ዲዛይኖች ተመለስ", relatedTitle: "ተዛማጅ ዲዛይኖች", designCode: "የዲዛይን መለያ",
     requestTitle: "ይህን ዲዛይን ይጠይቁ", requestText: "የሚፈልጉትን ዝርዝር ለአሌይና ይላኩ። ቡድኑ ጥያቄዎን በመገምገም ዲዛይኑ እንደፍላጎትዎ ሊዘጋጅ እንደሚችል ያረጋግጣል።",
     specificationsTitle: "የሚፈልጉትን ዝርዝር ይወያዩ", specificationsText: "መጠን፣ ቁሳቁስ፣ ቀለምና ሌሎች ዝርዝሮች ምርት ከመጀመሩ በፊት ይወሰናሉ።",
-    form: { name: "ሙሉ ስም", phone: "ስልክ ቁጥር", dimensions: "መጠን (አማራጭ)", dimensionsPlaceholder: "ለምሳሌ፦ የክፍሉ መጠን ወይም የሚፈልጉት ስፋት", finish: "የሚፈልጉት ቀለም/ጨርቅ (አማራጭ)", notes: "ተጨማሪ ዝርዝር", submit: "ይህን ዲዛይን ይጠይቁ", required: "እባክዎ ስም፣ ስልክ ቁጥርና አጭር መልዕክት ያስገቡ።", unconfigured: "የአሌይና WhatsApp ግንኙነት ገና አልተዋቀረም። እባክዎ በግንኙነት ገጹ ቡድኑን ያግኙ።", contactLink: "የግንኙነት ገጽን ይክፈቱ", opening: "WhatsApp በመክፈት ላይ…", intro: "የቤት ዕቃ በትዕዛዝ ማሠራት ጥያቄ", design: "የተመረጠ ዲዛይን", code: "የዲዛይን መለያ" },
+    form: { name: "ሙሉ ስም", phone: "ስልክ ቁጥር", dimensions: "የሚፈልጉት መጠን (አማራጭ)", dimensionsPlaceholder: "ለምሳሌ፦ የክፍሉ መጠን ወይም የሚፈልጉት ስፋት", finish: "የሚፈልጉት ቀለም/ጨርቅ (አማራጭ)", notes: "ተጨማሪ ዝርዝር", submit: "ይህን ዲዛይን ይጠይቁ", required: "እባክዎ ስም፣ ስልክ ቁጥርና አጭር መልዕክት ያስገቡ።", unconfigured: "የአሌይና WhatsApp ግንኙነት ገና አልተዋቀረም። እባክዎ በግንኙነት ገጹ ቡድኑን ያግኙ።", contactLink: "የግንኙነት ገጽን ይክፈቱ", opening: "WhatsApp በመክፈት ላይ…", intro: "የቤት ዕቃ በትዕዛዝ ማሠራት ጥያቄ", design: "የተመረጠ ዲዛይን", code: "የዲዛይን መለያ" },
   },
   ti: {
     navLabel: "ንድፊ ኣቑሑት ገዛ",
@@ -96,6 +96,6 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     backToDesigns: "ናብ ንድፊ ኣቑሑት ገዛ ተመለሱ", relatedTitle: "ተዛማዲ ንድፍታት", designCode: "መለለዪ ንድፊ",
     requestTitle: "ነዚ ንድፊ ሕተቱ", requestText: "ዝመረጽኩሞ ዝርዝር ን  ስደዱ። ጉጅለ ሕቶኹም ገምጊሙ እቲ ንድፊ ከም ድሌትኩም ክስራሕ እንተኽኢሉ የረጋግጽ።",
     specificationsTitle: "ዝርዝር መግለጺኹም ዘትዩ", specificationsText: "መጠን፣ ንብረት፣ ሕብሪን ካልኦት ዝርዝራትን ቅድሚ ምህርቲ ይረጋገጹ።",
-    form: { name: "ሽምኩም", phone: "ቁጽሪ ስልኪ", dimensions: "መጠን (ኣማራጺ)", dimensionsPlaceholder: "ንኣብነት፦ ዓቐን ክፍሊ ወይ ዝመረጽኩሞ ስፍሓት", finish: "ዝመረጽኩሞ ሕብሪ/ኣጨራርሓ (ኣማራጺ)", notes: "ተወሳኺ ዝርዝር", submit: "ነዚ ንድፊ ሕተቱ", required: "በጃኹም ሽም፣ ቁጽሪ ስልኪን ሓጺር መልእኽትን ኣእትዉ።", unconfigured: "ናይ አሌይና WhatsApp ርክብ ገና ኣይተዋቕረን። በጃኹም ብገጽ ርክብ ምስ ጉጅለ ተራኸቡ።", contactLink: "ገጽ ርክብ ክፈቱ", opening: "WhatsApp ይኽፈት ኣሎ…", intro: "ብትእዛዝ ኣቑሑት ገዛ ሕቶ", design: "ዝተመርጸ ንድፊ", code: "መለለዪ ንድፊ" },
+    form: { name: "ሽምኩም", phone: "ቁጽሪ ስልኪ", dimensions: "ዝመረጽኩሞ መጠን (ኣማራጺ)", dimensionsPlaceholder: "ንኣብነት፦ ዓቐን ክፍሊ ወይ ዝመረጽኩሞ ስፍሓት", finish: "ዝመረጽኩሞ ሕብሪ/ኣጨራርሓ (ኣማራጺ)", notes: "ተወሳኺ ዝርዝር", submit: "ነዚ ንድፊ ሕተቱ", required: "በጃኹም ሽም፣ ቁጽሪ ስልኪን ሓጺር መልእኽትን ኣእትዉ።", unconfigured: "ናይ አሌይና WhatsApp ርክብ ገና ኣይተዋቕረን። በጃኹም ብገጽ ርክብ ምስ ጉጅለ ተራኸቡ።", contactLink: "ገጽ ርክብ ክፈቱ", opening: "WhatsApp ይኽፈት ኣሎ…", intro: "ብትእዛዝ ኣቑሑት ገዛ ሕቶ", design: "ዝተመርጸ ንድፊ", code: "መለለዪ ንድፊ" },
   },
 };
