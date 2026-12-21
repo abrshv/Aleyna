@@ -19,10 +19,16 @@ function localized(row: Record<string, unknown>, field: string): Record<Locale, 
 function categoryFilter(value: string): FurnitureDesignCategory | undefined {
   const normalized = value.trim().toLowerCase().replace(/[_-]+/g, " ");
   if (/sofa|couch|sectional|settee/.test(normalized)) return "sofas";
+  if (/bed|bedroom|sleep|headboard/.test(normalized)) return "bedroom";
+  if (/dining|dinner/.test(normalized)) return "dining";
+  if (/wardrobe|closet/.test(normalized)) return "wardrobes";
+  if (/storage|cabinet|cupboard|shelf|shelving/.test(normalized)) return "storage";
+  if (/tv|television|media unit/.test(normalized)) return "tv";
+  if (/kitchen/.test(normalized)) return "kitchen";
+  if (/table/.test(normalized)) return "tables";
+  if (/chair|armchair|recliner|stool/.test(normalized)) return "chairs";
   if (/living|lounge|sitting/.test(normalized)) return "living";
-  if (/bed|bedroom|sleep/.test(normalized)) return "bedroom";
-  if (/dining|dinner|table/.test(normalized)) return "dining";
-  if (/storage|wardrobe|closet|cabinet|cupboard/.test(normalized)) return "storage";
+  if (/accessory|accessories|decor/.test(normalized)) return "accessories";
   return undefined;
 }
 
