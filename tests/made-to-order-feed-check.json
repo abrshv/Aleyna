@@ -18,13 +18,15 @@
       "color_en": "Customer choice",
       "color_am": "በደንበኛው ምርጫ",
       "color_ti": "ብምርጫ ዓሚል",
-      "dimensions": "",
       "lead_time_en": "To be confirmed",
       "lead_time_am": "የሚረጋገጥ",
       "lead_time_ti": "ዝረጋገጽ",
       "available_for_order": "TRUE",
       "active": "TRUE",
-      "sort_order": "1"
+      "sort_order": "1",
+      "dimensions_en": "",
+      "dimensions_am": "",
+      "dimensions_ti": ""
     },
     {
       "id": "D003",
@@ -43,13 +45,15 @@
       "color_en": "Natural wood",
       "color_am": "የተፈጥሮ የእንጨት ቀለም",
       "color_ti": "ባህርያዊ ሕብሪ ዕንጨይቲ",
-      "dimensions": "",
       "lead_time_en": "To be confirmed",
       "lead_time_am": "የሚረጋገጥ",
       "lead_time_ti": "ዝረጋገጽ",
       "available_for_order": "TRUE",
       "active": "TRUE",
-      "sort_order": "2"
+      "sort_order": "2",
+      "dimensions_en": "",
+      "dimensions_am": "",
+      "dimensions_ti": ""
     },
     {
       "id": "D004",
@@ -68,13 +72,15 @@
       "color_en": "Customer choice",
       "color_am": "በደንበኛው ምርጫ",
       "color_ti": "ብምርጫ ዓሚል",
-      "dimensions": "",
       "lead_time_en": "To be confirmed",
       "lead_time_am": "የሚረጋገጥ",
       "lead_time_ti": "ዝረጋገጽ",
       "available_for_order": "TRUE",
       "active": "TRUE",
-      "sort_order": "3"
+      "sort_order": "3",
+      "dimensions_en": "",
+      "dimensions_am": "",
+      "dimensions_ti": ""
     },
     {
       "id": "",
@@ -82,7 +88,10 @@
       "name_en": "",
       "available_for_order": "TRUE",
       "active": "TRUE",
-      "sort_order": "4"
+      "sort_order": "4",
+      "dimensions_en": "",
+      "dimensions_am": "",
+      "dimensions_ti": ""
     }
   ]
 }
