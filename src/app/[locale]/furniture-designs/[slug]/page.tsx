@@ -32,16 +32,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const specificationLabels: Record<Locale, {
-  category: string;
   material: string;
   color: string;
   dimensions: string;
-  customization: string;
   leadTime: string;
 }> = {
-  en: { category: "Type", material: "Material", color: "Color", dimensions: "Size", customization: "Options", leadTime: "Lead time" },
-  am: { category: "ዓይነት", material: "ቁሳቁስ", color: "ቀለም", dimensions: "መጠን", customization: "አማራጮች", leadTime: "ጊዜ" },
-  ti: { category: "ዓይነት", material: "ንብረት", color: "ሕብሪ", dimensions: "መጠን", customization: "ኣማራጺታት", leadTime: "ግዜ" },
+  en: { material: "Material", color: "Color", dimensions: "Size", leadTime: "Lead time" },
+  am: { material: "ቁሳቁስ", color: "ቀለም", dimensions: "መጠን", leadTime: "ጊዜ" },
+  ti: { material: "ንብረት", color: "ሕብሪ", dimensions: "መጠን", leadTime: "ግዜ" },
 };
 
 export default async function FurnitureDesignDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
