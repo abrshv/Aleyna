@@ -17,7 +17,7 @@ export type FurnitureDesign = {
   gallery: string[];
   material: Record<Locale, string>;
   color: Record<Locale, string>;
-  dimensions: string;
+  dimensions: Record<Locale, string>;
   leadTime: Record<Locale, string>;
   order: number;
 };
@@ -180,6 +180,13 @@ export function normalizeMadeToOrderRow(
 
   const imageUrl = safeImageUrl(row.image_url);
   const gallery = galleryUrls(row.gallery_urls);
+  const dimensions = localized(row, "dimensions");
+  const legacyDimensions = cleanText(row.dimensions);
+  if (!dimensions.en && !dimensions.am && !dimensions.ti && legacyDimensions) {
+    dimensions.en = legacyDimensions;
+    dimensions.am = legacyDimensions;
+    dimensions.ti = legacyDimensions;
+  }
 
   return {
     id,
@@ -192,7 +199,7 @@ export function normalizeMadeToOrderRow(
     gallery,
     material: localized(row, "material"),
     color: localized(row, "color"),
-    dimensions: cleanText(row.dimensions) ?? "",
+    dimensions,
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
