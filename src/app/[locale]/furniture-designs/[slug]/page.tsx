@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +6,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
 import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
 import { DesignInquiryForm } from "@/components/designs/DesignInquiryForm";
+import { DesignImageGallery } from "@/components/designs/DesignImageGallery";
 import { DesignCard } from "@/components/designs/DesignCard";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 
@@ -71,22 +71,12 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
         </Link>
         <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div>
-            <div data-image-motion="true" className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone sm:aspect-[5/4]">
-              {images[0] ? (
-                <Image src={images[0]} alt={design.name[locale]} fill unoptimized sizes="(max-width: 1024px) 100vw, 55vw" className="image-motion-media object-cover" priority />
-              ) : (
-                <div className="flex h-full items-center justify-center text-sm text-charcoal/50">{copy.conceptLabel}</div>
-              )}
-            </div>
-            {images.length > 1 && (
-              <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
-                {images.slice(1).map((image, index) => (
-                  <div key={image} data-image-motion="true" className="image-motion-frame relative aspect-[4/3] overflow-hidden bg-stone">
-                    <Image src={image} alt={`${design.name[locale]} ${index + 2}`} fill unoptimized sizes="(max-width: 640px) 30vw, 15vw" className="object-cover" />
-                  </div>
-                ))}
-              </div>
-            )}
+            <DesignImageGallery
+              images={images}
+              alt={design.name[locale]}
+              locale={locale}
+              placeholder={copy.conceptLabel}
+            />
             <div className="mt-5 flex flex-wrap items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-walnut">
               <span className="bg-white px-3 py-2">{copy.conceptLabel}</span>
               <span className="bg-white px-3 py-2">{copy.madeToOrder}</span>
