@@ -10,7 +10,6 @@ export type FurnitureDesign = {
   id: string;
   slug: string;
   code: string;
-  category: Record<Locale, string>;
   categoryFilter?: FurnitureDesignCategory;
   name: Record<Locale, string>;
   description: Record<Locale, string>;
@@ -19,7 +18,6 @@ export type FurnitureDesign = {
   material: Record<Locale, string>;
   color: Record<Locale, string>;
   dimensions: string;
-  customizationOptions: string[];
   leadTime: Record<Locale, string>;
   order: number;
 };
@@ -96,12 +94,6 @@ function galleryUrls(value: unknown): string[] {
   return [...new Set(urls)];
 }
 
-function splitOptions(value: unknown): string[] {
-  const text = cleanText(value);
-  if (!text) return [];
-  return [...new Set(text.split(/[|,;\n]+/).map((item) => item.trim()).filter(Boolean))];
-}
-
 function normalizeOrder(value: unknown): number {
   const parsed = Number(cleanText(value) ?? "");
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 999999;
@@ -128,13 +120,36 @@ function categoryVariants(value: string): string[] {
   return variants;
 }
 
-/** Resolve the design's spreadsheet category against active rows from the Categories worksheet. */
+/**
+ * The updated MadeToOrderDesigns worksheet no longer has category columns.
+ * Preserve catalogue filters by deriving a best-effort category from each
+ * design name and slug, matched against active Categories worksheet rows.
+ */
+const CATEGORY_ALIASES: Partial<Record<FurnitureDesignCategory, string[]>> = {
+  living: ["living room", "lounge", "sitting room"],
+  bedroom: ["bed", "beds", "bedroom", "headboard", "platform bed"],
+  dining: ["dining", "dining room", "dining table"],
+  sofas: ["sofa", "couch", "sectional", "settee"],
+  tables: ["table", "coffee table", "side table"],
+  chairs: ["chair", "armchair", "recliner", "stool"],
+  wardrobes: ["wardrobe", "closet"],
+  storage: ["storage", "cabinet", "cupboard", "shelf", "shelving"],
+  tv: ["tv", "television", "media unit"],
+  kitchen: ["kitchen"],
+  accessories: ["accessory", "accessories", "decor", "decoration"],
+};
+
+function containsCategoryTerm(text: string, term: string): boolean {
+  const normalizedText = ` ${categoryToken(text)} `;
+  return categoryVariants(term).some((variant) => normalizedText.includes(` ${variant} `));
+}
+
 function categoryFilter(
-  values: Record<Locale, string>,
+  designName: string,
   categories: CatalogueCategory[],
 ): FurnitureDesignCategory | undefined {
-  const designTokens = new Set(Object.values(values).flatMap(categoryVariants));
-  if (designTokens.size === 0) return undefined;
+  const searchableName = categoryToken(designName);
+  if (!searchableName) return undefined;
 
   return categories.find((category) => {
     const identifiers = [
@@ -144,10 +159,10 @@ function categoryFilter(
       category.name_en,
       category.name_am,
       category.name_ti,
+      ...(CATEGORY_ALIASES[category.key] ?? []),
     ].filter((value): value is string => Boolean(value));
-    return identifiers.some((identifier) =>
-      categoryVariants(identifier).some((token) => designTokens.has(token)),
-    );
+
+    return identifiers.some((identifier) => containsCategoryTerm(searchableName, identifier));
   })?.key;
 }
 
@@ -163,7 +178,6 @@ export function normalizeMadeToOrderRow(
   const name = localized(row, "name");
   if (!id || !slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !name.en) return null;
 
-  const category = localized(row, "category");
   const imageUrl = safeImageUrl(row.image_url);
   const gallery = galleryUrls(row.gallery_urls);
 
@@ -171,8 +185,7 @@ export function normalizeMadeToOrderRow(
     id,
     slug,
     code: id,
-    category,
-    categoryFilter: categoryFilter(category, categories),
+    categoryFilter: categoryFilter(`${slug} ${name.en}`, categories),
     name,
     description: localized(row, "description"),
     imageUrl,
@@ -180,7 +193,6 @@ export function normalizeMadeToOrderRow(
     material: localized(row, "material"),
     color: localized(row, "color"),
     dimensions: cleanText(row.dimensions) ?? "",
-    customizationOptions: splitOptions(row.customization_options),
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
