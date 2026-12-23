@@ -2,21 +2,19 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalogueData } from "@/data/catalogue";
 import { localizeProduct } from "@/data/product-utils";
-import { isLocale, locales } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildMetadata } from "@/i18n/metadata";
 import { categoryLabel } from "@/lib/sheets/normalize";
 import { CatalogueView } from "@/components/catalogue/CatalogueView";
 import { ProductDetail } from "@/components/catalogue/ProductDetail";
 
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 /** A route serves both category pages (/collections/sofas) and product pages (/collections/product-slug). */
-export async function generateStaticParams() {
-  const { products, categories } = await getCatalogueData();
-  const slugs = [...categories.map((category) => category.slug), ...products.map((product) => product.slug)];
-  return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
