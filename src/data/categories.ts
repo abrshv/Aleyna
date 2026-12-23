@@ -1,4 +1,4 @@
-/** Temporary local category list. Will be configurable from Google Sheets in the data-layer phase. */
+/** Supported category keys used for validation and a local fallback when MySQL is unavailable. */
 export type Scene = "living" | "bedroom" | "dining" | "sofa" | "table" | "chair" | "wardrobe" | "accessory" | "tv" | "kitchen" | "custom";
 export type CategoryKey = "living" | "bedroom" | "dining" | "sofas" | "tables" | "chairs" | "wardrobes" | "storage" | "accessories" | "tv" | "kitchen";
 
