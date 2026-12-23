@@ -220,3 +220,45 @@ p, li, h1, h2, h3, label, a, button { overflow-wrap: break-word; }
   }
 }
 /* === ALEYNA HOME SECTION SPACING UPDATE: END === */
+
+
+/* Homepage motion effects. Kept global because these selectors target page content
+   outside the HomeMotion component's CSS-Module root, while excluding the site header. */
+#main section li a:hover img,
+main section li a:hover img,
+#main section a.group:hover img,
+main section a.group:hover img {
+  transform: scale(1.035);
+}
+
+#main section a,
+#main section button,
+main section a,
+main section button {
+  transition:
+    color 280ms ease,
+    background-color 280ms ease,
+    border-color 280ms ease,
+    transform 280ms ease;
+}
+
+#main section a:hover svg,
+#main section button:hover svg,
+main section a:hover svg,
+main section button:hover svg {
+  transform: translate(2px, -2px);
+  transition: transform 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aleyna-video] {
+    display: none !important;
+  }
+
+  #main section a,
+  #main section button,
+  main section a,
+  main section button {
+    transition: none !important;
+  }
+}
