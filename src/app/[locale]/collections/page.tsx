@@ -5,6 +5,8 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { buildMetadata } from "@/i18n/metadata";
 import { CatalogueView } from "@/components/catalogue/CatalogueView";
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
