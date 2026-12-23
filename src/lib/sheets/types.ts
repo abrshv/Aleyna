@@ -13,15 +13,6 @@ export type CatalogueCategory = {
   order: number;
 };
 
-export type AppsScriptPayload = {
-  success: boolean;
-  updatedAt?: string;
-  products?: unknown[];
-  categories?: unknown[];
-  madeToOrderDesigns?: unknown[];
-  message?: string;
-};
-
 export type CatalogueData = {
   products: import("@/data/product-types").Product[];
   categories: CatalogueCategory[];
