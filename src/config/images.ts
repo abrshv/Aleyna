@@ -12,14 +12,23 @@ export const photos: Record<string, PhotoSlot | null> = {
     height: 1024,
   },
   // Add verified Aleyna-owned or properly licensed photography when supplied.
-  brand: null,
-  custom: null,
+  brand: {
+  src: "/images/about aleyna.png",
+    width: 941,
+  height: 1672,
+},
+  custom: {
+  src: "/images/Custom Design.png",
+  width: 1536,
+  height: 1024,
+},
 
   "category-sofas": {
   src: "/images/sofa.jpg",
   width: 537,
   height: 607,
 },
+
 };
 
 export const getPhoto = (slot: string): PhotoSlot | null => photos[slot] ?? null;
