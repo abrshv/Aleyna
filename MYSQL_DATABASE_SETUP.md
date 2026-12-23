@@ -41,7 +41,7 @@ Import in this order because products refer to categories:
 2. **Products worksheet → `products` table**
 3. **MadeToOrderDesigns worksheet → `made_to_order_designs` table**
 
-In phpMyAdmin, open the target table → **Import**, select its CSV file, choose comma as the column separator, enable the option that the first line contains column names, and start the import.
+In phpMyAdmin, open the target table → **Import**, select its CSV file, choose comma as the column separator, enable the option that the first line contains column names, and start the import. Before importing, convert Google Sheets boolean text values to MySQL numeric values: replace `TRUE` with `1` and `FALSE` with `0` in `active`, `featured`, `available` and `available_for_order`. Leave blank `available` values as SQL NULL when possible.
 
 The column names in the schema follow the existing spreadsheet headers. The Products CSV may include `price_etb`; that field is stored for internal use and is deliberately excluded from all public website queries.
 
@@ -73,7 +73,7 @@ After pulling the latest `master` branch from GitHub:
 1. Open **Node.js** in Plesk.
 2. Confirm the application root is the folder containing `package.json`.
 3. Run **NPM Install** (or run `npm install` in the application root). This installs `mysql2` and synchronizes `package-lock.json`.
-4. Confirm the five MySQL environment variables are saved.
+4. Confirm all six MySQL environment variables are saved.
 5. Run `npm run build`.
 6. Start or restart the Node.js application using the Plesk Node.js controls.
 
