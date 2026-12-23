@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { business } from "@/config/business";
 import { getCatalogueData } from "@/lib/sheets/catalogue";
 
+export const revalidate = 60;
+
 const locales = ["en", "am", "ti"] as const;
 const staticPaths = ["", "/collections", "/about", "/custom-made", "/contact"] as const;
 
