@@ -24,7 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ValueStrip dict={dict} />
       <Collections locale={locale} dict={dict} />
       <FeaturedProducts locale={locale} dict={dict} />
-      {/* Live Google Sheets MADE TO ORDER designs appear after Featured pieces. */}
+      {/* Live MySQL MADE TO ORDER designs appear after Featured pieces. */}
       <FurnitureDesignsPreview locale={locale} />
       <BrandIntro locale={locale} dict={dict} />
       <CustomSection locale={locale} dict={dict} />
