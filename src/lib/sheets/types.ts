@@ -25,6 +25,6 @@ export type AppsScriptPayload = {
 export type CatalogueData = {
   products: import("@/data/product-types").Product[];
   categories: CatalogueCategory[];
-  source: "google-sheets" | "sample";
+  source: "mysql" | "sample";
   updatedAt?: string;
 };
