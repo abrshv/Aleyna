@@ -13,6 +13,8 @@ const securityHeaders = [
  * Locally configured photos continue to use next/image.
  */
 const nextConfig: NextConfig = {
+  // mysql2 uses Node.js networking APIs and must stay in the Node.js runtime.
+  serverExternalPackages: ["mysql2"],
   async headers() {
     return [
       {
