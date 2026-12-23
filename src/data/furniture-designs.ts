@@ -1,6 +1,6 @@
 /**
  * Compatibility exports for existing ALEYNA components.
- * The public Made to Order catalogue is now loaded from Google Sheets.
+ * The public Made to Order catalogue is now loaded from MySQL.
  * This intentionally contains no local sample design records.
  */
 export type {
