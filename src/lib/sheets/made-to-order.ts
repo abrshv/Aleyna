@@ -77,10 +77,10 @@ function galleryUrls(value: unknown): string[] {
       const parsed: unknown = JSON.parse(text);
       candidates = Array.isArray(parsed) ? parsed : [];
     } catch {
-      candidates = text.split(/[|;\\n]+/);
+      candidates = text.split(/[|;\n]+/);
     }
   } else {
-    candidates = text.split(/[|;\\n]+/);
+    candidates = text.split(/[|;\n]+/);
   }
 
   const urls = candidates
@@ -101,8 +101,8 @@ function categoryToken(value: string): string {
     .trim()
     .toLocaleLowerCase()
     .replace(/[_-]+/g, " ")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
