@@ -93,16 +93,30 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
           {selectedImageFailed ? (
             <FurnitureArt scene={scene} label={alt} />
           ) : (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={selectedImage}
-              alt={alt}
-              loading="eager"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              onError={() => handleImageError(selectedImage)}
-              className="image-motion-media absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.015]"
-            />
+            <>
+              {product.slug === "mira-platform-bed" && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={selectedImage}
+                  alt=""
+                  aria-hidden="true"
+                  loading="eager"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="pointer-events-none absolute inset-0 z-0 h-full w-full scale-110 object-cover opacity-55 blur-2xl"
+                />
+              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={selectedImage}
+                alt={alt}
+                loading="eager"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => handleImageError(selectedImage)}
+                className="image-motion-media absolute inset-0 z-10 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.015]"
+              />
+            </>
           )}
           <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 text-[0.68rem] font-medium text-charcoal opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
             Click to zoom
