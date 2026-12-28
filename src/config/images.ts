@@ -8,8 +8,8 @@ export type PhotoSlot = { src: string; width: number; height: number };
 export const photos: Record<string, PhotoSlot | null> = {
   hero: {
     src: "/images/aleyna-home-hero.webp",
-    width: 1440,
-    height: 810,
+    width: 1280,
+    height: 720,
   },
   // Add verified Aleyna-owned or properly licensed photography when supplied.
   brand: {
