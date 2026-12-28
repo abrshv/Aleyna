@@ -251,10 +251,6 @@ main section button:hover svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-aleyna-video] {
-    display: none !important;
-  }
-
   #main section a,
   #main section button,
   main section a,
