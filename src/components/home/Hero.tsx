@@ -3,15 +3,32 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/locales/en";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SitePhoto } from "@/components/ui/SitePhoto";
+import { getCatalogueData } from "@/data/catalogue";
+import { HeroProductSlideshow, type HeroProductSlide } from "./HeroProductSlideshow";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
-/**
- * Full-bleed ALEYNA hero.
- * The existing video, poster image, content and navigation branding
- * are preserved. The headline uses one continuous diagonal gradient.
- */
-export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+/** Full-bleed ALEYNA hero with an automatically rotating product-photo background. */
+export async function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { hero } = dict;
+  const { products } = await getCatalogueData();
+  const orderedProducts = [...products].sort(
+    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.order ?? 999) - (b.order ?? 999),
+  );
+  const seenImages = new Set<string>();
+  const slides: HeroProductSlide[] = orderedProducts
+    .flatMap((product) => [
+      ...(product.mainImage ? [{ src: product.mainImage, alt: product.name_en }] : []),
+      ...(product.gallery ?? []).map((src, index) => ({
+        src,
+        alt: `${product.name_en} — additional view ${index + 1}`,
+      })),
+    ])
+    .filter((slide) => {
+      if (seenImages.has(slide.src)) return false;
+      seenImages.add(slide.src);
+      return true;
+    })
+    .slice(0, 6);
 
   return (
     <section
@@ -24,38 +41,21 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         aria-hidden="true"
         className="absolute inset-0 overflow-hidden"
       >
-        <div data-hero-poster className="absolute inset-0 scale-[1.02]">
-          <SitePhoto
-            slot="hero"
-            scene="living"
-            landscape
-            priority
-            alt={hero.imageAlt}
-            sizes="100vw"
-            className="h-full w-full object-cover"
-          />
-        </div>
-
-        <video
-          data-aleyna-video
-          aria-hidden="true"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source
-            media="(max-width: 767px)"
-            src="/videos/aleyna-hero-mobile.mp4"
-            type="video/mp4"
-          />
-          <source
-            src="/videos/aleyna-hero.mp4"
-            type="video/mp4"
-          />
-        </video>
+        {slides.length > 0 ? (
+          <HeroProductSlideshow slides={slides} />
+        ) : (
+          <div data-hero-poster className="absolute inset-0 scale-[1.02]">
+            <SitePhoto
+              slot="hero"
+              scene="living"
+              landscape
+              priority
+              alt={hero.imageAlt}
+              sizes="100vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        )}
 
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
