@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -27,33 +27,9 @@ export function HomeMotion() {
         document.querySelector<HTMLElement>("main");
       if (!main) return;
 
-      const hero = main.querySelector<HTMLElement>("[data-aleyna-hero]");
       const motion = gsap.matchMedia();
 
       motion.add("(prefers-reduced-motion: no-preference)", () => {
-        // Cinematic movement is applied to the background video only.
-        const videos = main.querySelectorAll<HTMLVideoElement>("[data-aleyna-video]");
-        videos.forEach((video) => {
-          gsap.fromTo(
-            video,
-            { scale: 1.065 },
-            { scale: 1, duration: 4.5, ease: "power2.out", overwrite: "auto" },
-          );
-
-          if (hero) {
-            gsap.to(video, {
-              yPercent: 4,
-              ease: "none",
-              scrollTrigger: {
-                trigger: hero,
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.8,
-              },
-            });
-          }
-        });
-
         const sections = Array.from(
           main.querySelectorAll<HTMLElement>("section:not([data-aleyna-hero])"),
         );
@@ -180,52 +156,6 @@ export function HomeMotion() {
     },
     { scope: root, dependencies: [] },
   );
-
-  // Video playback is optional. The existing hero image remains visible until
-  // the browser confirms playback. Reduced-motion users always keep the image.
-  useEffect(() => {
-    const video = document.querySelector<HTMLVideoElement>("[data-aleyna-video]");
-    if (!video) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const setReady = () => video.setAttribute("data-video-ready", "true");
-    const clearReady = () => video.removeAttribute("data-video-ready");
-
-    const syncPlayback = () => {
-      if (reducedMotion.matches || document.visibilityState === "hidden") {
-        video.pause();
-        clearReady();
-        return;
-      }
-
-      const playAttempt = video.play();
-      if (playAttempt) playAttempt.catch(clearReady);
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) syncPlayback();
-      else {
-        video.pause();
-        clearReady();
-      }
-    });
-
-    observer.observe(video);
-    video.addEventListener("playing", setReady);
-    video.addEventListener("error", clearReady);
-    reducedMotion.addEventListener("change", syncPlayback);
-    document.addEventListener("visibilitychange", syncPlayback);
-    syncPlayback();
-
-    return () => {
-      observer.disconnect();
-      video.removeEventListener("playing", setReady);
-      video.removeEventListener("error", clearReady);
-      reducedMotion.removeEventListener("change", syncPlayback);
-      document.removeEventListener("visibilitychange", syncPlayback);
-      video.pause();
-    };
-  }, []);
 
   return (
     <div ref={root} className={styles.motionRoot} aria-hidden="true">
