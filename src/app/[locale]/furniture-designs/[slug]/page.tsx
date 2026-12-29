@@ -69,6 +69,7 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
             </div>
             <h1 className="mt-5 font-display text-3xl leading-tight text-charcoal sm:text-4xl">{design.name[locale]}</h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-charcoal/65">{copy.productionTimeToBeConfirmed}</p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-charcoal/75">{copy.customizationText}</p>
             <p className="mt-6 border-t border-charcoal/15 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-walnut">
               {copy.designCode}: {design.code}
             </p>
