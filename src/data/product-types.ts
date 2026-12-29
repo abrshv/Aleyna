@@ -13,15 +13,6 @@ export type Product = {
   description_ti?: string;
   mainImage?: string;
   gallery?: string[];
-  material?: string;
-  material_en?: string;
-  material_am?: string;
-  material_ti?: string;
-  color?: string;
-  color_en?: string;
-  color_am?: string;
-  color_ti?: string;
-  dimensions?: string;
   featured?: boolean;
   available?: boolean;
   order?: number;
