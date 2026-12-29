@@ -80,7 +80,7 @@ export const en = {
   },
   product: {
     category: "Category", description: "Description", details: "Details",
-    material: "Material", color: "Color", dimensions: "Dimensions", availability: "Availability",
+    availability: "Availability",
     available: "Available", unavailable: "Currently unavailable",
     inquire: "Inquire About This Product", call: "Call Us", backToCollection: "Back to collections",
     noDescription: "A description for this product will be added soon.",
