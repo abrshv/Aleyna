@@ -46,7 +46,6 @@ export function DesignCard({
           <div className="min-w-0">
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-walnut">{copy.madeToOrder} · {design.code}</p>
             <h3 className="mt-2 font-display text-xl leading-snug text-charcoal">{design.name[locale]}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{copy.productionTimeToBeConfirmed}</p>
           </div>
           <span className="sr-only">{copy.viewDesign}</span>
         </div>
