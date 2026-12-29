@@ -3,7 +3,7 @@ import { getCatalogueData } from "@/lib/sheets/catalogue";
 
 export type { Product } from "./product-types";
 export type { Localized } from "./product-utils";
-export { categoryScene, localizeProduct, pickField, pickProductSpecification } from "./product-utils";
+export { categoryScene, localizeProduct, pickField } from "./product-utils";
 
 /** Single server-side access points used by the existing homepage and catalogue pages. */
 export async function getProducts(): Promise<Product[]> {
