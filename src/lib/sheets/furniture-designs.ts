@@ -59,7 +59,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
     description: localized(row, "description"),
     imageUrl,
     gallery: normalizeGallery(row.gallery_urls),
-    leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
 }
