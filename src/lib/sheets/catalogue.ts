@@ -38,8 +38,6 @@ const loadCatalogueRows = unstable_cache(
         id, slug, name_en, name_am, name_ti, category_id,
         description_en, description_am, description_ti,
         image_url, gallery_urls,
-        material_en, material_am, material_ti,
-        color_en, color_am, color_ti, dimensions,
         featured, available, active, sort_order
       FROM products
       WHERE active = 1
@@ -59,7 +57,7 @@ const loadCatalogueRows = unstable_cache(
       updatedAt: new Date().toISOString(),
     };
   },
-  ["aleyna-mysql-catalogue-v1"],
+  ["aleyna-mysql-catalogue-v2"],
   { revalidate: REVALIDATE_SECONDS, tags: ["aleyna-catalogue"] },
 );
 
