@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Product } from "@/data/product-types";
 import type { Scene } from "@/data/categories";
@@ -13,6 +13,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const zoomViewportRef = useRef<HTMLDivElement>(null);
 
   const selectedIndex = Math.min(activeIndex, Math.max(images.length - 1, 0));
   const selectedImage = images[selectedIndex];
@@ -58,6 +59,15 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isZoomOpen, imageCount]);
+
+  // Keep the enlarged image anchored at its top-left edge after each zoom step.
+  // The scrollable area then exposes the full image in both directions.
+  useEffect(() => {
+    const viewport = zoomViewportRef.current;
+    if (!isZoomOpen || !viewport) return;
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+  }, [isZoomOpen, zoom, selectedIndex]);
 
   if (!imageCount) {
     return (
@@ -202,7 +212,7 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
             </div>
           </div>
 
-          <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 pb-5 sm:px-6">
+          <div className="relative flex min-h-0 flex-1 overflow-hidden px-3 pb-5 sm:px-6">
             {imageCount > 1 && (
               <button
                 type="button"
@@ -213,13 +223,16 @@ export function ProductGallery({ product, scene, alt }: { product: Product; scen
                 <ChevronLeft className="h-6 w-6" aria-hidden="true" />
               </button>
             )}
-            <div className="flex h-full w-full items-center justify-center overflow-auto">
+            <div
+              ref={zoomViewportRef}
+              className={`h-full w-full overflow-auto ${zoom === 1 ? "flex items-center justify-center" : "block"}`}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedImage}
                 alt={alt}
                 onClick={() => setZoom((current) => Math.min(3, Number((current + 0.1).toFixed(1))))}
-                className={`cursor-${zoom === 1 ? "zoom-in" : "zoom-out"} object-contain transition-[width] duration-200 ${zoom === 1 ? "max-h-full max-w-full" : "max-h-none max-w-none"}`}
+                className={`block cursor-${zoom === 1 ? "zoom-in" : "zoom-out"} object-contain transition-[width] duration-200 ${zoom === 1 ? "max-h-full max-w-full" : "max-h-none max-w-none"}`}
                 style={zoom === 1 ? { width: "auto", height: "auto" } : { width: `${zoom * 100}%`, height: "auto" }}
               />
             </div>
