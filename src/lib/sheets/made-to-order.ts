@@ -17,9 +17,6 @@ export type FurnitureDesign = {
   description: Record<Locale, string>;
   imageUrl?: string;
   gallery: string[];
-  material: Record<Locale, string>;
-  color: Record<Locale, string>;
-  dimensions: Record<Locale, string>;
   leadTime: Record<Locale, string>;
   order: number;
 };
@@ -175,14 +172,6 @@ export function normalizeMadeToOrderRow(
 
   const imageUrl = safeImageUrl(row.image_url);
   const gallery = galleryUrls(row.gallery_urls);
-  const dimensions = localized(row, "dimensions");
-  const legacyDimensions = cleanText(row.dimensions);
-  if (!dimensions.en && !dimensions.am && !dimensions.ti && legacyDimensions) {
-    dimensions.en = legacyDimensions;
-    dimensions.am = legacyDimensions;
-    dimensions.ti = legacyDimensions;
-  }
-
   return {
     id,
     slug,
@@ -192,9 +181,6 @@ export function normalizeMadeToOrderRow(
     description: localized(row, "description"),
     imageUrl,
     gallery,
-    material: localized(row, "material"),
-    color: localized(row, "color"),
-    dimensions,
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
@@ -219,9 +205,6 @@ const loadMadeToOrderRows = unstable_cache(
         name_en, name_am, name_ti,
         description_en, description_am, description_ti,
         image_url, gallery_urls,
-        material_en, material_am, material_ti,
-        color_en, color_am, color_ti,
-        dimensions_en, dimensions_am, dimensions_ti,
         lead_time_en, lead_time_am, lead_time_ti,
         available_for_order, active, sort_order
       FROM made_to_order_designs
@@ -230,7 +213,7 @@ const loadMadeToOrderRows = unstable_cache(
     `);
     return rows.map((row) => ({ ...row }));
   },
-  ["aleyna-mysql-made-to-order-v1"],
+  ["aleyna-mysql-made-to-order-v2"],
   { revalidate: 60, tags: ["aleyna-made-to-order", "aleyna-catalogue"] },
 );
 
