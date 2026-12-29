@@ -17,7 +17,6 @@ export type FurnitureDesign = {
   description: Record<Locale, string>;
   imageUrl?: string;
   gallery: string[];
-  leadTime: Record<Locale, string>;
   order: number;
 };
 
@@ -181,7 +180,6 @@ export function normalizeMadeToOrderRow(
     description: localized(row, "description"),
     imageUrl,
     gallery,
-    leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
 }
@@ -205,7 +203,6 @@ const loadMadeToOrderRows = unstable_cache(
         name_en, name_am, name_ti,
         description_en, description_am, description_ti,
         image_url, gallery_urls,
-        lead_time_en, lead_time_am, lead_time_ti,
         available_for_order, active, sort_order
       FROM made_to_order_designs
       WHERE active = 1 AND available_for_order = 1
@@ -213,7 +210,7 @@ const loadMadeToOrderRows = unstable_cache(
     `);
     return rows.map((row) => ({ ...row }));
   },
-  ["aleyna-mysql-made-to-order-v2"],
+  ["aleyna-mysql-made-to-order-v3"],
   { revalidate: 60, tags: ["aleyna-made-to-order", "aleyna-catalogue"] },
 );
 
