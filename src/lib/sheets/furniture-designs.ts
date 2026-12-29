@@ -56,7 +56,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
     code: id,
     categoryFilter: categoryFilter(`${slug} ${name.en}`),
     name,
-    description: localized(row, "description"),
     imageUrl,
     gallery: normalizeGallery(row.gallery_urls),
     order: normalizeOrder(row.sort_order),
