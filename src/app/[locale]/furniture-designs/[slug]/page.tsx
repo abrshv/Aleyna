@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock } from "lucide-react";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
 import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
 import { DesignInquiryForm } from "@/components/designs/DesignInquiryForm";
@@ -31,12 +30,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-const productionLabels: Record<Locale, { leadTime: string }> = {
-  en: { leadTime: "Lead time" },
-  am: { leadTime: "የማምረቻ ጊዜ" },
-  ti: { leadTime: "ግዜ ምህርቲ" },
-};
-
 export default async function FurnitureDesignDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
@@ -54,7 +47,6 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
     .slice(0, 4);
 
   const copy = furnitureDesignCopy[locale];
-  const labels = productionLabels[locale];
   const images = [...new Set([design.imageUrl, ...design.gallery].filter((image): image is string => Boolean(image)))];
   return (
     <div className="bg-ivory py-10 sm:py-14">
@@ -76,24 +68,9 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
             </div>
             <h1 className="mt-5 font-display text-3xl leading-tight text-charcoal sm:text-4xl">{design.name[locale]}</h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">{design.description[locale]}</p>
-            <div className="mt-8 border-t border-charcoal/15 pt-6">
-              <div className="flex items-center gap-3">
-                <Clock className="h-5 w-5 text-brand" aria-hidden="true" />
-                <h2 className="font-display text-xl text-charcoal">{copy.specificationsTitle}</h2>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{copy.specificationsText}</p>
-              <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-                {[
-                  [labels.leadTime, design.leadTime[locale]],
-                ].filter((entry) => Boolean(entry[1])).map(([label, value]) => (
-                  <div key={label} className="border-b border-charcoal/10 pb-3">
-                    <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-walnut">{label}</dt>
-                    <dd className="mt-1 text-sm text-charcoal">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-walnut">{copy.designCode}: {design.code}</p>
-            </div>
+            <p className="mt-6 border-t border-charcoal/15 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-walnut">
+              {copy.designCode}: {design.code}
+            </p>
           </div>
           <aside className="h-fit border border-charcoal/10 bg-white p-5 sm:p-7 lg:sticky lg:top-24">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-brand">{copy.madeToOrder}</p>
