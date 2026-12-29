@@ -78,7 +78,7 @@ export const ti: DeepPartial<Dictionary> = {
   },
   product: {
     category: "ዓይነት", description: "መግለጺ", details: "ዝርዝር ሓበሬታ",
-    material: "ጥረ ነገር", color: "ሕብሪ", dimensions: "ዓቐን", availability: "ምህላው",
+    availability: "ምህላው",
     available: "ኣሎ", unavailable: "ኣብዚ እዋን ኣይርከብን",
     inquire: "ብዛዕባ እዚ ምርቲ ሕተቱ", call: "ደውሉልና", backToCollection: "ናብ ስብስባት ተመለሱ",
     noDescription: "መግለጺ እዚ ምርቲ ኣብ ቀረባ እዋን ክንውስኸሉ ኢና።",
