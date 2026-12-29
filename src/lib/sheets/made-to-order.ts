@@ -14,7 +14,6 @@ export type FurnitureDesign = {
   code: string;
   categoryFilter?: FurnitureDesignCategory;
   name: Record<Locale, string>;
-  description: Record<Locale, string>;
   imageUrl?: string;
   gallery: string[];
   order: number;
@@ -177,7 +176,6 @@ export function normalizeMadeToOrderRow(
     code: id,
     categoryFilter: categoryFilter(`${slug} ${name.en}`, categories),
     name,
-    description: localized(row, "description"),
     imageUrl,
     gallery,
     order: normalizeOrder(row.sort_order),
@@ -201,7 +199,6 @@ const loadMadeToOrderRows = unstable_cache(
       SELECT
         id, slug,
         name_en, name_am, name_ti,
-        description_en, description_am, description_ti,
         image_url, gallery_urls,
         available_for_order, active, sort_order
       FROM made_to_order_designs
@@ -210,7 +207,7 @@ const loadMadeToOrderRows = unstable_cache(
     `);
     return rows.map((row) => ({ ...row }));
   },
-  ["aleyna-mysql-made-to-order-v3"],
+  ["aleyna-mysql-made-to-order-v4"],
   { revalidate: 60, tags: ["aleyna-made-to-order", "aleyna-catalogue"] },
 );
 
