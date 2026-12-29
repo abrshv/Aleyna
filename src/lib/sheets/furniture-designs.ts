@@ -50,14 +50,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
   if (!id || !slug || !isSafeSlug(slug) || !name.en) return null;
 
   const imageUrl = normalizeImageUrl(row.image_url);
-  const dimensions = localized(row, "dimensions");
-  const legacyDimensions = cleanText(row.dimensions);
-  if (!dimensions.en && !dimensions.am && !dimensions.ti && legacyDimensions) {
-    dimensions.en = legacyDimensions;
-    dimensions.am = legacyDimensions;
-    dimensions.ti = legacyDimensions;
-  }
-
   return {
     id,
     slug,
@@ -67,9 +59,6 @@ export function normalizeFurnitureDesignRow(value: unknown): FurnitureDesign | n
     description: localized(row, "description"),
     imageUrl,
     gallery: normalizeGallery(row.gallery_urls),
-    material: localized(row, "material"),
-    color: localized(row, "color"),
-    dimensions,
     leadTime: localized(row, "lead_time"),
     order: normalizeOrder(row.sort_order),
   };
