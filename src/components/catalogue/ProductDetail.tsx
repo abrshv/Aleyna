@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { business, telHref, whatsappHref } from "@/config/business";
 import type { Product } from "@/data/product-types";
-import { categoryScene, localizeProduct, pickProductSpecification } from "@/data/product-utils";
+import { categoryScene, localizeProduct } from "@/data/product-utils";
 import type { CatalogueCategory } from "@/lib/sheets/types";
 import { categoryLabel } from "@/lib/sheets/normalize";
 import type { Locale } from "@/i18n/config";
@@ -43,14 +43,11 @@ export function ProductDetail({
   }, name.text, absoluteDetail);
   const wa = whatsappHref(waMessage);
   const tel = telHref();
-  const material = pickProductSpecification(product, "material", locale);
-  const color = pickProductSpecification(product, "color", locale);
-  const specs = [
-    [p.material, material],
-    [p.color, color],
-    [p.dimensions, product.dimensions],
-    [p.availability, product.available === undefined ? undefined : product.available ? p.available : p.unavailable],
-  ].filter((spec): spec is [string, string] => Boolean(spec[1]));
+  const availability = product.available === undefined
+    ? undefined
+    : product.available
+      ? p.available
+      : p.unavailable;
 
   return (
     <>
@@ -66,9 +63,12 @@ export function ProductDetail({
           <h1 lang={name.lang} className="mt-2 font-display text-4xl font-medium leading-tight sm:text-5xl">{name.text}</h1>
           <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">{p.description}</h2>
           <p lang={description?.lang} className="mt-3 max-w-prose leading-relaxed text-charcoal/80">{description?.text ?? p.noDescription}</p>
-          {specs.length > 0 && (
-            <dl className="mt-8 divide-y divide-stone border-y border-stone text-sm">
-              {specs.map(([label, value]) => <div key={label} className="grid grid-cols-[8rem_1fr] gap-4 py-3"><dt className="text-charcoal/60">{label}</dt><dd>{value}</dd></div>)}
+          {availability && (
+            <dl className="mt-8 border-y border-stone text-sm">
+              <div className="grid grid-cols-[8rem_1fr] gap-4 py-3">
+                <dt className="text-charcoal/60">{p.availability}</dt>
+                <dd>{availability}</dd>
+              </div>
             </dl>
           )}
           {product.sample && <p className="mt-8 border-l-2 border-walnut pl-4 text-sm text-charcoal/70">{f.sampleNotice}</p>}
