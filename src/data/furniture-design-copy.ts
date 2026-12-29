@@ -8,6 +8,7 @@ export type FurnitureDesignCopy = {
   title: string;
   description: string;
   madeToOrder: string;
+  productionTimeToBeConfirmed: string;
   noticeTitle: string;
   noticeText: string;
   conceptLabel: string;
@@ -44,6 +45,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     title: "Custom Furniture",
     description: "Explore ALEYNA’s custom furniture designs, made to order.",
     madeToOrder: "Made to order",
+    productionTimeToBeConfirmed: "Production time to be confirmed",
     noticeTitle: "Made-to-order, not ready stock",
     noticeText: "These design previews are examples. ALEYNA confirms production feasibility and the final price before accepting an order.",
     conceptLabel: "Design concept",
@@ -70,6 +72,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     title: "በትዕዛዝ የሚሠሩ የቤት ዕቃዎች",
     description: "የአሌይናን በትዕዛዝ የሚዘጋጁ የቤት ዕቃ ዲዛይኖች ይመልከቱ።",
     madeToOrder: "በትዕዛዝ የሚዘጋጅ",
+    productionTimeToBeConfirmed: "የማምረቻ ጊዜ ከአሌይና ጋር ይረጋገጣል",
     noticeTitle: "በትዕዛዝ የሚሠራ፣ በመደብር የተዘጋጀ አይደለም",
     noticeText: "እነዚህ ዲዛይኖች ምሳሌ ለማሳየት ብቻ ናቸው። ትዕዛዝዎን ከመቀበላችን በፊት ማምረት መቻሉንና የመጨረሻውን ዋጋ ከአሌይና ጋር እናረጋግጣለን።",
     conceptLabel: "የዲዛይን ሐሳብ", viewDesign: "ዲዛይኑን ይመልከቱ", viewAll: "ሁሉንም ዲዛይኖች ይመልከቱ",
@@ -84,6 +87,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     title: "ብትእዛዝ ዝስርሑ ኣቑሑት ገዛ",
     description: "ናይ አሌይና ብትእዛዝ ዝዳለዉ ንድፊ ኣቑሑት ገዛ ተመልከቱ።",
     madeToOrder: "ብትእዛዝ ዝዳሎ",
+    productionTimeToBeConfirmed: "ግዜ ምህርቲ ምስ ኣሌይና ይረጋገጽ",
     noticeTitle: "ብትእዛዝኩም ዝስራሕ፣ ብቐጥታ ዘይርከብ።",
     noticeText: "እዞም ንድፍታት ንኣብነት ጥራይ ዝቐረቡ እዮም። ትእዛዝኩም ቅድሚ ምቕባልና፡ እቲ ንድፊ ክስራሕ እንተኽኢሉን ናይ መወዳእታ ዋጋኡን ምስ ኣሌይና ነረጋግጽ።",
     conceptLabel: "ናይ ንድፊ ሓሳብ", viewDesign: "ንድፊ ርአዩ", viewAll: "ኩሎም ንድፍታት ርአዩ",
