@@ -19,8 +19,6 @@ export type FurnitureDesignCopy = {
   designCode: string;
   requestTitle: string;
   requestText: string;
-  specificationsTitle: string;
-  specificationsText: string;
   form: {
     name: string;
     phone: string;
@@ -57,8 +55,6 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     designCode: "Design reference",
     requestTitle: "Request this design",
     requestText: "Send ALEYNA your preferred details. The team can review your request and confirm whether the design can be made to your requirements.",
-    specificationsTitle: "Production timing",
-    specificationsText: "The expected production time is confirmed with ALEYNA after reviewing your request.",
     form: {
       name: "Your name", phone: "Phone number", dimensions: "Preferred dimensions (optional)", dimensionsPlaceholder: "e.g. room size or preferred width",
       finish: "Preferred colour or finish (optional)", notes: "Additional details", submit: "Request this design",
@@ -80,7 +76,6 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     filters: { all: "ሁሉም", living: "ሳሎን", sofas: "ሶፋዎች", bedroom: "መኝታ ቤት", dining: "የመመገቢያ ክፍል", storage: "ማከማቻ እና መደርደሪያ" },
     backToDesigns: "ወደ የቤት ዕቃ ዲዛይኖች ተመለስ", relatedTitle: "ተዛማጅ ዲዛይኖች", designCode: "የዲዛይን መለያ",
     requestTitle: "ይህን ዲዛይን ይጠይቁ", requestText: "የሚፈልጉትን ዝርዝር ለአሌይና ይላኩ። ቡድኑ ጥያቄዎን በመገምገም ዲዛይኑ እንደፍላጎትዎ ሊዘጋጅ እንደሚችል ያረጋግጣል።",
-    specificationsTitle: "የማምረቻ ጊዜ", specificationsText: "የማምረቻው ጊዜ ጥያቄዎን ከገመገምን በኋላ ከአሌይና ጋር ይረጋገጣል።",
     form: { name: "ሙሉ ስም", phone: "ስልክ ቁጥር", dimensions: "የሚፈልጉት መጠን (አማራጭ)", dimensionsPlaceholder: "ለምሳሌ፦ የክፍሉ መጠን ወይም የሚፈልጉት ስፋት", finish: "የሚፈልጉት ቀለም/ጨርቅ (አማራጭ)", notes: "ተጨማሪ ዝርዝር", submit: "ይህን ዲዛይን ይጠይቁ", required: "እባክዎ ስም፣ ስልክ ቁጥርና አጭር መልዕክት ያስገቡ።", unconfigured: "የአሌይና WhatsApp ግንኙነት ገና አልተዋቀረም። እባክዎ በግንኙነት ገጹ ቡድኑን ያግኙ።", contactLink: "የግንኙነት ገጽን ይክፈቱ", opening: "WhatsApp በመክፈት ላይ…", intro: "የቤት ዕቃ በትዕዛዝ ማሠራት ጥያቄ", design: "የተመረጠ ዲዛይን", code: "የዲዛይን መለያ" },
   },
   ti: {
@@ -95,7 +90,6 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     filters: { all: "ኩሎም", living: "መንበሪ ክፍሊ", sofas: "ሶፋታት", bedroom: "መደቀሲ ክፍሊ", dining: "መመገቢ ክፍሊ", storage: "መዕቆሪን መደርደሪታትን" },
     backToDesigns: "ናብ ንድፊ ኣቑሑት ገዛ ተመለሱ", relatedTitle: "ተዛማዲ ንድፍታት", designCode: "መለለዪ ንድፊ",
     requestTitle: "ነዚ ንድፊ ሕተቱ", requestText: "ዝመረጽኩሞ ዝርዝር ን  ስደዱ። ጉጅለ ሕቶኹም ገምጊሙ እቲ ንድፊ ከም ድሌትኩም ክስራሕ እንተኽኢሉ የረጋግጽ።",
-    specificationsTitle: "ግዜ ምህርቲ", specificationsText: "እቲ ዝጽበ ግዜ ምህርቲ፡ ሕቶኹም ምስ ገምገምና ምስ ኣሌይና ይረጋገጽ።",
     form: { name: "ሽምኩም", phone: "ቁጽሪ ስልኪ", dimensions: "ዝመረጽኩሞ መጠን (ኣማራጺ)", dimensionsPlaceholder: "ንኣብነት፦ ዓቐን ክፍሊ ወይ ዝመረጽኩሞ ስፍሓት", finish: "ዝመረጽኩሞ ሕብሪ/ኣጨራርሓ (ኣማራጺ)", notes: "ተወሳኺ ዝርዝር", submit: "ነዚ ንድፊ ሕተቱ", required: "በጃኹም ሽም፣ ቁጽሪ ስልኪን ሓጺር መልእኽትን ኣእትዉ።", unconfigured: "ናይ አሌይና WhatsApp ርክብ ገና ኣይተዋቕረን። በጃኹም ብገጽ ርክብ ምስ ጉጅለ ተራኸቡ።", contactLink: "ገጽ ርክብ ክፈቱ", opening: "WhatsApp ይኽፈት ኣሎ…", intro: "ብትእዛዝ ኣቑሑት ገዛ ሕቶ", design: "ዝተመርጸ ንድፊ", code: "መለለዪ ንድፊ" },
   },
 };
