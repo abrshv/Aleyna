@@ -76,7 +76,7 @@ export const am: DeepPartial<Dictionary> = {
   },
   product: {
     category: "ምድብ", description: "መግለጫ", details: "ዝርዝር",
-    material: "ቁሳቁስ", color: "ቀለም", dimensions: "መጠን", availability: "ተገኝነት",
+    availability: "ተገኝነት",
     available: "ይገኛል", unavailable: "አሁን አይገኝም",
     inquire: "ስለዚህ ምርት ይጠይቁ", call: "ይደውሉልን", backToCollection: "ወደ ስብስቦች ተመለስ",
     noDescription: "የዚህ ምርት መግለጫ በቅርቡ ይታከላል።",
