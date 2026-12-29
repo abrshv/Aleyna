@@ -41,16 +41,3 @@ export function localizeProduct(product: Product, locale: Locale) {
   };
 }
 
-export function pickProductSpecification(
-  product: Product,
-  field: "material" | "color",
-  locale: Locale,
-): string | undefined {
-  const order: Locale[] = [locale, "en", ...(["am", "ti"] as Locale[]).filter((language) => language !== locale)];
-  for (const language of order) {
-    const value = product[`${field}_${language}` as keyof Product];
-    if (typeof value === "string" && value.trim()) return value.trim();
-  }
-  const legacy = product[field];
-  return typeof legacy === "string" && legacy.trim() ? legacy.trim() : undefined;
-}
