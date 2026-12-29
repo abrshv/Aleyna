@@ -9,6 +9,7 @@ export type FurnitureDesignCopy = {
   description: string;
   madeToOrder: string;
   productionTimeToBeConfirmed: string;
+  customizationText: string;
   noticeTitle: string;
   noticeText: string;
   conceptLabel: string;
@@ -46,6 +47,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     description: "Explore ALEYNA’s custom furniture designs, made to order.",
     madeToOrder: "Made to order",
     productionTimeToBeConfirmed: "Production time to be confirmed",
+    customizationText: "From the colour and material to the dimensions and finishing details, you can discuss your preferences with ALEYNA. Our team will review your requirements and confirm the final specifications before accepting your order.",
     noticeTitle: "Made-to-order, not ready stock",
     noticeText: "These design previews are examples. ALEYNA confirms production feasibility and the final price before accepting an order.",
     conceptLabel: "Design concept",
@@ -73,6 +75,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     description: "የአሌይናን በትዕዛዝ የሚዘጋጁ የቤት ዕቃ ዲዛይኖች ይመልከቱ።",
     madeToOrder: "በትዕዛዝ የሚዘጋጅ",
     productionTimeToBeConfirmed: "የማምረቻ ጊዜ ከአሌይና ጋር ይረጋገጣል",
+    customizationText: "ከቁሳቁስ አይነትና ቀለም እስከ መጠንና የመጨረሻ አጨራረስ ድረስ፣ የሚፈልጉትን ዝርዝር ከአሌይና ጋር መወያየት ይችላሉ። ቡድናችን ፍላጎትዎን ገምግሞ ትዕዛዝዎን ከመቀበሉ በፊት የመጨረሻዎቹን ዝርዝሮች ያረጋግጣል።",
     noticeTitle: "በትዕዛዝ የሚሠራ፣ በመደብር የተዘጋጀ አይደለም",
     noticeText: "እነዚህ ዲዛይኖች ምሳሌ ለማሳየት ብቻ ናቸው። ትዕዛዝዎን ከመቀበላችን በፊት ማምረት መቻሉንና የመጨረሻውን ዋጋ ከአሌይና ጋር እናረጋግጣለን።",
     conceptLabel: "የዲዛይን ሐሳብ", viewDesign: "ዲዛይኑን ይመልከቱ", viewAll: "ሁሉንም ዲዛይኖች ይመልከቱ",
@@ -88,6 +91,7 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     description: "ናይ አሌይና ብትእዛዝ ዝዳለዉ ንድፊ ኣቑሑት ገዛ ተመልከቱ።",
     madeToOrder: "ብትእዛዝ ዝዳሎ",
     productionTimeToBeConfirmed: "ግዜ ምህርቲ ምስ ኣሌይና ይረጋገጽ",
+    customizationText: "ካብ ዓይነት ንብረትን ሕብርን ክሳብ መጠንን ናይ መወዳእታ ኣጨራርሓን፡ ዝመረጽኩሞ ዝርዝር ምስ ኣሌይና ክትዘራረቡሉ ትኽእሉ። ጉጅለና ድሌትኩም ገምጊሙ፡ ትእዛዝኩም ቅድሚ ምቕባሉ ናይ መወዳእታ ዝርዝራት ከረጋግጽ እዩ።",
     noticeTitle: "ብትእዛዝኩም ዝስራሕ፣ ብቐጥታ ዘይርከብ።",
     noticeText: "እዞም ንድፍታት ንኣብነት ጥራይ ዝቐረቡ እዮም። ትእዛዝኩም ቅድሚ ምቕባልና፡ እቲ ንድፊ ክስራሕ እንተኽኢሉን ናይ መወዳእታ ዋጋኡን ምስ ኣሌይና ነረጋግጽ።",
     conceptLabel: "ናይ ንድፊ ሓሳብ", viewDesign: "ንድፊ ርአዩ", viewAll: "ኩሎም ንድፍታት ርአዩ",
