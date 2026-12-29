@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     path: `/furniture-designs/${slug}`,
     title: design.name[locale],
-    description: design.description[locale],
+    description: furnitureDesignCopy[locale].description,
   });
 }
 
