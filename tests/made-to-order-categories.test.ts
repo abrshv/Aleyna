@@ -40,24 +40,16 @@ const designRow = {
   name_am: "ዘመናዊ መቐመጢ ቲቪ",
   name_ti: "ዘመናዊ መቐመጢ ቲቪ",
   description_en: "A clean-lined unit for a contemporary home.",
-  lead_time_en: "3-4 weeks",
-  lead_time_am: "3-4 ሳምንታት",
-  lead_time_ti: "3-4 ሰሙናት",
   available_for_order: "TRUE",
   active: "TRUE",
   sort_order: "1",
 };
 
-describe("Made-to-order designs without retired specification columns", () => {
-  it("normalizes design details and lead time without specification columns", () => {
+describe("Made-to-order designs without retired specification or lead-time columns", () => {
+  it("normalizes design details without specification or lead-time columns", () => {
     const design = normalizeMadeToOrderRow(designRow, categories);
 
     expect(design?.name.en).toBe("Modern TV Unit");
-    expect(design?.leadTime).toEqual({
-      en: "3-4 weeks",
-      am: "3-4 ሳምንታት",
-      ti: "3-4 ሰሙናት",
-    });
   });
 
   it("derives the catalogue filter from the design name and slug", () => {
