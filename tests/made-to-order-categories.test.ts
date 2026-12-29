@@ -39,7 +39,6 @@ const designRow = {
   name_en: "Modern TV Unit",
   name_am: "ዘመናዊ መቐመጢ ቲቪ",
   name_ti: "ዘመናዊ መቐመጢ ቲቪ",
-  description_en: "A clean-lined unit for a contemporary home.",
   available_for_order: "TRUE",
   active: "TRUE",
   sort_order: "1",
