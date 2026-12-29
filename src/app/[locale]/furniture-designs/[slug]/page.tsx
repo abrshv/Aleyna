@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock3 } from "lucide-react";
+import { ArrowLeft, Clock } from "lucide-react";
 import { isLocale, type Locale } from "@/i18n/config";
 import { buildMetadata } from "@/i18n/metadata";
 import { getMadeToOrderDesignBySlug, getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
@@ -78,7 +78,7 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">{design.description[locale]}</p>
             <div className="mt-8 border-t border-charcoal/15 pt-6">
               <div className="flex items-center gap-3">
-                <Clock3 className="h-5 w-5 text-brand" aria-hidden="true" />
+                <Clock className="h-5 w-5 text-brand" aria-hidden="true" />
                 <h2 className="font-display text-xl text-charcoal">{copy.specificationsTitle}</h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{copy.specificationsText}</p>
