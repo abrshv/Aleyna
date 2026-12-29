@@ -73,8 +73,6 @@ export function normalizeProductRow(value: unknown): Product | null {
   const name = cleanText(row.name_en);
   if (!id || !isSafeSlug(slug) || !key || !name) return null;
 
-  const materialEn = cleanText(row.material_en);
-  const colorEn = cleanText(row.color_en);
   return {
     id,
     slug,
@@ -87,15 +85,6 @@ export function normalizeProductRow(value: unknown): Product | null {
     description_ti: cleanText(row.description_ti),
     mainImage: normalizeImageUrl(row.image_url),
     gallery: normalizeGallery(row.gallery_urls),
-    material: materialEn,
-    material_en: materialEn,
-    material_am: cleanText(row.material_am),
-    material_ti: cleanText(row.material_ti),
-    color: colorEn,
-    color_en: colorEn,
-    color_am: cleanText(row.color_am),
-    color_ti: cleanText(row.color_ti),
-    dimensions: cleanText(row.dimensions),
     featured: normalizeBoolean(row.featured) ?? false,
     available: normalizeBoolean(row.available),
     order: normalizeOrder(row.sort_order),
