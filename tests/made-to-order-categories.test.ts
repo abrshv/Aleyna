@@ -40,15 +40,6 @@ const designRow = {
   name_am: "ዘመናዊ መቐመጢ ቲቪ",
   name_ti: "ዘመናዊ መቐመጢ ቲቪ",
   description_en: "A clean-lined unit for a contemporary home.",
-  material_en: "Engineered wood",
-  material_am: "የተቀናበረ እንጨት",
-  material_ti: "ዝተዳለወ ዕንጨይቲ",
-  color_en: "Walnut",
-  color_am: "ዋልነት",
-  color_ti: "ዋልነት",
-  dimensions_en: "180 x 45 x 50 cm",
-  dimensions_am: "180 × 45 × 50 ሴ.ሜ.",
-  dimensions_ti: "180 × 45 × 50 ሴ.ሜ.",
   lead_time_en: "3-4 weeks",
   lead_time_am: "3-4 ሳምንታት",
   lead_time_ti: "3-4 ሰሙናት",
@@ -57,18 +48,11 @@ const designRow = {
   sort_order: "1",
 };
 
-describe("Made-to-order designs with the revised worksheet columns", () => {
-  it("normalizes rows without category or customization columns", () => {
+describe("Made-to-order designs without retired specification columns", () => {
+  it("normalizes design details and lead time without specification columns", () => {
     const design = normalizeMadeToOrderRow(designRow, categories);
 
     expect(design?.name.en).toBe("Modern TV Unit");
-    expect(design?.material.en).toBe("Engineered wood");
-    expect(design?.color.en).toBe("Walnut");
-    expect(design?.dimensions).toEqual({
-      en: "180 x 45 x 50 cm",
-      am: "180 × 45 × 50 ሴ.ሜ.",
-      ti: "180 × 45 × 50 ሴ.ሜ.",
-    });
     expect(design?.leadTime).toEqual({
       en: "3-4 weeks",
       am: "3-4 ሳምንታት",
