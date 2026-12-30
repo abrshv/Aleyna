@@ -9,7 +9,7 @@ import { absoluteProductUrl, buildProductInquiryMessage } from "@/lib/product-in
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SitePhoto } from "@/components/ui/SitePhoto";
 
-export function ProductCard({ product, locale, dict, categoryName }: { product: Product; locale: Locale; dict: Dictionary; categoryName?: string }) {
+export function ProductCard({ product, locale, dict, categoryName, imageAspect = "portrait" }: { product: Product; locale: Locale; dict: Dictionary; categoryName?: string; imageAspect?: "portrait" | "landscape" }) {
   const { featured: f, categories } = dict;
   const labels = phase5Labels[locale].product;
   const name = localizeProduct(product, locale).name;
@@ -27,7 +27,7 @@ export function ProductCard({ product, locale, dict, categoryName }: { product: 
   return (
     <article className="group flex h-full flex-col bg-white ring-1 ring-stone transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(41,39,36,0.35)]">
       <Link href={detail} tabIndex={-1} aria-hidden="true" className="relative block">
-        <SitePhoto slot={`product-${product.id}`} src={product.mainImage} alt={name.text} scene={categoryScene(product.category)} sizes="(min-width:1024px) 300px, 50vw" className="aspect-[4/5]" />
+        <SitePhoto slot={`product-${product.id}`} src={product.mainImage} alt={name.text} scene={categoryScene(product.category)} sizes="(min-width:1024px) 300px, 50vw" className={imageAspect === "landscape" ? "aspect-[4/3]" : "aspect-[4/5]"} />
         {product.sample && <span className="absolute left-3 top-3 bg-walnut px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white">{f.sampleTag}</span>}
       </Link>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
