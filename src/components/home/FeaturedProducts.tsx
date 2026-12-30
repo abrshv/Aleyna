@@ -27,7 +27,7 @@ export async function FeaturedProducts({ locale, dict }: { locale: Locale; dict:
             return (
               <li key={product.id}>
                 <Reveal delay={index * 70} className="h-full">
-                  <ProductCard product={product} locale={locale} dict={dict} categoryName={category ? categoryLabel(category, locale, dict.categories[product.category]) : undefined} />
+                  <ProductCard product={product} locale={locale} dict={dict} categoryName={category ? categoryLabel(category, locale, dict.categories[product.category]) : undefined} imageAspect="landscape" />
                 </Reveal>
               </li>
             );
