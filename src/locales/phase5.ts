@@ -39,19 +39,19 @@ export const phase5Labels: Record<Locale, {
   am: {
     catalogue: {
       sortLabel: "ምርቶችን ደርድር",
-      sortRecommended: "የተመከረ",
-      sortFeatured: "ተለይተው የቀረቡ",
+      sortRecommended: "የሚመከሩ",
+      sortFeatured: "ተመርጠው የቀረቡ",
       sortNameAsc: "ስም፦ ከ A እስከ Z",
       sortNameDesc: "ስም፦ ከ Z እስከ A",
-      sortCustomOrder: "በተበጀ ቅደም ተከተል",
+      sortCustomOrder: "በተወሰነ ቅደም ተከተል",
     },
     product: {
       inquiryProduct: "ምርት",
       inquiryUrl: "የምርቱ ድረ-ገጽ",
-      inquiryRequest: "ስለዚህ ምርት ተጨማሪ መረጃ፣ መገኘቱን እና ዝርዝሩን ማወቅ እፈልጋለሁ።",
-      relatedTitle: "እነዚህንም ሊወዱ ይችላሉ",
+      inquiryRequest: "ስለዚህ ዕቃ የበለጠ መረጃ፣ መገኘቱንና ዝርዝሮቹን ማወቅ እፈልጋለሁ።",
+      relatedTitle: "እነዚህንም ሊወዷቸው ይችላሉ",
     },
-    contact: { openMaps: "በGoogle Maps ላይ አካባቢውን ይክፈቱ" },
+    contact: { openMaps: "በGoogle Maps አቅጣጫ ይመልከቱ" },
     form: {
       preferredLanguage: "መልስ የሚፈልጉበት ቋንቋ",
     },
@@ -59,19 +59,19 @@ export const phase5Labels: Record<Locale, {
   ti: {
     catalogue: {
       sortLabel: "ምርታት ደርድሩ",
-      sortRecommended: "ዝተመከረ",
+      sortRecommended: "ዝተመርጹ",
       sortFeatured: "ፍሉይ ተመሪጾም ዝቐረቡ",
       sortNameAsc: "ስም፦ ካብ A ክሳብ Z",
       sortNameDesc: "ስም፦ ካብ Z ክሳብ A",
-      sortCustomOrder: "ብተመደበ ቅደም ተኸተል",
+      sortCustomOrder: "ብዝተወሰነ ቅደም ተኸተል",
     },
     product: {
       inquiryProduct: "ምርቲ",
       inquiryUrl: "ገጽ እቲ ምርቲ",
-      inquiryRequest: "ብዛዕባ እዚ ምርቲ፣ ተረኺቡ እንተሎን ዝርዝሩን ተወሳኺ ሓበሬታ ክፈልጥ ደሊ ኣለኹ።",
-      relatedTitle: "እዚኦም'ውን ክትፈትዉ ትኽእሉ ኢኹም",
+      inquiryRequest: "ብዛዕባ እዚ ምርቲ፡ ምህላዉን ዝርዝር ሓበሬታኡን ክፈልጥ ደሊ ኣለኹ።",
+      relatedTitle: "እዞም ምርታት እውን ክትፈትዉዎም ትኽእሉ ኢኹም",
     },
-    contact: { openMaps: "ኣብ Google Maps እቲ ቦታ ክፈቱ" },
+    contact: { openMaps: "ኣብ Google Maps ኣንፈት ርኣዩ" },
     form: {
       preferredLanguage: "መልሲ ክትረኽቡሉ እትደልዩ ቋንቋ",
     },
