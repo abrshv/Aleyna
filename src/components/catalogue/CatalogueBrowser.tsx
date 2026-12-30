@@ -81,7 +81,7 @@ export function CatalogueBrowser({ products, categories }: { products: Product[]
         <ul className="mt-6 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
           {results.map((product) => {
             const category = categories.find((item) => item.key === product.category);
-            return <li key={product.id}><ProductCard product={product} locale={locale} dict={dict} categoryName={category ? categoryLabel(category, locale, dict.categories[product.category]) : undefined} /></li>;
+            return <li key={product.id}><ProductCard product={product} locale={locale} dict={dict} categoryName={category ? categoryLabel(category, locale, dict.categories[product.category]) : undefined} imageAspect="landscape" /></li>;
           })}
         </ul>
       ) : (
