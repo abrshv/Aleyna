@@ -32,7 +32,7 @@ export function ProductCard({ product, locale, dict, categoryName, imageAspect =
       </Link>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-walnut">{categoryName ?? categories[product.category]}</p>
-        <h3 lang={name.lang} className="mt-1.5 font-display text-lg leading-snug text-charcoal sm:text-xl">{name.text}</h3>
+        <h3 lang={name.lang} className="mt-1.5 font-display text-base leading-snug text-charcoal sm:text-lg">{name.text}</h3>
         <div className="mt-auto flex flex-col items-stretch gap-2 pt-5">
           <ButtonLink href={detail} variant="outline" className={btn}>{f.viewDetails}</ButtonLink>
           {wa ? <ButtonLink href={wa} external className={btn}>{f.inquire}</ButtonLink> : <ButtonLink href={`/${locale}/contact`} className={btn}>{f.inquire}</ButtonLink>}
