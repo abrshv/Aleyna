@@ -19,13 +19,13 @@ export async function Collections({ locale, dict }: { locale: Locale; dict: Dict
           {c.viewAll}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </Reveal>
-      <ul className={`mt-8 grid gap-x-4 gap-y-8 sm:gap-x-6 ${singleCategory ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"}`}>
+      <ul className={`mt-8 grid grid-cols-2 gap-3 sm:gap-6 ${singleCategory ? "grid-cols-1" : "lg:grid-cols-4"}`}>
         {catalogueCategories.map((category, index) => (
           <li key={category.key} className={singleCategory ? "w-full max-w-sm" : undefined}>
             <Reveal delay={(index % 4) * 70}>
               <Link href={`/${locale}/collections/${category.slug}`} className="group block">
                 <div className="rounded-card">
-                  <SitePhoto slot={`category-${category.key}`} src={category.imageUrl} alt={categoryLabel(category, locale, names[category.key])} scene={category.scene} sizes="(min-width:1024px) 300px, 50vw" className="aspect-[4/5]" />
+                  <SitePhoto slot={`category-${category.key}`} src={category.imageUrl} alt={categoryLabel(category, locale, names[category.key])} scene={category.scene} sizes="(min-width:1024px) 300px, 50vw" className="aspect-[4/3]" />
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-2 border-b border-stone pb-3 transition-colors duration-300 group-hover:border-brand">
                   <h3 className="font-display text-lg text-charcoal sm:text-xl">{categoryLabel(category, locale, names[category.key])}</h3>
