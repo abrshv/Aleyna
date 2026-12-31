@@ -41,7 +41,7 @@ function SocialIcon({ name }: { name: (typeof socials)[number]["icon"] }) {
 }
 
 export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const { footer, nav, categories: categoryNames } = dict;
+  const { footer, nav, categories: categoryNames, brand } = dict;
   const furnitureDesignsLabel = ({
     en: "Furniture Designs",
     am: "የቤት ዕቃ ዲዛይኖች",
@@ -128,7 +128,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
         </div>
       </div>
       <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-white/60">
-        © {new Date().getFullYear()} {business.name}. {footer.rights}
+        © {new Date().getFullYear()} {locale === "en" ? business.name : brand.name}. {footer.rights}
       </div>
     </footer>
   );
