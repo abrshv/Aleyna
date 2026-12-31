@@ -258,3 +258,20 @@ main section button:hover svg {
     transition: none !important;
   }
 }
+
+/* Mobile typography scale: keep phone layouts readable without oversized headings. */
+@media (max-width: 639px) {
+  .text-xs { font-size: 0.6875rem; }
+  .text-sm { font-size: 0.8125rem; }
+  .text-base { font-size: 0.875rem; }
+  .text-lg { font-size: 0.9375rem; }
+  .text-xl { font-size: 1.0625rem; }
+  .text-2xl { font-size: 1.25rem; }
+  .text-3xl { font-size: 1.5rem; }
+  .text-4xl { font-size: 1.75rem; }
+  .text-5xl { font-size: 2rem; }
+
+  .hero-title-gradient-block > [data-hero-title-line]:last-child > span {
+    font-size: clamp(2rem, 11vw, 3.4rem);
+  }
+}
