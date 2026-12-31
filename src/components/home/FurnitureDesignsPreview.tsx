@@ -26,7 +26,7 @@ export async function FurnitureDesignsPreview({ locale }: { locale: Locale }) {
             {copy.viewAll} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3">
           {designs.map((design) => (
             <DesignCard key={design.slug} design={design} locale={locale} copy={copy} />
           ))}
