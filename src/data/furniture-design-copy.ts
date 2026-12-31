@@ -15,6 +15,11 @@ export type FurnitureDesignCopy = {
   conceptLabel: string;
   viewDesign: string;
   viewAll: string;
+  resultCount: string;
+  resultOne: string;
+  emptyTitle: string;
+  emptySearch: string;
+  emptyCatalogue: string;
   filters: Record<DesignFilter, string>;
   backToDesigns: string;
   relatedTitle: string;
@@ -53,6 +58,11 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     conceptLabel: "Design concept",
     viewDesign: "Explore design",
     viewAll: "Explore all designs",
+    resultCount: "{count} designs",
+    resultOne: "1 design",
+    emptyTitle: "No designs found",
+    emptySearch: "No designs match your search or selected category.",
+    emptyCatalogue: "No made-to-order designs are available yet. Please check back soon.",
     filters: { all: "All designs", living: "Living room", sofas: "Sofas", bedroom: "Bedroom", dining: "Dining", storage: "Storage & Shelving" },
     backToDesigns: "Back to furniture designs",
     relatedTitle: "Related designs",
@@ -79,6 +89,9 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     noticeTitle: "በትዕዛዝ የሚዘጋጅ፣ በዝግጁ ክምችት የማይገኝ",
     noticeText: "እነዚህ ዲዛይኖች ምሳሌ ለማሳየት ብቻ ናቸው። ትዕዛዝዎን ከመቀበላችን በፊት ማምረት መቻሉንና የመጨረሻውን ዋጋ ከአሌይና ጋር እናረጋግጣለን።",
     conceptLabel: "የዲዛይን ሐሳብ", viewDesign: "ዲዛይኑን ይመልከቱ", viewAll: "ሁሉንም ዲዛይኖች ይመልከቱ",
+    resultCount: "{count} ዲዛይኖች", resultOne: "1 ዲዛይን", emptyTitle: "ምንም ዲዛይኖች አልተገኙም",
+    emptySearch: "ከፍለጋዎ ወይም ከተመረጠው ዓይነት ጋር የሚስማሙ ዲዛይኖች የሉም።",
+    emptyCatalogue: "እስካሁን በትዕዛዝ የሚዘጋጁ ዲዛይኖች የሉም። እባክዎ ቆይተው ይመልከቱ።",
     filters: { all: "ሁሉም", living: "ሳሎን", sofas: "ሶፋዎች", bedroom: "መኝታ ቤት", dining: "የመመገቢያ ክፍል", storage: "ማከማቻ እና መደርደሪያ" },
     backToDesigns: "ወደ የቤት ዕቃ ዲዛይኖች ተመለስ", relatedTitle: "ተዛማጅ ዲዛይኖች", designCode: "የዲዛይን መለያ",
     requestTitle: "ይህን ዲዛይን ይጠይቁ", requestText: "የሚፈልጉትን ዝርዝር ለአሌይና ይላኩ። ቡድኑ ጥያቄዎን በመገምገም ዲዛይኑ እንደፍላጎትዎ ሊዘጋጅ እንደሚችል ያረጋግጣል።",
@@ -95,6 +108,9 @@ export const furnitureDesignCopy: Record<Locale, FurnitureDesignCopy> = {
     noticeTitle: "ብትእዛዝ ዝስራሕ፣ ኣብ ክምችት ዘይርከብ",
     noticeText: "እዞም ንድፍታት ንኣብነት ጥራይ ዝቐረቡ እዮም። ትእዛዝኩም ቅድሚ ምቕባልና፡ እቲ ንድፊ ክስራሕ እንተኽኢሉን ናይ መወዳእታ ዋጋኡን ምስ ኣሌይና ነረጋግጽ።",
     conceptLabel: "ናይ ንድፊ ሓሳብ", viewDesign: "ንድፊ ርአዩ", viewAll: "ኩሎም ንድፍታት ርአዩ",
+    resultCount: "{count} ንድፍታት", resultOne: "1 ንድፊ", emptyTitle: "ምንም ንድፊ ኣይተረኽበን",
+    emptySearch: "ምስ ድልየትኩም ወይ ዝመረጽኩሞ ዓይነት ዝሰማማዕ ንድፊ የለን።",
+    emptyCatalogue: "ክሳብ ሕጂ ብትእዛዝ ዝዳለዉ ንድፍታት የለዉን። በጃኹም ድሒርኩም ዳግማይ ርኣዩ።",
     filters: { all: "ኩሎም", living: "መንበሪ ክፍሊ", sofas: "ሶፋታት", bedroom: "መደቀሲ ክፍሊ", dining: "መመገቢ ክፍሊ", storage: "መዕቆሪን መደርደሪታትን" },
     backToDesigns: "ናብ ንድፊ ኣቑሑት ገዛ ተመለሱ", relatedTitle: "ተዛማዲ ንድፍታት", designCode: "መለለዪ ንድፊ",
     requestTitle: "ነዚ ንድፊ ሕተቱ", requestText: "ዝመረጽኩሞ ዝርዝር ንኣሌይና ስደዱ። ጉጅለና ሕቶኹም ገምጊሙ፡ እቲ ንድፊ ከም ድሌትኩም ክዳሎ እንተኽኢሉ ከረጋግጽ እዩ።",
