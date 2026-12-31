@@ -9,7 +9,7 @@ type LogoProps = {
 
 const localizedTagline: Record<Locale, string> = {
   en: "Turkish Furniture",
-  am: "የቱርክ የቤት ዕቃ",
+  am: "የቱርክ የቤት ዕቃዎች",
   ti: "ናይ ቱርኪ ኣቕሑ ገዛ",
 };
 
