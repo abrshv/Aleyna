@@ -60,7 +60,7 @@ export function ProductDetail({
         <div className="flex flex-col">
           <Link href={`/${locale}/collections`} className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/70 underline-offset-4 hover:text-brand hover:underline">← {p.backToCollection}</Link>
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-walnut">{categoryName}</p>
-          <h1 lang={name.lang} className="mt-2 font-display text-4xl font-medium leading-tight sm:text-5xl">{name.text}</h1>
+          <h1 lang={name.lang} className="mt-2 max-w-[28ch] font-sans text-[1.35rem] font-semibold leading-[1.55] tracking-normal text-charcoal sm:text-2xl sm:leading-[1.5] lg:text-[1.75rem]">{name.text}</h1>
           <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">{p.description}</h2>
           <p lang={description?.lang} className="mt-3 max-w-prose leading-relaxed text-charcoal/80">{description?.text ?? p.noDescription}</p>
           {availability && (
