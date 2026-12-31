@@ -3,10 +3,10 @@ import type { Dictionary } from "./en";
 /** DRAFT Tigrinya translation: needs review by a native speaker before launch. */
 export const ti: Dictionary = {
   meta: {
-    title: "ኣለይና ቱርካዊ ኣቑሑት ገዛ | ዘመናዊ ኣቑሑት ገዛ ኣብ መቐለ፣ ትግራይ",
-    description: "ኣለይና ቱርካዊ ኣቑሑት ገዛ ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ንዝርከቡ ገዛውቲ ብጥንቃቐ ዝተመርጹ ጽሩይ ኣቑሑት ገዛ የቕርብ።",
+    title: "ኣሌና ናይ ቱርኪ ኣቕሑ ገዛ | ዘመናዊ ኣቑሑት ገዛ ኣብ መቐለ፣ ትግራይ",
+    description: "ኣሌና ናይ ቱርኪ ኣቕሑ ገዛ ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ንዝርከቡ ገዛውቲ ብጥንቃቐ ዝተመርጹ ጽሩይ ኣቑሑት ገዛ የቕርብ።",
   },
-  brand: { name: "ALEYNA", tagline: "ቱርካዊ ኣቑሑት ገዛ" },
+  brand: { name: "ኣሌና", tagline: "ናይ ቱርኪ ኣቕሑ ገዛ" },
   nav: {
     home: "መእተዊ", collections: "ክምችታት", about: "ብዛዕባና", custom: "ብትዕዛዝ ዝስራሕ", contact: "ርኸቡና",
     search: "ምርታት ድለዩ", openMenu: "ምናሌ ክፈት", closeMenu: "ምናሌ ዕጸው", mainNav: "ቀንዲ ምናሌ",
@@ -37,11 +37,11 @@ export const ti: Dictionary = {
     sampleNotice: "ከም ቅድመ ዕይታ ዲዛይን ዝቐረቡ ግዚያዊ ናሙና ምርታት እዮም። ሓቀኛ ካታሎግ ይትክኦም።",
     sampleTag: "ናሙና",
     viewDetails: "ዝርዝር ርአዩ", inquire: "ብዛዕባ እዚ ምርቲ ሕተቱ",
-    inquiryText: "ሰላም ኣለይና፣ ብዛዕባ እዚ ምርቲ ክሓትት ደሊ ኣሎኹ፦", viewAll: "ኩሎም ምርታት ርአዩ",
+    inquiryText: "ሰላም ኣሌና፣ ብዛዕባ እዚ ምርቲ ክሓትት ደሊ ኣሎኹ፦", viewAll: "ኩሎም ምርታት ርአዩ",
   },
   about: {
-    eyebrow: "ብዛዕባ ኣለይና", title: "ንኣነባብራኹም ዝተመርጸ ኣቑሑት ገዛ",
-    body: "ኣለይና ቱርካዊ ኣቑሑት ገዛ ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ንዝርከቡ ገዛውቲ ጽብቕትን ምቹእን ኣቑሑት ገዛ የቕርብ።",
+    eyebrow: "ብዛዕባ ኣሌና", title: "ንኣነባብራኹም ዝተመርጸ ኣቑሑት ገዛ",
+    body: "ኣሌና ናይ ቱርኪ ኣቕሑ ገዛ ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ንዝርከቡ ገዛውቲ ጽብቕትን ምቹእን ኣቑሑት ገዛ የቕርብ።",
     body2: "ካብ ሳሎን ክሳብ ክፍሊ ድቃስ፣ ንዕለታዊ ሂወት ምቾትን ጽብቕ ዝበለ ገጽታን ዝህቡ ኣቑሑት ኢና ንድህብ።",
     cta: "ብዛዕባና", imageAlt: "ዝተሟላ ሳሎን ኣብነት",
   },
