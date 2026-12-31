@@ -26,7 +26,7 @@ export function DesignCard({
               alt={design.name[locale]}
               fill
               unoptimized
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw"
               className="image-motion-media object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
           ) : (
