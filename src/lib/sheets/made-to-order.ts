@@ -89,71 +89,18 @@ function normalizeOrder(value: unknown): number {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 999999;
 }
 
-/** Normalize category names, IDs and slugs into comparable labels. */
-function categoryToken(value: string): string {
-  return value
-    .normalize("NFKC")
-    .trim()
-    .toLocaleLowerCase()
-    .replace(/[_-]+/g, " ")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function categoryVariants(value: string): string[] {
-  const token = categoryToken(value);
-  if (!token) return [];
-  const variants = [token];
-  // Allow common singular/plural differences such as Sofa/Sofas and Table/Tables.
-  if (token.length > 3 && token.endsWith("s")) variants.push(token.slice(0, -1));
-  return variants;
-}
-
 /**
- * The MadeToOrderDesigns table follows the current worksheet fields and does
- * not have a category column. Preserve catalogue filters by deriving a
- * best-effort category from each design name and slug.
+ * Read the category directly from made_to_order_designs.category_id.
+ * Only categories returned by the active MySQL catalogue are filterable.
  */
-const CATEGORY_ALIASES: Partial<Record<FurnitureDesignCategory, string[]>> = {
-  living: ["living room", "lounge", "sitting room"],
-  bedroom: ["bed", "beds", "bedroom", "headboard", "platform bed"],
-  dining: ["dining", "dining room", "dining table"],
-  sofas: ["sofa", "couch", "sectional", "settee"],
-  tables: ["table", "coffee table", "side table"],
-  chairs: ["chair", "armchair", "recliner", "stool"],
-  wardrobes: ["wardrobe", "closet"],
-  storage: ["storage", "cabinet", "cupboard", "shelf", "shelving"],
-  tv: ["tv", "television", "media unit"],
-  kitchen: ["kitchen"],
-  accessories: ["accessory", "accessories", "decor", "decoration"],
-};
-
-function containsCategoryTerm(text: string, term: string): boolean {
-  const normalizedText = ` ${categoryToken(text)} `;
-  return categoryVariants(term).some((variant) => normalizedText.includes(` ${variant} `));
-}
-
 function categoryFilter(
-  designName: string,
+  value: unknown,
   categories: CatalogueCategory[],
 ): FurnitureDesignCategory | undefined {
-  const searchableName = categoryToken(designName);
-  if (!searchableName) return undefined;
+  const categoryId = cleanText(value)?.toLowerCase();
+  if (!categoryId) return undefined;
 
-  return categories.find((category) => {
-    const identifiers = [
-      category.key,
-      category.id,
-      category.slug,
-      category.name_en,
-      category.name_am,
-      category.name_ti,
-      ...(CATEGORY_ALIASES[category.key] ?? []),
-    ].filter((value): value is string => Boolean(value));
-
-    return identifiers.some((identifier) => containsCategoryTerm(searchableName, identifier));
-  })?.key;
+  return categories.find((category) => category.id === categoryId)?.key;
 }
 
 export function normalizeMadeToOrderRow(
@@ -174,7 +121,7 @@ export function normalizeMadeToOrderRow(
     id,
     slug,
     code: id,
-    categoryFilter: categoryFilter(`${slug} ${name.en}`, categories),
+    categoryFilter: categoryFilter(row.category_id, categories),
     name,
     imageUrl,
     gallery,
@@ -197,7 +144,7 @@ const loadMadeToOrderRows = unstable_cache(
     const pool = getMysqlPool();
     const [rows] = await pool.query<RowDataPacket[]>(`
       SELECT
-        id, slug,
+        id, slug, category_id,
         name_en, name_am, name_ti,
         image_url, gallery_urls,
         available_for_order, active, sort_order
@@ -207,7 +154,7 @@ const loadMadeToOrderRows = unstable_cache(
     `);
     return rows.map((row) => ({ ...row }));
   },
-  ["aleyna-mysql-made-to-order-v4"],
+  ["aleyna-mysql-made-to-order-v5"],
   { revalidate: 60, tags: ["aleyna-made-to-order", "aleyna-catalogue"] },
 );
 
