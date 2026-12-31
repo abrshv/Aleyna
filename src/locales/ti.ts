@@ -7,7 +7,7 @@ export const ti: DeepPartial<Dictionary> = {
     title: "ALEYNA Turkish Furniture | ዘመናዊ ኣቕሑ ገዛ ኣብ መቐለ፣ ትግራይ",
     description: "ALEYNA Turkish Furniture ኣብ መቐለ፣ ትግራይ፣ ኢትዮጵያ ንዝርከቡ ገዛውቲ ምቾትን ጽባቐን ዘወሃህዱ ብጥንቃቐ ዝተመርጹ ዘመናዊ ኣቕሑ ገዛ ተቕርብ።",
   },
-  brand: { name: "ALEYNA", tagline: "Turkish Furniture" },
+  brand: { name: "ALEYNA", tagline: "ናይ ቱርኪ ኣቕሑ ገዛ" },
   nav: {
     home: "መበገሲ", collections: "ስብስባት", about: "ብዛዕባና", custom: "ብትእዛዝ ዝዳለዉ", contact: "ርኸቡና",
     search: "ምርታት ድለዩ", openMenu: "ምናሌ ክፈቱ", closeMenu: "ምናሌ ዕጸዉ", mainNav: "ቀንዲ ምናሌ",
