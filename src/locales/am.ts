@@ -7,7 +7,7 @@ export const am: DeepPartial<Dictionary> = {
     title: "ALEYNA Turkish Furniture | ዘመናዊ የቤት ዕቃዎች በመቀሌ፣ ትግራይ",
     description: "ALEYNA Turkish Furniture በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች ምቾትንና ውበትን የሚያጣምሩ የተመረጡ ዘመናዊ የቤት ዕቃዎችን ያቀርባል።",
   },
-  brand: { name: "ALEYNA", tagline: "Turkish Furniture" },
+  brand: { name: "ALEYNA", tagline: "የቱርክ የቤት ዕቃዎች" },
   nav: {
     home: "መነሻ", collections: "ስብስቦች", about: "ስለ እኛ", custom: "በትዕዛዝ የሚዘጋጁ", contact: "ያግኙን",
     search: "ምርቶችን ይፈልጉ", openMenu: "ምናሌን ክፈት", closeMenu: "ምናሌን ዝጋ", mainNav: "ዋና ምናሌ",
