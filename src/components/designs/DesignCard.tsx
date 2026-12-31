@@ -35,17 +35,17 @@ export function DesignCard({
               <span className="text-xs">{copy.conceptLabel}</span>
             </div>
           )}
-          <span className="absolute left-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-charcoal">
+          <span className="absolute left-2 top-2 bg-ivory/90 px-2 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-charcoal sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[0.65rem]">
             {copy.conceptLabel}
           </span>
-          <span className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-brand text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
-            <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+          <span className="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-brand text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 sm:bottom-4 sm:right-4 sm:h-10 sm:w-10">
+            <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </span>
         </div>
-        <div className="flex items-start justify-between gap-4 border-b border-charcoal/15 py-4">
+        <div className="flex items-start justify-between gap-2 border-b border-charcoal/15 py-3 sm:gap-4 sm:py-4">
           <div className="min-w-0">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-walnut">{copy.madeToOrder} · {design.code}</p>
-            <h3 className="mt-2 font-display text-xl leading-snug text-charcoal">{design.name[locale]}</h3>
+            <p className="text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-walnut sm:text-[0.65rem] sm:tracking-[0.16em]">{copy.madeToOrder} · {design.code}</p>
+            <h3 className="mt-1.5 font-display text-sm leading-snug text-charcoal sm:mt-2 sm:text-lg lg:text-xl">{design.name[locale]}</h3>
           </div>
           <span className="sr-only">{copy.viewDesign}</span>
         </div>
