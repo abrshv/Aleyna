@@ -33,9 +33,11 @@ export function DesignCatalogue({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<DesignSort>("recommended");
 
+  // Show every active category returned from the categories table.
+  // A category remains available in the filter even when no design is assigned to it yet.
   const availableCategories = useMemo(
-    () => categories.filter((category) => designs.some((design) => design.categoryFilter === category.key)),
-    [categories, designs],
+    () => categories,
+    [categories],
   );
 
   const filtered = useMemo(() => {
