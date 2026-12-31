@@ -28,7 +28,7 @@ export async function Collections({ locale, dict }: { locale: Locale; dict: Dict
                   <SitePhoto slot={`category-${category.key}`} src={category.imageUrl} alt={categoryLabel(category, locale, names[category.key])} scene={category.scene} sizes="(min-width:1024px) 300px, 50vw" className="aspect-[4/3]" />
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-2 border-b border-stone pb-3 transition-colors duration-300 group-hover:border-brand">
-                  <h3 className="font-display text-lg text-charcoal sm:text-xl">{categoryLabel(category, locale, names[category.key])}</h3>
+                  <h3 className="font-sans text-[0.8rem] font-medium leading-[1.55] text-charcoal sm:text-[0.9rem] sm:leading-[1.6]">{categoryLabel(category, locale, names[category.key])}</h3>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-walnut transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
                 </div>
                 <span className="sr-only">{c.explore}</span>
