@@ -7,17 +7,99 @@ import { Check, Globe } from "lucide-react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import { switchLocalePath } from "@/i18n/paths";
 
-/** Navigates to the same page in another language, keeping the query string and hash. */
+const LOCALE_SCROLL_KEY = "aleyna:locale-scroll:v1";
+
+type LocaleScrollSnapshot = {
+  destination: string;
+  sectionIndex: number;
+  sectionTop: number;
+  scrollY: number;
+};
+
+/** Navigates to the equivalent page in another language and keeps the current section in view. */
 function useSwitch() {
   const pathname = usePathname();
   const router = useRouter();
   const hrefFor = (l: Locale) => switchLocalePath(pathname, l);
+
+  useEffect(() => {
+    let snapshot: LocaleScrollSnapshot | null = null;
+
+    try {
+      const saved = window.sessionStorage.getItem(LOCALE_SCROLL_KEY);
+      if (!saved) return;
+      snapshot = JSON.parse(saved) as LocaleScrollSnapshot;
+      window.sessionStorage.removeItem(LOCALE_SCROLL_KEY);
+    } catch {
+      window.sessionStorage.removeItem(LOCALE_SCROLL_KEY);
+      return;
+    }
+
+    if (snapshot.destination !== pathname) return;
+
+    let firstFrame = 0;
+    let secondFrame = 0;
+
+    // Wait for the translated route to commit before finding its matching section.
+    firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        const sections = Array.from(document.querySelectorAll<HTMLElement>("main section"));
+        const matchingSection = snapshot && snapshot.sectionIndex >= 0
+          ? sections[snapshot.sectionIndex]
+          : undefined;
+
+        if (matchingSection && snapshot) {
+          const currentTop = matchingSection.getBoundingClientRect().top;
+          const restoredY = window.scrollY + currentTop - snapshot.sectionTop;
+          window.scrollTo({ top: Math.max(0, restoredY), behavior: "instant" });
+        } else if (snapshot) {
+          window.scrollTo({ top: Math.max(0, snapshot.scrollY), behavior: "instant" });
+        }
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, [pathname]);
+
   const onClick = (l: Locale, after?: () => void) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    router.push(`${hrefFor(l)}${window.location.search}${window.location.hash}`);
+
+    const destination = hrefFor(l);
+    if (destination === pathname) {
+      after?.();
+      return;
+    }
+
+    const headerBottom = document.querySelector("header.site-header")?.getBoundingClientRect().bottom ?? 0;
+    const anchorY = Math.min(window.innerHeight - 1, headerBottom + 32);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section"));
+    const sectionIndex = sections.findIndex((section) => {
+      const bounds = section.getBoundingClientRect();
+      return bounds.top <= anchorY && bounds.bottom > anchorY;
+    });
+    const activeSection = sectionIndex >= 0 ? sections[sectionIndex] : undefined;
+
+    const snapshot: LocaleScrollSnapshot = {
+      destination,
+      sectionIndex,
+      sectionTop: activeSection?.getBoundingClientRect().top ?? 0,
+      scrollY: window.scrollY,
+    };
+
+    try {
+      window.sessionStorage.setItem(LOCALE_SCROLL_KEY, JSON.stringify(snapshot));
+    } catch {
+      // Navigation still works if browser storage is unavailable.
+    }
+
+    router.push(`${destination}${window.location.search}${window.location.hash}`, { scroll: false });
     after?.();
   };
+
   return { hrefFor, onClick };
 }
 
