@@ -6,6 +6,7 @@ import { getMadeToOrderDesigns } from "@/lib/sheets/made-to-order";
 import { getCatalogueCategories } from "@/lib/sheets/catalogue";
 import { furnitureDesignCopy } from "@/data/furniture-design-copy";
 import { DesignCatalogue } from "@/components/designs/DesignCatalogue";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -33,21 +34,9 @@ export default async function FurnitureDesignsPage({ params }: { params: Promise
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-charcoal/10 bg-ivory pb-3 pt-14 sm:pb-4 sm:pt-20">
-        <div className="mx-auto max-w-site px-5 lg:px-8">
-          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand">{copy.eyebrow}</p>
-          <h1 className="mt-3 max-w-4xl font-display text-4xl font-medium leading-tight text-charcoal sm:text-5xl">{copy.title}</h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">{copy.description}</p>
-        </div>
-      </section>
-      <section className="pb-12 pt-3 sm:pb-16 sm:pt-4 lg:pb-20">
-        <div className="mx-auto max-w-site px-5 lg:px-8">
-          <div className="mb-9 flex flex-col gap-2 border-l-2 border-brand pl-4">
-            <h2 className="font-display text-2xl text-charcoal">{copy.noticeTitle}</h2>
-            <p className="max-w-4xl text-sm leading-relaxed text-charcoal/65">{copy.noticeText}</p>
-          </div>
-          <DesignCatalogue locale={locale} designs={designs} categories={categories} />
-        </div>
+      <PageHeader eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.description} />
+      <section className="mx-auto max-w-site px-4 py-6 sm:px-5 sm:py-8 lg:px-6 lg:py-9">
+        <DesignCatalogue locale={locale} designs={designs} categories={categories} />
       </section>
     </div>
   );
