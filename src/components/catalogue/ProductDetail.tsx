@@ -82,11 +82,9 @@ export function ProductDetail({
       {relatedProducts.length > 0 && (
         <section className="border-t border-stone bg-ivory py-16 lg:py-20">
           <div className="mx-auto max-w-site px-4 sm:px-5 lg:px-6">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
-              <div className="hidden lg:block" aria-hidden="true" />
-              <div className="min-w-0">
-                <h2 className="font-display text-3xl font-medium text-charcoal sm:text-4xl">{labels.relatedTitle}</h2>
-                <ul className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-4">
+            <div className="min-w-0">
+              <h2 className="font-display text-3xl font-medium text-charcoal sm:text-4xl">{labels.relatedTitle}</h2>
+              <ul className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-4">
                   {relatedProducts.slice(0, 4).map((related) => {
                     const relatedCategory = categories.find((item) => item.key === related.category);
                     return (
@@ -101,8 +99,7 @@ export function ProductDetail({
                       </li>
                     );
                   })}
-                </ul>
-              </div>
+              </ul>
             </div>
           </div>
         </section>
