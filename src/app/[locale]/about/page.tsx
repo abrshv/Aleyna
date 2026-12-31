@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { aboutPage: a } = getDictionary(locale);
+  const { aboutPage: a, brand } = getDictionary(locale);
 
   const pillars = [
     { Icon: Factory, number: "01", title: a.plantCardTitle, body: a.plantCardBody },
@@ -58,7 +58,7 @@ export default async function AboutPage({ params }: Props) {
           />
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-sm border border-white/25 bg-charcoal/85 px-4 py-3 text-white backdrop-blur-sm sm:bottom-6 sm:left-6 sm:right-6 sm:px-5">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65">ALEYNA</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65">{brand.name}</p>
               <p className="mt-1 text-sm font-medium">{a.locationLabel}</p>
             </div>
             <Factory className="h-6 w-6 shrink-0 text-white/85" strokeWidth={1.4} aria-hidden="true" />
