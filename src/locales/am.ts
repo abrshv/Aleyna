@@ -3,9 +3,9 @@ import type { DeepPartial, Dictionary } from "./en";
 /** DRAFT Amharic translation: needs review by a native speaker before launch. */
 export const am: DeepPartial<Dictionary> = {
   meta: {
-    siteName: "ኣሌና Turkish Furniture",
-    title: "ኣሌና Turkish Furniture | ዘመናዊ የቤት ዕቃዎች በመቀሌ፣ ትግራይ",
-    description: "ኣሌና Turkish Furniture በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች ምቾትንና ውበትን የሚያጣምሩ የተመረጡ ዘመናዊ የቤት ዕቃዎችን ያቀርባል።",
+    siteName: "ኣሌና የቱርክ የቤት ዕቃዎች",
+    title: "ኣሌና የቱርክ የቤት ዕቃዎች | ዘመናዊ የቤት ዕቃዎች በመቀሌ፣ ትግራይ",
+    description: "ኣሌና የቱርክ የቤት ዕቃዎች በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች ምቾትንና ውበትን የሚያጣምሩ የተመረጡ ዘመናዊ የቤት ዕቃዎችን ያቀርባል።",
   },
   brand: { name: "ኣሌና", tagline: "የቱርክ የቤት ዕቃዎች" },
   nav: {
