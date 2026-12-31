@@ -60,7 +60,7 @@ export function ProductDetail({
         <div className="flex flex-col">
           <Link href={`/${locale}/collections`} className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/70 underline-offset-4 hover:text-brand hover:underline">← {p.backToCollection}</Link>
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-walnut">{categoryName}</p>
-          <h1 lang={name.lang} className="mt-2 max-w-[28ch] font-sans text-[1.35rem] font-semibold leading-[1.55] tracking-normal text-charcoal sm:text-2xl sm:leading-[1.5] lg:text-[1.75rem]">{name.text}</h1>
+          <h1 lang={name.lang} className="mt-2 max-w-[28ch] font-display text-[1.35rem] font-semibold leading-[1.55] tracking-normal text-charcoal sm:text-2xl sm:leading-[1.5] lg:text-[1.75rem]">{name.text}</h1>
           <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">{p.description}</h2>
           <p lang={description?.lang} className="mt-3 max-w-prose leading-relaxed text-charcoal/80">{description?.text ?? p.noDescription}</p>
           {availability && (
@@ -83,7 +83,7 @@ export function ProductDetail({
         <section className="border-t border-stone bg-ivory py-16 lg:py-20">
           <div className="mx-auto max-w-site px-4 sm:px-5 lg:px-6">
             <div className="min-w-0">
-              <h2 className="font-sans text-xl font-semibold leading-snug text-charcoal sm:text-2xl">{labels.relatedTitle}</h2>
+              <h2 className="font-display text-xl font-semibold leading-snug text-charcoal sm:text-2xl">{labels.relatedTitle}</h2>
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-4">
                   {relatedProducts.slice(0, 4).map((related) => {
                     const relatedCategory = categories.find((item) => item.key === related.category);
