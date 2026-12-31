@@ -21,7 +21,7 @@ export async function FeaturedProducts({ locale, dict }: { locale: Locale; dict:
             {f.viewAll}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Reveal>
-        <ul className="mt-12 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {featuredProducts.map((product, index) => {
             const category = categories.find((item) => item.key === product.category);
             return (
