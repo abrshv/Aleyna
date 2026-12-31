@@ -22,7 +22,9 @@ export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const { contactPage: c, footer } = getDictionary(locale);
+  const dict = getDictionary(locale);
+  const { contactPage: c, footer, brand } = dict;
+  const localizedBusinessName = locale === "en" ? business.name : brand.name;
   const tel = telHref();
   const wa = whatsappHref();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email) ? business.email.trim() : "";
@@ -93,7 +95,7 @@ export default async function ContactPage({ params }: Props) {
       <section className="border-b border-stone bg-white">
         <div className="mx-auto max-w-site px-5 py-14 sm:py-16 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">ALEYNA</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">{brand.name}</p>
             <h2 className="mt-3 font-display text-3xl font-medium text-charcoal sm:text-4xl">{c.socialTitle}</h2>
             <p className="mt-3 text-sm leading-7 text-charcoal/65 sm:text-base">{c.socialIntro}</p>
           </div>
@@ -157,14 +159,14 @@ export default async function ContactPage({ params }: Props) {
       <section className="border-t border-stone bg-[#f1f4f8]">
         <div className="mx-auto max-w-site px-5 py-14 sm:py-16 lg:px-8 lg:py-20">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">ALEYNA</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">{brand.name}</p>
             <h2 className="mt-3 font-display text-3xl font-medium text-charcoal sm:text-4xl">{c.mapTitle}</h2>
             <p className="mt-4 text-sm leading-7 text-charcoal/70 sm:text-base">{c.mapIntro}</p>
           </div>
 
           <div className="mt-8 overflow-hidden rounded-card border border-stone bg-white shadow-[0_12px_36px_rgba(31,41,55,0.08)]">
             <iframe
-              title={`${business.name} location map`}
+              title={`${localizedBusinessName} location map`}
               src={mapEmbedUrl}
               className="block h-[320px] w-full border-0 sm:h-[400px] lg:h-[460px]"
               loading="lazy"
