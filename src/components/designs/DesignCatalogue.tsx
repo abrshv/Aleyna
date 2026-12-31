@@ -27,7 +27,7 @@ export function DesignCatalogue({
   categories: CatalogueCategory[];
 }) {
   const copy = furnitureDesignCopy[locale];
-  const { dict, t } = useI18n();
+  const { dict } = useI18n();
   const sortLabels = phase5Labels[locale].catalogue;
   const [active, setActive] = useState<ActiveFilter>("all");
   const [query, setQuery] = useState("");
@@ -177,7 +177,7 @@ export function DesignCatalogue({
         </div>
 
         <p className="mt-3 text-xs text-charcoal/60 sm:mt-4 sm:text-sm" role="status" aria-live="polite">
-          {filtered.length === 1 ? "1 design" : t("catalogue.resultCount", { count: filtered.length }).replace(/products?/i, "designs")}
+          {filtered.length === 1 ? copy.resultOne : copy.resultCount.replace("{count}", String(filtered.length))}
         </p>
 
         {filtered.length > 0 ? (
@@ -187,11 +187,24 @@ export function DesignCatalogue({
             ))}
           </div>
         ) : (
-          <p className="mt-6 border border-charcoal/15 bg-white p-6 text-sm text-charcoal/70">
-            {designs.length === 0
-              ? "No made-to-order designs are available yet. Please check back soon."
-              : "No designs match your search or selected category."}
-          </p>
+          <div className="mt-6 border border-charcoal/15 bg-white px-5 py-8 text-center">
+            <h2 className="font-display text-lg text-charcoal">{copy.emptyTitle}</h2>
+            <p className="mt-2 text-sm text-charcoal/65">
+              {designs.length === 0 ? copy.emptyCatalogue : copy.emptySearch}
+            </p>
+            {(query || active !== "all") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setActive("all");
+                }}
+                className="mt-4 text-xs font-semibold text-brand underline-offset-4 hover:underline"
+              >
+                {dict.catalogue.clearFilters}
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>
