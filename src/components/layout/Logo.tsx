@@ -10,7 +10,7 @@ type LogoProps = {
 const localizedTagline: Record<Locale, string> = {
   en: "Turkish Furniture",
   am: "የቱርክ የቤት ዕቃ",
-  ti: "ቱርካዊ ኣቑሑት ገዛ",
+  ti: "ናይ ቱርኪ ኣቕሑ ገዛ",
 };
 
 /** Keeps the ALEYNA name consistent while translating the descriptor by locale. */
@@ -21,7 +21,7 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
   return (
     <Link
       href={"/" + locale}
-      aria-label={"ALEYNA " + tagline}
+      aria-label={(locale === "en" ? "ALEYNA" : "ኣሌና") + " " + tagline}
       className="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-offset-4"
     >
       <Image
@@ -36,7 +36,7 @@ export function Logo({ locale, variant = "header" }: LogoProps) {
         <span className={isFooter
           ? "font-display text-2xl font-semibold leading-none tracking-[0.14em] text-white"
           : "font-display text-xl font-semibold leading-none tracking-[0.14em] text-white"}>
-          {locale === "en" ? "ALEYNA" : "ኣሌይና"}
+          {locale === "en" ? "ALEYNA" : "ኣሌና"}
         </span>
         <span className={"mt-1 whitespace-nowrap text-[0.62rem] font-semibold text-white/90 " + (locale === "en" ? "uppercase tracking-[0.13em]" : "tracking-normal")}>
           {tagline}
