@@ -67,7 +67,7 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
               <span className="bg-white px-3 py-2">{copy.conceptLabel}</span>
               <span className="bg-white px-3 py-2">{copy.madeToOrder}</span>
             </div>
-            <h1 className="mt-5 font-display text-3xl leading-tight text-charcoal sm:text-4xl">{design.name[locale]}</h1>
+            <h1 className="mt-5 max-w-[28ch] font-sans text-[1.35rem] font-semibold leading-[1.55] tracking-normal text-charcoal sm:text-2xl sm:leading-[1.5] lg:text-[1.75rem]">{design.name[locale]}</h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-charcoal/65">{copy.productionTimeToBeConfirmed}</p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-charcoal/75">{copy.customizationText}</p>
             <p className="mt-6 border-t border-charcoal/15 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-walnut">
@@ -76,14 +76,14 @@ export default async function FurnitureDesignDetailPage({ params }: { params: Pr
           </div>
           <aside className="h-fit border border-charcoal/10 bg-white p-5 sm:p-7 lg:sticky lg:top-24">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-brand">{copy.madeToOrder}</p>
-            <h2 className="mt-3 font-display text-2xl text-charcoal">{copy.requestTitle}</h2>
+            <h2 className="mt-3 font-sans text-lg font-semibold leading-snug text-charcoal sm:text-xl">{copy.requestTitle}</h2>
             <p className="mb-6 mt-3 text-sm leading-relaxed text-charcoal/65">{copy.requestText}</p>
             <DesignInquiryForm design={design} locale={locale} />
           </aside>
         </div>
         {relatedDesigns.length > 0 && (
           <section className="mt-16 border-t border-charcoal/10 pt-12">
-            <h2 className="font-display text-3xl text-charcoal sm:text-4xl">{copy.relatedTitle}</h2>
+            <h2 className="font-sans text-xl font-semibold leading-snug text-charcoal sm:text-2xl">{copy.relatedTitle}</h2>
             <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {relatedDesigns.map((related) => (
                 <li key={related.slug}>
