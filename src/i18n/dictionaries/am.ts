@@ -3,10 +3,10 @@ import type { Dictionary } from "./en";
 /** DRAFT Amharic translation: needs review by a native speaker before launch. */
 export const am: Dictionary = {
   meta: {
-    title: "አለይና የቱርክ የቤት ዕቃ | ዘመናዊ የቤት ዕቃ በመቀሌ፣ ትግራይ",
-    description: "አለይና የቱርክ የቤት ዕቃ በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች በጥንቃቄ የተመረጡ ጥራት ያላቸው የቤት ዕቃዎችን ያቀርባል።",
+    title: "ኣሌና የቱርክ የቤት ዕቃ | ዘመናዊ የቤት ዕቃ በመቀሌ፣ ትግራይ",
+    description: "ኣሌና የቱርክ የቤት ዕቃ በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች በጥንቃቄ የተመረጡ ጥራት ያላቸው የቤት ዕቃዎችን ያቀርባል።",
   },
-  brand: { name: "ALEYNA", tagline: "የቱርክ የቤት ዕቃ" },
+  brand: { name: "ኣሌና", tagline: "የቱርክ የቤት ዕቃ" },
   nav: {
     home: "መነሻ", collections: "ስብስቦች", about: "ስለ እኛ", custom: "በትዕዛዝ የሚሠራ", contact: "ያግኙን",
     search: "ምርቶችን ፈልግ", openMenu: "ምናሌ ክፈት", closeMenu: "ምናሌ ዝጋ", mainNav: "ዋና ምናሌ",
@@ -37,11 +37,11 @@ export const am: Dictionary = {
     sampleNotice: "ለዲዛይን ቅድመ እይታ የቀረቡ ጊዜያዊ የናሙና ምርቶች ናቸው። እውነተኛው ካታሎግ ይተካቸዋል።",
     sampleTag: "ናሙና",
     viewDetails: "ዝርዝር ይመልከቱ", inquire: "ስለዚህ ምርት ይጠይቁ",
-    inquiryText: "ሰላም አለይና፣ ስለዚህ ምርት መጠየቅ እፈልጋለሁ፦", viewAll: "ሁሉንም ምርቶች ይመልከቱ",
+    inquiryText: "ሰላም ኣሌና፣ ስለዚህ ምርት መጠየቅ እፈልጋለሁ፦", viewAll: "ሁሉንም ምርቶች ይመልከቱ",
   },
   about: {
-    eyebrow: "ስለ አለይና", title: "ለአኗኗርዎ የተመረጠ የቤት ዕቃ",
-    body: "አለይና የቱርክ የቤት ዕቃ በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች ውብና ምቹ የቤት ዕቃዎችን ያቀርባል።",
+    eyebrow: "ስለ ኣሌና", title: "ለአኗኗርዎ የተመረጠ የቤት ዕቃ",
+    body: "ኣሌና የቱርክ የቤት ዕቃ በመቀሌ፣ ትግራይ፣ ኢትዮጵያ ለሚገኙ ቤቶች ውብና ምቹ የቤት ዕቃዎችን ያቀርባል።",
     body2: "ከሳሎን እስከ መኝታ ቤት፣ ለዕለት ተዕለት ሕይወት ምቾትና ማራኪ ገጽታ የሚሰጡ ዕቃዎች ላይ እናተኩራለን።",
     cta: "ስለ እኛ", imageAlt: "የተሟላ ሳሎን ምሳሌ",
   },
