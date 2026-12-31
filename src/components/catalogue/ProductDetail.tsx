@@ -83,7 +83,7 @@ export function ProductDetail({
         <section className="border-t border-stone bg-ivory py-16 lg:py-20">
           <div className="mx-auto max-w-site px-5 lg:px-8">
             <h2 className="font-display text-3xl font-medium text-charcoal sm:text-4xl">{labels.relatedTitle}</h2>
-            <ul className="mt-8 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {relatedProducts.slice(0, 4).map((related) => {
                 const relatedCategory = categories.find((item) => item.key === related.category);
                 return (
