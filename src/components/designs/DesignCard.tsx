@@ -45,7 +45,7 @@ export function DesignCard({
         <div className="flex items-start justify-between gap-2 border-b border-charcoal/15 py-3 sm:gap-4 sm:py-4">
           <div className="min-w-0">
             <p className="text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-walnut sm:text-[0.65rem] sm:tracking-[0.16em]">{copy.madeToOrder} · {design.code}</p>
-            <h3 className="mt-1.5 font-display text-sm leading-snug text-charcoal sm:mt-2 sm:text-lg lg:text-xl">{design.name[locale]}</h3>
+            <h3 className="mt-1.5 font-sans text-[0.8rem] font-medium leading-[1.55] text-charcoal sm:mt-2 sm:text-[0.9rem] sm:leading-[1.6]">{design.name[locale]}</h3>
           </div>
           <span className="sr-only">{copy.viewDesign}</span>
         </div>
