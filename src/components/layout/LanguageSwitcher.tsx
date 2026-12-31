@@ -31,7 +31,6 @@ function useSwitch() {
       snapshot = JSON.parse(saved) as LocaleScrollSnapshot;
       window.sessionStorage.removeItem(LOCALE_SCROLL_KEY);
     } catch {
-      window.sessionStorage.removeItem(LOCALE_SCROLL_KEY);
       return;
     }
 
