@@ -19,7 +19,7 @@ export async function FurnitureDesignsPreview({ locale }: { locale: Locale }) {
         <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand">{copy.eyebrow}</p>
-            <h2 className="mt-3 font-display text-3xl leading-tight text-charcoal sm:text-4xl">{copy.title}</h2>
+            <h2 className="mt-3 font-sans text-[1.35rem] font-semibold leading-[1.55] text-charcoal sm:text-2xl sm:leading-[1.5] lg:text-[1.75rem]">{copy.title}</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-charcoal/65">{copy.description}</p>
           </div>
           <Link href={`/${locale}/furniture-designs`} className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand underline-offset-4 hover:underline">
